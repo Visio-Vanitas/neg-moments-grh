@@ -1,4 +1,4 @@
-⚠ [18376/18409] Replayed Conjectures.NegMoments.SingleModulusHybridMoment
+⚠ [18380/18457] Replayed Conjectures.NegMoments.SingleModulusHybridMoment
 info: Conjectures/NegMoments/SingleModulusHybridMoment.lean:753:15: Try this:
   [apply] ring_nf
   
@@ -74,7 +74,7 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hθ0
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [18382/18409] Replayed Conjectures.Goldbach.SelbergSharpLargeSieve
+⚠ [18386/18457] Replayed Conjectures.Goldbach.SelbergSharpLargeSieve
 warning: Conjectures/Goldbach/SelbergSharpLargeSieve.lean:1349:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -82,7 +82,7 @@ open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-ℹ [18386/18409] Replayed Conjectures.NegMoments.CriticalEndpointDirichletMoment
+ℹ [18390/18457] Replayed Conjectures.NegMoments.CriticalEndpointDirichletMoment
 info: Conjectures/NegMoments/CriticalEndpointDirichletMoment.lean:4285:65: Try this:
   [apply] ring_nf
   
@@ -107,7 +107,7 @@ info: Conjectures/NegMoments/CriticalEndpointDirichletMoment.lean:6090:72: Try t
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-⚠ [18394/18409] Replayed Conjectures.NegMoments.ApAllModuliGrhClosure
+⚠ [18398/18457] Replayed Conjectures.NegMoments.ApAllModuliGrhClosure
 warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:3732:8: Variable name `ε` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -208,7 +208,7 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [18396/18409] Replayed Conjectures.NegMoments.BdhUncenteredVarianceClosure
+⚠ [18400/18457] Replayed Conjectures.NegMoments.BdhUncenteredVarianceClosure
 warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:216:36: `simp` already closes the goal
 
 Hint: Use `simp` instead of `simpa`:
@@ -670,7 +670,7 @@ Hint: Replace the deprecated name:
 warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5863:16: Unused tactic linter: `change 2 * familyMean (Q / m) F + 2 * familyMean (Q / m) G ≤ _` does not change the goal.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18398/18409] Replayed Conjectures.NegMoments.ExpsumUniformGrhClosure
+⚠ [18402/18457] Replayed Conjectures.NegMoments.ExpsumUniformGrhClosure
 info: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:1493:15: Try this:
   [apply] ring_nf
   
@@ -749,9 +749,7 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:6599:10: Unused tactic linter: `rw [hR5]` does not change the goal.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-✔ [18402/18409] Built MertensRH.APDischarges (4.1s)
-✔ [18404/18409] Built MertensRH (3.3s)
-ℹ [18407/18409] Built AxiomsAudit (3.4s)
+ℹ [18455/18457] Replayed AxiomsAudit
 info: AxiomsAudit.lean:9:0: 'MertensRH.hankelMain_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AxiomsAudit.lean:10:0: 'MertensRH.hankelMain_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AxiomsAudit.lean:11:0: 'MertensRH.generalizedMobius_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -993,28 +991,107 @@ info: AxiomsAudit.lean:294:0: 'MertensRH.liouville_apTransitionInputs_nonempty' 
 info: AxiomsAudit.lean:295:0: 'MertensRH.thm1_5_mobius_unit_polylog_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AxiomsAudit.lean:296:0: 'MertensRH.thm1_5_liouville_all_classes_polylog_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AxiomsAudit.lean:297:0: 'MertensRH.thm1_5_subpolynomial_transition_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:300:0: 'Conjectures.NegMoments.ApAllModuliGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:301:0: 'Conjectures.NegMoments.BdhSmoothShortRegrouping' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:302:0: 'Conjectures.NegMoments.BdhUncenteredVarianceClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:303:0: 'Conjectures.NegMoments.BeurlingSelbergMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:304:0: 'Conjectures.NegMoments.CriticalEndpointDirichletMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:305:0: 'Conjectures.NegMoments.CriticalEndpointZetaMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:306:0: 'Conjectures.NegMoments.DirichletGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:307:0: 'Conjectures.NegMoments.EulerDivisorWeightSqAndR' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:308:0: 'Conjectures.NegMoments.EulerMaclaurinZetaDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:309:0: 'Conjectures.NegMoments.ExpsumUniformGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:310:0: 'Conjectures.NegMoments.FejerFourierHybridIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:311:0: 'Conjectures.NegMoments.HalvingTreeTiltedHoeffding' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:312:0: 'Conjectures.NegMoments.ImprimitiveGaussGcdSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:313:0: 'Conjectures.NegMoments.MertensLiouvilleRhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:314:0: 'Conjectures.NegMoments.OscillatoryMellinKernelDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:315:0: 'Conjectures.NegMoments.PrimitiveCharGramIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:316:0: 'Conjectures.NegMoments.RationalArcTwistedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:317:0: 'Conjectures.NegMoments.ShortWindowStoppingAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:318:0: 'Conjectures.NegMoments.SingleModulusHybridMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:319:0: 'Conjectures.NegMoments.TruncatedPerronMobiusR' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:320:0: 'Conjectures.NegMoments.ZetaGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:321:0: 'Conjectures.NegMoments.ZetaHadamardVerticalDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:322:0: 'Conjectures.NegMoments.ZetaSingleLineMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:323:0: 'Conjectures.NegMoments.ZetaUnweightedGoodHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (18409 jobs).
+info: AxiomsAudit.lean:300:0: 'MertensRH.dirichletGRH_of_nonvanishing_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:301:0: 'MertensRH.dirichletGRH_implies_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:302:0: 'MertensRH.riemannHypothesis_of_nonvanishing_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:303:0: 'MertensRH.thm1_1_critical_endpoint_zeta_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:304:0: 'MertensRH.thm1_3_mertens_liouville_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:305:0: 'MertensRH.moebius_coprime_eq_sum_smoothDivs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:306:0: 'MertensRH.apSum_mobius_smooth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:307:0: 'MertensRH.sum_smoothSet_inv_sqrt_le_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:308:0: 'MertensRH.inv_sqrt_mul_smooth_euler_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:309:0: 'MertensRH.z13_ap_mobius_all_classes_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:310:0: 'MertensRH.thm1_5_mobius_all_classes_polylog_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:311:0: 'MertensRH.primSet_one_card_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:312:0: 'MertensRH.supercriticalMeanSquare_dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:313:0: 'MertensRH.supercriticalMeanSquare_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:314:0: 'MertensRH.integrableOn_ite_continuous_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:315:0: 'MertensRH.hybridAvg_markov_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:316:0: 'MertensRH.dirSuppBound_UOv_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:317:0: 'MertensRH.dirSuppBound_ULong0_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:318:0: 'MertensRH.dirSuppBound_ULongJ_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:319:0: 'MertensRH.dirSmooth_linear_sum_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:320:0: 'MertensRH.BPolyLin_suppBound_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:321:0: 'MertensRH.PLayer_pred_disjoint_QLayer_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:322:0: 'MertensRH.PLong0_disjoint_PLayer_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:323:0: 'MertensRH.PLongJ_disjoint_PLayer_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:324:0: 'MertensRH.gwWeight_eq_bs_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:325:0: 'MertensRH.supercriticalMeanSquare_unified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:326:0: 'MertensRH.zeta_gw_uniform_any_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:327:0: 'MertensRH.norm_LFunction_two_lineS_le_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:328:0: 'MertensRH.pointwise_Y_cap_q1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:329:0: 'MertensRH.sum_inv_sq_Icc_le_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:330:0: 'MertensRH.sum_higher_primePow_le_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:331:0: 'MertensRH.primeAmp_eq_exp_div_sqrt_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:332:0: 'MertensRH.primeAmp_sq_eq_exp_div_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:333:0: 'MertensRH.primeAmp_sq_eq_rpow_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:334:0: 'MertensRH.gwTerm_prime_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:335:0: 'MertensRH.gwTerm_prime_sq_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:336:0: 'MertensRH.gw_sum_split_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:337:0: 'MertensRH.SVal_eq_sum_PLayer_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:338:0: 'MertensRH.flag_true_num_tail_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:339:0: 'MertensRH.residual_short_sq_le_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:340:0: 'MertensRH.residual_long_sq_le_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:341:0: 'MertensRH.supercritical_gw_cover_unified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:342:0: 'MertensRH.inv_le_rpow_neg_div_log_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:343:0: 'MertensRH.supercritical_tail_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:344:0: 'MertensRH.supercritical_m0_prep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:345:0: 'MertensRH.supercritical_UOv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:346:0: 'MertensRH.supercritical_ULong0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:347:0: 'MertensRH.supercritical_ULongJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:348:0: 'MertensRH.supercritical_weighted_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:349:0: 'MertensRH.compact_layer_cake_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:350:0: 'MertensRH.supercritical_section4_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:351:0: 'MertensRH.BPoly_support_ge_one_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:352:0: 'MertensRH.measurableSet_GoodBlocks_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:353:0: 'MertensRH.measurableSet_Surv_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:354:0: 'MertensRH.surv_goodBlocks_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:355:0: 'MertensRH.surv_prev_R_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:356:0: 'MertensRH.supercritical_block_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:357:0: 'MertensRH.supercritical_residual_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:358:0: 'MertensRH.halving_tree_partition_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:359:0: 'MertensRH.supercritical_single_modulus_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:360:0: 'MertensRH.supercritical_single_modulus_moment_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:361:0: 'MertensRH.short_interval_small_block_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:362:0: 'MertensRH.Kint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:363:0: 'MertensRH.twistedV_si_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:364:0: 'MertensRH.short_interval_divisor_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:365:0: 'MertensRH.dyadic_symmetric_cover_si' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:366:0: 'MertensRH.small_dyadic_pow_sum_si' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:367:0: 'MertensRH.high_dyadic_inv_sum_si' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:368:0: 'MertensRH.sum_disjoint_dyadic_le_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:369:0: 'MertensRH.expsum_sharp_blocks_si' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:370:0: 'MertensRH.stationary_shell_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:371:0: 'MertensRH.short_interval_kernel_integrable_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:372:0: 'MertensRH.nonstat_Kint_le_div_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:373:0: 'MertensRH.short_interval_stationary_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:374:0: 'MertensRH.short_interval_vertical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:375:0: 'MertensRH.short_interval_master_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:376:0: 'MertensRH.thm1_6_expsum_short_interval_phi_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:377:0: 'MertensRH.thm1_6_expsum_short_interval_uniform_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:378:0: 'MertensRH.thm1_6_expsum_short_interval_cancellation_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:381:0: 'Conjectures.NegMoments.ApAllModuliGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:382:0: 'Conjectures.NegMoments.BdhSmoothShortRegrouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:383:0: 'Conjectures.NegMoments.BdhUncenteredVarianceClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:384:0: 'Conjectures.NegMoments.BeurlingSelbergMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:385:0: 'Conjectures.NegMoments.CriticalEndpointDirichletMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:386:0: 'Conjectures.NegMoments.CriticalEndpointZetaMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:387:0: 'Conjectures.NegMoments.DirichletGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:388:0: 'Conjectures.NegMoments.EulerDivisorWeightSqAndR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:389:0: 'Conjectures.NegMoments.EulerMaclaurinZetaDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:390:0: 'Conjectures.NegMoments.ExpsumUniformGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:391:0: 'Conjectures.NegMoments.FejerFourierHybridIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:392:0: 'Conjectures.NegMoments.HalvingTreeTiltedHoeffding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:393:0: 'Conjectures.NegMoments.ImprimitiveGaussGcdSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:394:0: 'Conjectures.NegMoments.MertensLiouvilleRhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:395:0: 'Conjectures.NegMoments.OscillatoryMellinKernelDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:396:0: 'Conjectures.NegMoments.PrimitiveCharGramIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:397:0: 'Conjectures.NegMoments.RationalArcTwistedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:398:0: 'Conjectures.NegMoments.ShortWindowStoppingAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:399:0: 'Conjectures.NegMoments.SingleModulusHybridMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:400:0: 'Conjectures.NegMoments.TruncatedPerronMobiusR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:401:0: 'Conjectures.NegMoments.ZetaGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:402:0: 'Conjectures.NegMoments.ZetaHadamardVerticalDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:403:0: 'Conjectures.NegMoments.ZetaSingleLineMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:404:0: 'Conjectures.NegMoments.ZetaUnweightedGoodHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18457 jobs).

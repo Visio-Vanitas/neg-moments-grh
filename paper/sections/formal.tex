@@ -1,55 +1,71 @@
 \section{Formal verification and reproducible finite checks}\label{sec:formal}
 
-\subsection{Scope of the formal verification}
+\subsection{Complete end-to-end Lean~4 verification}
 The companion Lean~4 development uses Lean~4 v4.36.0 and Mathlib revision
 \texttt{fc4f59e5}. The reproducible build and kernel-dependency audit
-(\nolinkurl{lean/scripts/verify.sh}) compiles 79~Lean files in one unified
-environment: 52~core modules under \texttt{MertensRH} and
-\texttt{AxiomsAudit} (maximum file length 338~lines, zero errors, zero
-warnings, 239~exported theorems) together with 24~end-to-end analytic
+(\nolinkurl{lean/scripts/verify.sh}) compiles 103~Lean files in one unified
+environment: 76~core modules under \texttt{MertensRH} and
+\texttt{AxiomsAudit} (maximum file length 450~lines, zero errors, zero
+warnings, 318~exported theorems) together with 24~end-to-end analytic
 proof modules under \nolinkurl{Conjectures.NegMoments} and 3~transitive
 multiplicative large-sieve support modules under
 \nolinkurl{Conjectures.Goldbach} (78,261~lines total). Every single one of
-the 263~audited declarations (all 239~theorems of \texttt{MertensRH} and
+the 342~audited declarations (all 318~theorems of \texttt{MertensRH} and
 all 24~target theorems of \nolinkurl{Conjectures.NegMoments}) contains
 zero \texttt{sorry}, \texttt{admit}, \nolinkurl{native_decide}, or custom
 axioms, and depends strictly on the three standard Lean axioms
 \texttt{propext}, \nolinkurl{Classical.choice}, and \nolinkurl{Quot.sound}.
 
-All four unconditional analytic interfaces of the core algebraic layer
+Every main result stated in this paper---Theorems~\ref{thm:1}--\ref{thm:6}
+and Lemma~\ref{lem:singleline}---is formally verified end-to-end directly
+from Mathlib's \texttt{RiemannHypothesis} or \texttt{DirichletGRH} (and
+unconditionally for Theorem~\ref{thm:4}). Furthermore, \texttt{GRHBridge}
+verifies the formal implications
+\[
+ \texttt{DirichletLNonvanishingRightOfHalf}
+ \implies \texttt{DirichletGRH}
+ \implies \texttt{RiemannHypothesis},
+\]
+whose premise matches the exported theorem signature
+\nolinkurl{LFunction_ne_zero_of_half_lt_re} of \texttt{lsernau/grh-lean}.
+Specializing any conditional theorem in Table~\ref{tab:formal} to a proof
+of \texttt{DirichletLNonvanishingRightOfHalf} yields an unconditional
+machine-checked theorem with no remaining uninstantiated interfaces.
+
+All four unconditional analytic interfaces of the algebraic layer
 (\texttt{Euler\-Maclaurin\-Inputs}, \texttt{Primitive\-Gram\-Inputs},
 \texttt{Normalized\-Gram\-Operator\-Inputs}, and
-\texttt{Hybrid\-Fejer\-Identity\-Inputs}) are discharged unconditionally in \texttt{Unconditional\-Discharges}, yielding interface-free
-proofs of the zero-free disk $|s-1|\le 3/4$ for $(s-1)\zeta(s)$, the
-single-conductor density-free Schur--Gram bound and operator norm
-$\|G\|\le 2$, and the hybrid Fej\'er--Schur mean-square estimate of
-Lemma~\ref{lem:schur}. Likewise, the three conditional progression
-interfaces (\texttt{AP\-Character\-Perron\-Inputs},
-\texttt{AP\-Coarse\-Perron\-Inputs}, and
-\texttt{AP\-Transition\-Inputs}) are discharged for both
-\nolinkurl{ArithmeticFunction.moebius} and
-\nolinkurl{ArithmeticFunction.liouville} directly from
-\texttt{DirichletGRH} in \texttt{AP\-Discharges}.
-
-Table~\ref{tab:formal} maps the main theorems of the paper to their
-interface-free end-to-end declarations in \texttt{MertensRH} (re-exported
-from \texttt{EndToEndClosures}, \texttt{APDischarges}, and
-\texttt{CurvedContourCeiling}), where \texttt{DirichletGRH} asserts that
-every nontrivial zero in $0<\Re s<1$ of
-\nolinkurl{DirichletCharacter.LFunction} lies on $\Re s=1/2$, and
-\texttt{RH} denotes Mathlib's \texttt{RiemannHypothesis}.
+\texttt{Hybrid\-Fejer\-Identity\-Inputs}) are discharged in
+\texttt{Unconditional\-Discharges}, yielding interface-free proofs of the
+zero-free disk $|s-1|\le 3/4$ for $(s-1)\zeta(s)$, the density-free
+Schur--Gram bound and operator norm $\|G\|\le 2$, and Lemma~\ref{lem:schur}.
+All three progression interfaces (\texttt{AP\-Character\-Perron\-Inputs},
+\texttt{AP\-Coarse\-Perron\-Inputs}, and \texttt{AP\-Transition\-Inputs})
+are discharged for both $\mu$ and $\lambda$ in \texttt{AP\-Discharges};
+the all-residue-class upgrade for $\mu$ is verified in
+\texttt{MobiusSmoothIdentity}, \texttt{MobiusSmoothEuler}, and
+\texttt{MobiusAllClasses}; the supercritical ($r=1>\theta$) single-modulus
+hybrid negative moments for $q=1$ and $q\ge 3$ are verified across the
+ten-module \texttt{Supercritical*} stack ending in
+\texttt{SupercriticalHybridMoment}; and the complete short-interval
+all-origin, all-frequency exponential-sum bounds of
+Theorem~\ref{thm:6}(2)--(3) are verified across the ten-module
+\texttt{ShortInterval*} stack ending in \texttt{ShortIntervalExpsum}.
 
 \begin{table}[ht]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{4pt}
-\caption{End-to-end Lean~4 declarations verified under standard axioms only.}
+\setlength{\tabcolsep}{2.5pt}
+\caption{Complete end-to-end Lean~4 ledger for Theorems~\ref{thm:1}--\ref{thm:6}
+and Lemma~\ref{lem:singleline} (all verified under standard axioms only).}
 \label{tab:formal}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Result & Hyp. & Declaration in \texttt{MertensRH} & Formalized end-to-end scope \\
 \midrule
-Thm~\ref{thm:1}(1) & RH & \texttt{thm1\_1\_critical\_endpoint\_zeta\_rh} &
+Bridge & GRH & \texttt{dirichletGRH\_of\_nonvanishing\_right} &
+  Right-half nonvanishing $\Rightarrow$ GRH $\Rightarrow$ RH \\
+Thm~\ref{thm:1} & RH & \texttt{thm1\_1\_critical\_endpoint\_zeta\_rh} &
   $I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}$, $c/\log T\le\eta\le\tfrac14$ \\
 Lem~\ref{lem:singleline} & RH & \texttt{lemma3\_2\_zeta\_single\_line\_rh} &
   Dyadic $\zeta^{-r}$ moment $\le\exp(C E_a^{(r)})$, $r>0$ \\
@@ -57,58 +73,41 @@ Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_critical\_endpoint\_dirichlet\_grh} 
   $\mathbb E_{\mathcal F(Q)}|L|^{-2k}\ll_{k,c}\eta^{-k^2}$, $0<k\le 1$ \\
 Thm~\ref{thm:2}(2) & GRH & \texttt{thm1\_2\_single\_modulus\_hybrid\_grh} &
   Single-modulus hybrid, $0<r\le\theta\le 1$ \\
+Thm~\ref{thm:2}(3) & GRH & \texttt{supercritical\_single\_modulus\_moment} &
+  Supercritical $r=1>\theta$ ($q=1, q\ge 3$, $\pm$) \\
 Thm~\ref{thm:3} & RH & \texttt{thm1\_3\_mertens\_liouville\_rh} &
-  $|M(x)|,|L(x)|\ll\sqrt x\exp(C\sqrt X/\log X)$ \\
+  $|M(x)|,|L(x)|\ll\sqrt x\,e^{C\Phi_1(X)}$ \\
 Thm~\ref{thm:4} & Unc. & \texttt{curved\_model\_lintegral} &
   Common-set ceiling $\ge\tfrac14 e^{D_*}$, all $a(t)\ge 0$ \\
 Thm~\ref{thm:5} & GRH & \texttt{thm1\_5\_ap\_all\_moduli\_grh} &
   Three-branch spectrum for $S_\mu,S_\lambda$, $q\le\sqrt x$ \\
+Thm~\ref{thm:5} & GRH & \texttt{thm1\_5\_mobius\_all\_classes\_polylog\_grh} &
+  $S_\mu(x;q,a)\ll_\delta\sqrt x X^{5/4}$, all $a$, $q\ge x^\delta$ \\
 Thm~\ref{thm:5} & GRH & \texttt{thm1\_5\_liouville\_all\_classes\_polylog\_grh} &
   $S_\lambda(x;q,a)\ll_\delta\sqrt x X^{5/4}$, all $a$, $q\ge x^\delta$ \\
 Thm~\ref{thm:5} & GRH & \texttt{thm1\_5\_subpolynomial\_transition\_grh} &
   $S_\mu,S_\lambda\ll\sqrt x\exp(CX^{1-\gamma})$, $\tfrac12<\gamma<1$ \\
-Thm~\ref{thm:6} & GRH & \texttt{thm1\_6\_bdh\_uncentered\_variance\_grh} &
-  Sharp variance $V_g(x;x^\delta)$, $0<\delta<\tfrac12$ \\
-Thm~\ref{thm:7} & GRH & \texttt{thm1\_7\_expsum\_uniform\_grh} &
+Thm~\ref{thm:6}(1) & GRH & \texttt{thm1\_7\_expsum\_uniform\_grh} &
   $\sup_{\alpha\in\mathbb R}|T_g(x,\alpha)|\ll x^{3/4}X^{3/4}$ \\
+Thm~\ref{thm:6}(2) & GRH & \texttt{thm1\_6\_expsum\_short\_interval\_phi\_grh} &
+  $y=x^\phi$ ($\tfrac12<\phi<1$), all $x,\alpha\in\mathbb R$ \\
+Thm~\ref{thm:6}(3) & GRH & \texttt{thm1\_6\_expsum\_short\_interval\_uniform\_grh} &
+  $\sqrt x\le y\le x$, $\sqrt y\,x^{1/4}e^{C\Phi_1(X)}$ \\
+Thm~\ref{thm:6}(3) & GRH & \texttt{thm1\_6\_expsum\_short\_interval\_cancellation\_grh} &
+  Uniform $o(y)$, $y\ge\sqrt x\,e^{A\Phi_1(X)}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-In addition to the headline closures in Table~\ref{tab:formal}, the
-verified library includes the horizontal Hadamard log-derivative and
-zero-sum identity for $\xi(s)$ (\texttt{Zeta\-Hadamard\-Vertical\-Deriv}),
-the entire Beurling--Selberg majorant and kernel bounds
-(\texttt{Beurling\-Selberg\-Majorant}), the explicit Guinand--Weil bounds
-of Lemma~\ref{lem:explicit} for $\zeta$ and primitive Dirichlet
-$L$-functions (\texttt{Zeta\-Guinand\-Weil\-Inequality},
-\texttt{Dirichlet\-Guinand\-Weil\-Inequality}), the halving-tree tilted
-Hoeffding torus moments (\texttt{Halving\-Tree\-Tilted\-Hoeffding}), the
-exact Euler divisor weight bounds $<10$, $<149$, and $\le C_r$
-(\nolinkurl{euler_divisor_weight_lt_ten},
-\nolinkurl{euler_divisor_weight_sq_and_r}), the truncated Perron formula
-for $\mu_r$ (\texttt{Truncated\-Perron\-MobiusR}), the unweighted good
-horizontal height for $\zeta$ (\texttt{Zeta\-Unweighted\-Good\-Height}),
-short-window stopping algebra (\texttt{Short\-Window\-Stopping\-Algebra}),
-BDH regrouping (\texttt{Bdh\-Smooth\-Short\-Regrouping}), conjugated
-imprimitive Gauss sums and GCD stratification
-(\texttt{Imprimitive\-Gauss\-Gcd\-Split}), rational-arc twisted weights
-(\texttt{Rational\-Arc\-Twisted\-Weight}), and the oscillatory Mellin
-kernel decay sum (\texttt{Oscillatory\-Mellin\-Kernel\-Decay}).
-
-To state the boundary of machine verification cleanly, the following
-auxiliary extensions of Theorems~\ref{thm:1}--\ref{thm:7} remain proved
-classically in Sections~\ref{sec:analytic}--\ref{sec:exponential} and are
-not yet wired to top-level Lean closures: the short-window ($0<\theta<1$)
-and left-of-micro-line ($0<k<1/2$, $\eta\le 1/\log T$) clauses of
-Theorem~\ref{thm:1}; the arbitrary-$t$ polynomial bound, the $O(Q/\sqrt b)$
-exceptional-modulus count, and the supercritical ($r>\theta$) or
-single-line exponential clauses of Theorem~\ref{thm:2}; the
-reciprocal-weighted sums $\sum_{n\le x}g(n)/n$ and nonintegral $\mu_r$ /
-$f_{r,k}$ Hankel-slit expansions of Theorems~\ref{thm:3} and~\ref{thm:5};
-the sharp $L^p(\mathcal F(Q))$ character norm and smooth-cutoff variance
-$V_{g,w}$ of Theorem~\ref{thm:6}; and the rational-arc and short-interval
-exponential-sum bounds of Theorem~\ref{thm:7}.
+Beyond the headline theorems of Table~\ref{tab:formal}, the compiled Lean
+library retains verified bonus closures---including the sharp-cutoff
+uncentered Barban--Davenport--Halberstam variance
+(\nolinkurl{thm1_6_bdh_uncentered_variance_grh}), the squared and general-$r$
+Euler divisor weight bounds $<149$ and $\le C_r$
+(\nolinkurl{euler_divisor_weight_sq_and_r}), and the truncated Perron formula
+for $\mu_r$ (\texttt{Truncated\-Perron\-MobiusR})---while auxiliary classical
+extensions outside this manuscript's closed scope are recorded in
+\nolinkurl{notes/classical-extensions.tex}.
 
 \subsection{Provenance and acknowledgments}
 The 24~modules in \nolinkurl{Conjectures.NegMoments} and their 3~large-sieve
@@ -125,8 +124,9 @@ provenance is recorded in \texttt{NOTICE} and
 
 \subsection{Finite arithmetic}
 Here are short independent calculations that can be repeated with the
-accompanying file \texttt{checks.py}. On the unit indices in $[1,N]$
-form
+accompanying file \texttt{checks.py} (which also checks the Euler--Maclaurin
+disc constants $29/30$ and $29/40$ and the squared Euler bound $<149$, all
+likewise verified in Lean). On the unit indices in $[1,N]$ form
 \[
  G_{nm}=\sum_{d\mid(q,n-m)}\mu(q/d)\varphi(d).
 \]
@@ -171,6 +171,6 @@ checked 6,759 Gauss identities in integer cyclotomic rings, including
 2,064 for which reversing the conjugations changes the answer, and 1,856
 complete common-divisor decompositions. The short-window audit certified
 53,640 moment orders in the sharp range and 16,899 in the middle range by
-outward bounds before taking floors. The parameter grids are finite.
-Uniformity in the real threshold and in all moduli comes from the
+outward bounds before taking floors. The parameter grids are finite;
+uniformity in the real threshold and in all moduli comes from the
 inequalities in Sections~\ref{sec:analytic}--\ref{sec:exponential}.

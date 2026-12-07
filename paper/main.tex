@@ -23,25 +23,26 @@
 \date{}
 \begin{document}
 \begin{abstract}
-Assuming RH, we prove that the dyadic mean of
-$|\zeta(1/2+\eta+it)|^{-1}$ is of order $\eta^{-1/4}$ down to
-$\eta=c/\log T$. On intervals of length $T^\theta$ the sharp upper bound
-extends to inverse powers $r\le\theta$ at this shift. Under Dirichlet
-GRH the corresponding threshold is $r=2$ over conductors of size $Q$,
-and single-modulus hybrid bounds hold without a primitive-density factor.
-Writing $X=\log x$, we obtain $M(x),L(x)\ll\sqrt x\exp(C\sqrt X/\log X)$
-and an error with exponent $C_rX^{r/(r+1)}/\log X$ for generalized
-M\"obius sums. A common exceptional set gives a matching obstruction
-for curved contours using the scalar block bounds. In unit classes
-modulo $q\ge x^\delta$ the error for M\"obius and Liouville is
-$O_\delta(\sqrt x X^{5/4})$. For $Q=x^\delta$, $0<\delta<1/2$, we obtain
-sharp-cutoff $L^p$ bounds $\ll\sqrt x X^{1+p/4}$ through $p=1+2\delta$ and an uncentered variance
-bound $Qx\exp(C_\delta X^{1/2-\delta}/\log X)$. The uniform exponential
-sum is $O(x^{3/4}X^{3/4})$, with cancellation on every interval of length
-$y\ge\sqrt x\exp(A\sqrt X/\log X)$ up to $x$, for sufficiently large $A$.
-A companion Lean~4 formalization independently verifies the core end-to-end
-instances of Theorems~1.1--1.7 directly from the Riemann hypothesis and
-Dirichlet GRH with standard axioms only.
+While RH and Dirichlet GRH close zero-location problems governed by $-L'/L$,
+reciprocal $L$-functions $1/L(s,\chi)$ and M\"obius/Liouville cancellation
+remain open even on GRH. Assuming RH, we show that the dyadic mean of
+$|\zeta(1/2+\eta+it)|^{-1}$ has exact order $\eta^{-1/4}$ down to
+$\eta=c/\log T$. Under Dirichlet GRH we prove the critical moment
+$\mathbb E_{\mathcal F(Q)}|L(1/2+\eta+it,\chi)|^{-2k}\ll_{k,c}\eta^{-k^2}$
+($0<k\le 1$) and density-free single-modulus hybrid bounds for
+$F_\mu,F_\lambda$ in both the sharp ($0<r\le\theta\le 1$) and supercritical
+($r=1>\theta$) regimes. Writing $X=\log x$, we deduce
+$M(x),L(x)\ll\sqrt x\exp(C\sqrt X/\log X)$, with a matching unconditional
+curved-contour obstruction for scalar block-tail inputs. For both
+$g=\mu,\lambda$, we obtain the full three-branch arithmetic-progression
+spectrum for all $q\ge 1$, the polylogarithmic bound
+$\max_{a\bmod q}|S_g(x;q,a)|\ll_\delta\sqrt x X^{5/4}$ across every residue
+class for $q\ge x^\delta$, the global exponential-sum bound
+$\sup_{\alpha}|T_g(x,\alpha)|\ll x^{3/4}X^{3/4}$, and short-interval
+all-origin, all-frequency bounds giving uniform $o(y)$ cancellation down to
+$y\ge\sqrt x\exp(A\sqrt X/\log X)$. Every main result (Theorems~1.1--1.6 and
+Lemma~3.2) is verified end-to-end in Lean~4 under standard axioms only, with
+a formal bridge to \texttt{lsernau/grh-lean}.
 \end{abstract}
 \maketitle
 \input{sections/introduction}

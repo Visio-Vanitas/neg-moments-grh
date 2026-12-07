@@ -10,9 +10,6 @@ $F_\mu(s,\chi)$ times $\prod_{p\mid q,\,p\nmid l}(1-\chi(p)p^{-s})^{-1}$.
 For $g=\lambda$ the multiplier is $\prod_{p\mid q,\,p\nmid l}(1+\chi(p)p^{-s})$.
 Both identities follow first on $\Re s>1$ from the local series, and both
 multipliers have modulus at most $A_{q,l}$ on $\Re s\ge1/2$.
-The corresponding multiplier for $L(s,\psi)^{-r}$ has modulus at most
-$A_{q,l}^r$ for real $r>0$, with the branch obtained from the Euler
-logarithm.
 
 For $p^j\Vert q$, summing the number of primitive characters over the
 possible local conductors gives $\sum_{i=0}^j\varphi^*(p^i)=\varphi(p^j)$.
@@ -72,8 +69,7 @@ vanishes at the endpoints. Integration by parts proves the bound.
 On $\Re s=2$, Mellin inversion follows by Fourier inversion in $\log v$.
 Absolute convergence permits interchange with the series. The resulting
 integral for $M_g(x;\psi)$ is $(2\pi i)^{-1}\int_{(2)}
-z^s W_H(s)F_g(s,\psi)\,ds$. The same argument applies to $L(s,\psi)^{-r}$,
-whose absolute coefficients are bounded by $\tau_{\lceil r\rceil}$.
+z^s W_H(s)F_g(s,\psi)\,ds$.
 
 For fixed positive $\eta$, the horizontal sides vanish when moving to
 $\Re s=1/2+\eta$. Indeed \eqref{eq:pointwise} at fixed bandwidth gives
@@ -82,16 +78,14 @@ $\Re s=3/2$. The rest follows by absolute convergence. The numerator
 $L(2s,\chi^2)$ is bounded by $\zeta(1+2\eta)$.
 The extra pole tests at conductor one are bounded at large heights.
 The implied polynomial degree at this step may depend on the fixed
-parameters. Formula~\eqref{eq:sharp-kernel} allows any fixed degree of
-decay. For nonintegral inverse powers of the principal character the
-contour also has the real slit treated below.
+parameters, and \eqref{eq:sharp-kernel} allows any fixed degree of decay.
 
 \subsection{Two bounds for the absolute integrals}
 Write $E=\Phi_1(X)$, $\eta_c=(\sqrt X\log X)^{-1}$,
 $a_c=\log(1/\eta_c)$, so $E_{a_c}^{(1)}\asymp E$.
 On $[B,2B]$, $B\ge10$, let $D=\log(lB)$ and let angle brackets denote
-the normalized time and primitive character average. The second part of
-Theorem~\ref{thm:2} gives
+the normalized time and primitive character average. Lemma~\ref{lem:singleline}
+gives
 \begin{equation}\label{eq:all-coarse}
  \big\langle |F_g(1/2+\eta_c+it,\chi)|\big\rangle_{l,B}
  \ll \exp(CE)
@@ -132,7 +126,7 @@ large. Below $l=\sqrt q$ the normalized weight
 \eqref{eq:small-mass} is at most $\exp(-P/2+o(P))$, which absorbs
 the coarse bound. Above that cutoff move to $\eta=2/P$.
 Every large-height block has $D\ge P/2$, and the same is true at low
-heights with $D=\log l$. The sharp first moment in Theorem~\ref{thm:2}
+heights with $D=\log l$. The sharp first moment in Theorem~\ref{thm:2}(2)
 bounds the normalized absolute integral on each block by
 $O(A_{q,l}\sqrt x e^{2X/P}P^{1/4})$ after including the Mellin
 kernel, with summable decay beyond $H$. Their sum is
@@ -140,96 +134,90 @@ $O(A_{q,l}\sqrt x X^{5/4}e^{2X/P})$.
 Using \eqref{eq:euler-mass} proves the third term of
 \eqref{eq:apspectrum}. For $P\le K E$ it follows from the coarse bound
 since $E^2\ll X$. Finally there are at most $1+x/q$ integers in each
-class. This proves the spectrum, including its counting branch and
-the subpower consequence. If $q\ge x^\delta$ the exponential involving
-$X/\log(2q)$ is bounded in terms of $\delta$.
+class. This proves \eqref{eq:apspectrum}, the counting branch, and the
+subpolynomial transition for $\log(2q)\ge cX^\gamma$ ($1/2<\gamma<1$).
+If $q\ge x^\delta$ the exponential involving $X/\log(2q)$ is bounded in
+terms of $\delta$.
 
-For any class $a$ put $b=(a,q)$. Complete multiplicativity gives
+For any class $a\bmod q$ put $b=(a,q)$. Complete multiplicativity gives
 \[
  S_\lambda(x;q,a)=\lambda(b)S_\lambda(x/b;q/b,a/b).
 \]
-If $b>x$ the sum is empty. For $q>\sqrt x$ counting suffices. Otherwise
+If $b>x$ the sum is empty. For $q>\sqrt x$ counting suffices. Otherwise,
 if $b<x^{\delta/2}$ then $q/b\ge(x/b)^{\delta/2}$ and the unit-class
 estimate applies at $x/b$. If $b\ge x^{\delta/2}$, use the coarse bound
 at $x/b$, or counting when $q/b>\sqrt{x/b}$. The factor $b^{-1/2}$
 supplies at least $x^{-\delta/4}$, which absorbs $\exp(CE)$.
 Bounded values of $x/b$ are covered by counting.
 
-\subsection{Nonintegral powers and unrestricted moduli}
-Put $G(s)=(s-1)\zeta(s)$, with the removable value $G(1)=1$, and write
-\begin{align}
- B_{q,r}(s)&=G(s)^{-r}\prod_{p\mid q}(1-p^{-s})^{-r},\notag\\
- \mathcal H_r(x;q)&=-\frac{\sin(\pi r)}{\pi\varphi(q)}
-   \int_{1/2}^1 x^s(1-s)^r B_{q,r}(s)\,\frac{ds}{s}.\label{eq:aphankel}
-\end{align}
-The logarithm of $G$ vanishes at $1$, and the local logarithms are
-continued from the right. The disk estimate of Section~\ref{sec:contour}
-makes $G^{-r}$ bounded on the full segment. For positive integral $r$
-the main term is zero.
+\subsection{All residue classes for the M\"obius function}
+We extend the polylogarithmic bound $\max_{a\bmod q}|S_g(x;q,a)|
+\ll_\delta\sqrt x X^{5/4}$ ($q\ge x^\delta$) from $\lambda$ to $\mu$
+across every residue class $a\bmod q$, coprime or not. Put $b=(a,q)$,
+$q'=q/b$, and $a'=a/b$, so $(a',q')=1$. If $b$ is not squarefree, every
+$n\equiv a\pmod q$ is divisible by the square of a prime dividing $b$,
+and hence $S_\mu(x;q,a)=0$. Assume therefore that $b$ is squarefree, and
+let $\mathcal S(b)=\{k\ge 1 : p\mid k\Rightarrow p\mid b\}$ be the set of
+$b$-smooth positive integers. Writing $n=bm$ gives
+\[
+ S_\mu(x;q,a)=\mu(b)\sum_{\substack{m\le x/b\\m\equiv a'\pmod{q'}\\(m,b)=1}}\mu(m).
+\]
+For every integer $m\ge 1$, the exact smooth-divisor convolution identity
+\begin{equation}\label{eq:mobius-smooth-id}
+ \mu(m)\,{\bf1}_{(m,b)=1}
+ =\sum_{\substack{k\mid m\\k\in\mathcal S(b)}}\mu(m/k)
+\end{equation}
+holds. Indeed, both sides are multiplicative in $m$, and on a prime power
+$p^e$ ($e\ge 1$): if $p\nmid b$ only $k=1$ occurs; if $p\mid b$, the right
+side equals $\sum_{j=0}^e\mu(p^{e-j})=\mu(p)+\mu(1)=0$. Substituting
+\eqref{eq:mobius-smooth-id} and writing $m=kr$ yields
+\[
+ |S_\mu(x;q,a)|
+ \le\sum_{\substack{k\in\mathcal S(b),\,k\le x/b\\(k,q')=1}}
+ \bigl|S_\mu\bigl(x/(bk);\,q',\,a'\bar k\bigr)\bigr|,
+\]
+where $\bar k$ is the inverse of $k$ modulo $q'$; note that any $k\mid m$
+with $m\equiv a'\pmod{q'}$ and $(a',q')=1$ automatically satisfies
+$(k,q')=1$.
 
-Suppose $x^\delta\le q\le x$, so $\delta\le1$. Split at
-$l_0=x^{\delta/2}$. For $l\ge l_0$ use
-\[
- \eta=\begin{cases}2/(\delta X),&0<r\le1,\\
- C_{r,\delta}X^{-1/r}/\log X,&r>1.\end{cases}
-\]
-The conductors are nonprincipal. On every dyadic block, and at a bounded
-height, $D\ge\delta X/2$. Thus for $r\le1$ one has $\eta D\ge1$, and for
-$r>1$ one has $\eta\ge K_rD^{-1/r}/\log D$ on choosing $C_{r,\delta}$
-large enough. Theorem~\ref{thm:2} with $\theta=1$ and
-\eqref{eq:sharp-kernel} bound the absolute integral, averaged over the
-primitive inducing characters, by
-\[
- \ll_r A_{q,l}^r\sqrt x e^{X\eta}(1+X)\eta^{-r^2/4}.
-\]
-Here the absolute value in the residue-class sum requires the raw
-$r$th inverse moment. The weight sum \eqref{eq:euler-mass} gives
-$\sqrt x X^{1+r^2/4}$ for the first choice of line. For the second,
-any fixed power of $X$ is absorbed by increasing the constant in
-$\exp(C_{r,\delta}X^{1-1/r}/\log X)$.
+For any finite set of primes $S$ and any cutoff $N\ge 1$, unique
+factorization into prime powers and the finite geometric series give
+\begin{equation}\label{eq:smooth-euler}
+ \sum_{\substack{k\in\mathcal S(b)\\k\le N}}\frac{1}{\sqrt k}
+ \le\prod_{p\mid b}\frac{1}{1-p^{-1/2}}.
+\end{equation}
+Moreover, because $b$ is squarefree, splitting $b^{-1/2}=b^{-1/4}\cdot b^{-1/4}$
+yields the uniform quarter-power decay
+\begin{equation}\label{eq:quarter-euler}
+ \frac{1}{\sqrt b}\prod_{p\mid b}\frac{1}{1-p^{-1/2}}
+ =b^{-1/4}\prod_{p\mid b}\frac{1}{p^{1/4}-p^{-1/4}}
+ \le 12\,b^{-1/4}.
+\end{equation}
+Indeed, for every prime $p\ge 7$ one has $p^{1/4}-p^{-1/4}>1$ (since
+$p^{1/4}>(1+\sqrt 5)/2$), while at $p=2,3,5$ the local factors
+$(p^{1/4}-p^{-1/4})^{-1}$ are bounded by $3,2,2$, respectively, with
+product $12$.
 
-For $l<l_0$ use $d=1/2+1/\log X$, $h=\log X$. Formula~\eqref{eq:pointwise}
-gives on the vertical line
+Now fix $\delta>0$ and let $q\ge x^\delta$. If $q>\sqrt x$, trivial
+counting gives $|S_\mu(x;q,a)|\le 1+x/q\le 1+\sqrt x$. Assume $q\le\sqrt x$.
+If $b<x^{\delta/2}$, then $q'=q/b\ge x^{\delta/2}\ge(x/(bk))^{\delta/2}$
+for every $k\ge 1$. Applying the unit-class polylogarithmic bound of
+\eqref{eq:apspectrum} (with exponent $\delta/2$) to each $S_\mu(x/(bk);q',a'\bar k)$
+with $x/(bk)\ge x_0$, and trivial counting $O(1)$ on smaller $x/(bk)$
+(whose count is at most $\sum_{k\in\mathcal S(b),\,k\le x/b}(x/(bk))^{1/2}$),
+we obtain via \eqref{eq:smooth-euler} and \eqref{eq:quarter-euler}
 \[
- |L(d+it,\chi)|^{-r}
- \ll_r \exp(C_rX/\log X)(2+|t|)^{C_r/\log X}.
+ |S_\mu(x;q,a)|\ll_\delta \sqrt x\,X^{5/4}\,
+ \frac{1}{\sqrt b}\sum_{\substack{k\in\mathcal S(b)\\k\le x/b}}\frac{1}{\sqrt k}
+ \le 12\,b^{-1/4}\sqrt x\,X^{5/4}\ll_\delta \sqrt x\,X^{5/4}.
 \]
-Indeed $\mathcal L((d-1/2)h)=\mathcal L(1)$ and the prime powers
-contribute $O(\sqrt X)$. For $l=1$ and $|t|\ge10$ the two pole tests
-cost $O(1+\sqrt X)$ in the logarithm, and on the remaining compact
-interval the zero factorization suffices. On integrating with
-\eqref{eq:sharp-kernel}, the portion below $H$ costs at most
-$O((1+X)H^{C_r/\log X})$, and above $H$ the geometric tail has the same
-budget. Including $z^d$, the normalized low-conductor contribution to
-the absolute vertical integrals is at most
-\[
- \sqrt x\exp(C'_r X/\log X)
- \sum_{\substack{l\mid q\\l<l_0}}\varphi^*(l)A_{q,l}^r/\varphi(q)
- \ll \sqrt x\, x^{-\delta/2+o_{r,\delta}(1)}.
-\]
-For the principal character the integrand contains
-$(s-1)^r B_{q,r}(s)$ in place of the inverse power of $L$. Its jump on
-$[d,1]$ is $2i\sin(\pi r)(1-s)^rB_{q,r}(s)$. The positive orientation
-around the slit domain traverses the upper lip to the right. Transposing
-the lips gives the minus sign in \eqref{eq:aphankel}. The circle at $1$
-costs $O_{x,q,r}(\varepsilon^{r+1})$ at radius $\varepsilon$.
-Extending the slit from $d$ to $1/2$ costs
-$O_r(\sqrt x e^{X/\log X} A_{q,1}^r/\varphi(q))$. On the slit,
-\[
- z^s sW_H(s)=\int f(u)[z(1-u/H)]^s\,du=x^s+O(1)
- \quad(1/2\le s\le1),
-\]
-because the two bases differ by $O(1)$. Replacing the smooth kernel
-costs $O_r(A_{q,1}^r/\varphi(q))$. Both costs are included in the
-low-conductor estimate. Character orthogonality now proves the assertion
-through $q=x$.
-
-If $q>x$ a class contains at most one contributing integer.
-For $m=\lceil r\rceil$ the coefficient satisfies
-$|\mu_r(n)|\le\tau_m(n)\ll_r n^{1/4}$.
-Indeed $\tau_m(p^j)\le m^j$, so for $p^{1/4}\ge m$ the bound is local
-with constant one. At each of the remaining primes the polynomial
-$\binom{m+j-1}{j}$ times $p^{-j/4}$ is bounded in $j$.
-Also $|\mathcal H_r(x;q)|\ll_r x A_{q,1}^r/\varphi(q)
-\ll_r x q^{-3/4}\le x^{1/4}$ by \eqref{eq:small-mass} and its proof.
+If instead $b\ge x^{\delta/2}$, the coarse bound $|S_\mu(u;q',c)|\ll\sqrt u\exp(C\Phi_1(X))$
+(combined with counting $1+u/q'\le 1+\sqrt u$ when $q'>\sqrt u$) gives
+\begin{align*}
+ |S_\mu(x;q,a)|&\ll \sqrt x\,e^{C\Phi_1(X)}\,
+ \frac{1}{\sqrt b}\sum_{\substack{k\in\mathcal S(b)\\k\le x/b}}\frac{1}{\sqrt k}\\
+ &\le 12\,b^{-1/4}\sqrt x\,e^{C\Phi_1(X)}
+ \le 12\,x^{-\delta/8}\sqrt x\,e^{C\Phi_1(X)}
+ \ll_\delta \sqrt x.
+\end{align*}
 This completes the proof of Theorem~\ref{thm:5}.

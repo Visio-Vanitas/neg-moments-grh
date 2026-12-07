@@ -565,80 +565,9 @@ For bounded $D$ compactness suffices. On this range of $a$,
 $E$ has a positive lower bound depending on $r,\vartheta$.
 \end{proof}
 
-\subsection{Shifts to the left of the microscopic scale}
-We treat the zeta mean with $D=\log T$, $\vartheta=1$, $\beta=2k<1$,
-$p=\beta/(1-\beta)$, $D^{-1/p}/\log D\le A=\eta D\le1$.
-Write $R=[A\log(e/A)]^{-p}$. At $h=\log D$,
-$\mathcal L(\eta h)\le (\log D)/\beta+O(1)$, and
-\eqref{eq:pointwise} gives $Y\le C_0D$, $C_0=\lceil1/\beta\rceil+2$.
-The root layer in the preceding argument is now $C_0D$. For large
-$V\le2C_0D$ the lower bound $w\ge1/(2C_0)$ suffices.
-
-Fix the constants of the floor estimate for this $C_0$ and fix a
-sufficiently large lower cutoff independent of $A,D$, denoted by $V_0=V_0(k)$.
-For $s=\log V$ and $n=\lfloor(s-C_1)/\beta\rfloor$, minimality gives
-the exact equivalence
-\[
- s-\beta J\ge C_1
- \quad\Longleftrightarrow\quad
- n\ge4\ \text{and}\ A\ge(V/n)\mathcal L(n-2).
-\]
-In the cell $e^{C_1+\beta n}\le V<e^{C_1+\beta(n+1)}$, the supremum
-of the threshold on $A$ is
-\[
- a_n=\frac{e^{C_1+\beta(n+1)}}{n}\mathcal L(n-2)
- =\frac{e^{C_1+\beta+2}}{n}e^{-(1-\beta)n}(1+O(e^{-n})).
-\]
-The sequence decreases, as follows by expanding
-$e^{n-2}\mathcal L(n-2)=\sum_{j\ge1}e^{-(j-1)(n-2)}/j$.
-Let $v$ be one plus the maximum of $V_0$ and the supremum of all
-failures above $V_0$, omitting the latter if empty. For small $A$,
-if $m$ is the least cell index with $a_m\le A$, the last failing
-cell is $m-1$ and its right endpoint is $e^{C_1+\beta m}$.
-With $b_1=\log(1/A)$ it follows that
-$(1-\beta)m+\log m=b_1+O_k(1)$, whence
-$m=(b_1-\log b_1)/(1-\beta)+O_k(1)$. In particular
-\begin{equation}\label{eq:last-cell}
- v\asymp_k R .
-\end{equation}
-Bounded $b_1$ is included by enlarging constants.
-
-For $V\ge v$ use \eqref{eq:weighted-tail} with
-$\mathcal M\ll_k D^{k^2}$, which follows from $1+\log z_i\ll D$.
-The residual estimates require no positive lower bound for $A$
-when $g=\mu$, since only the Liouville numerator used $A\ge c$.
-For bounded $v$ stop at $2v$. Otherwise put $S=\log v$.
-The cell calculation gives
-$b_1=(1/\beta-1)S+\log S+O_k(1)$.
-For $v/S\le V\le v$, $J>4$ for large $v$ and success at $J$
-and failure at $J-1$ give $Je^J\asymp V/A$.
-It follows that $J+\log J=s+b_1+O(1)$, $J\asymp_k S$, and
-\[
- \beta J-s=(1-\beta)\log(v/V)+O_k(1).
-\]
-Here $(s-C')/J\ge\beta/2$ for large $v$. The first line of
-\eqref{eq:floor-lower} remains valid, and its deficit relative to
-$2kV$ is at most
-\[
- \frac{V}{J}(\beta J-s+C'+1)+s
- \ll_k \frac{V}{S}(1+\log(v/V))+s\ll_k v/S .
-\]
-All other terms in the residual computation retain the stated bounds
-because $J\ll_k\log V$. Thus on this band the weighted tail multiplied
-by $e^{2kV}$ costs at most $O_k(\mathcal M(J+2)e^{C_k v/S})$.
-Stop at $L_*=2\max(V_0,v/S)$. At most $O(1+\log S)$ layers meet
-the intervening band. Their integrals have length $O(v)$ each, and
-these factors, the block count, and the lower endpoints all fit in
-$e^{O_k(v/S)}$. High exits remain summable. If there is no active layer,
-the initial pointwise bound already costs at most $e^{2k L_*}$.
-The terminal estimate and \eqref{eq:last-cell} now give
-\begin{equation}\label{eq:left-micro}
- I_{-k}(\eta,T)\ll_k D^{k^2}\exp(C_k R/\log(eR)).
-\end{equation}
-
 \subsection{The lower bound on a dyadic interval}
-Let $k>0$ be fixed and $D=\log T$. We first work on
-$1/D\le\eta\le1/4$, $\sigma=1/2+\eta$.
+Let $k>0$ be fixed and $D=\log T$. We work on
+$1/D\le\eta\le 1/4$, $\sigma=1/2+\eta$.
 In the rectangle $[\sigma,2]+i[T,2T]$ take the branch
 $F=\zeta^{-k}$ from the Euler product. By RH it is analytic.
 The initial bound for $1/D\le\eta\le1/4$, together with
@@ -682,7 +611,7 @@ $\sum_{p\le e^u}(1-p^{-2\eta})/p\ll\eta u$ and $\sum_pp^{-2}<\infty$.
 For bounded $u$ use $A_N\ge1$. This gives
 $I_{-k}(\eta,T)\gg_k\min(D,1/\eta)^{k^2}$.
 
-Finally for $0\le\alpha\le1/D$, \eqref{eq:horizontal-monotone}
+For $0<\alpha\le 1/D$, \eqref{eq:horizontal-monotone}
 and Stirling imply
 \[
  |\zeta(s_\alpha)|^{-2k}
@@ -691,36 +620,19 @@ and Stirling imply
 \]
 since the logarithmic derivative of $|K|$ in the real direction is
 $\tfrac12\log(|t|/(2\pi))+O(1)$ and the displacement is at most $1/D$.
-At a zero we use $+\infty$ and interpret the integral in the extended
-nonnegative sense. Thus the dyadic lower bound holds down to zero for
-every fixed $k>0$. At $k=1/2$ and $c/D\le\alpha\le1/4$ the lower bound
-is $\gg_c\alpha^{-1/4}$. Lemma~\ref{lem:budgetmoment} with $l=1$,
-$b=T$ gives the matching upper bound. With $b=T^\theta$ it gives
-the asserted short-window bounds since $\vartheta=\theta$ is then
-admissible. Together with \eqref{eq:left-micro} this proves
-Theorem~\ref{thm:1}.
+In particular, at $k=1/2$ and $c/D\le\eta\le 1/4$ the lower bound is
+$\gg_c\eta^{-1/4}$. Lemma~\ref{lem:budgetmoment} with $l=1$, $b=T$,
+$\vartheta=1$, and $r=1$ gives the matching upper bound
+$I_{-1/2}(\eta,T)\ll_c\eta^{-1/4}$, proving Theorem~\ref{thm:1}.
 
 \subsection{Completion of the conductor estimates}
 In Lemma~\ref{lem:budgetmoment} take $D=\log Q$, $\vartheta=2$, at
-fixed moderate height. For $r=2k\le2$ the large-sieve length $Q^2$
-therefore gives the asserted $\eta^{-k^2}$. For arbitrary real $t$,
-take $u=\log(2+|t|)$, $r=2$, $\eta=1/\log Q$, to get
-$O((\log Q)(2+|t|)^{2K})$. For a prescribed admissible pair $(\eta,t)$,
-let $M_q$ be its primitive mean, $U=C_{k,c}\eta^{-k^2}$ the
-all-conductor upper bound and $\mathcal B=\{q:M_q>bU\}$, $b\ge1$.
-Markov gives $\sum_{q\in\mathcal B}\varphi^*(q)\le|\mathcal F(Q)|/b$.
-On nonempty moduli
-\[
- q/\varphi^*(q)\le4\prod_{p\mid q,\,p>2}(1+2/(p-2)).
-\]
-On expanding over squarefree divisors, summing first over their
-multiples, one gets $\sum_{q\le Q,\,\varphi^*(q)>0}q/\varphi^*(q)
-\ll Q\prod_{p>2}(1+2/(p(p-2)))\ll Q$. Cauchy's inequality gives
-$|\mathcal B|^2\le(\sum_{\mathcal B}\varphi^*(q)/q)
-(\sum_{\mathcal B}q/\varphi^*(q))\ll Q^2/b$. The exceptional
-set may depend on the chosen pair. In particular $b=b(Q)\to\infty$
-leaves $o(Q)$ exceptional nonempty moduli. For the single-modulus
-assertions take any fixed $\vartheta=\theta\le D_b/D$ in
-Lemmas~\ref{lem:budgetmoment} and~\ref{lem:singleline}.
-Conjugating $Z(n)$ and permuting $\chi$ with $\bar\chi$ gives the same
-estimates on reflected windows. These estimates prove Theorem~\ref{thm:2}.
+fixed moderate height $|t|\le 100D$. For $r=2k\le 2$ the large-sieve
+length $Q^2$ yields $\mathbb E_{\mathcal F(Q)}|L(s_\eta,\chi)|^{-2k}
+\ll_{k,c}\eta^{-k^2}$ on $c/D\le\eta\le 1/4$, proving Theorem~\ref{thm:2}(1).
+For the single-modulus assertions of Theorem~\ref{thm:2}(2)--(3), take any
+fixed $\vartheta=\theta\le D_b/D$ in Lemma~\ref{lem:budgetmoment} (in the
+sharp range $0<r\le\theta$ and the supercritical range $r=1>\theta$,
+including conductor $q=1$ under RH alone). Conjugating $Z(n)$ and permuting
+$\chi$ with $\bar\chi$ gives the same estimates on the reflected windows
+$[-T-b,-T]$. This completes the proof of Theorem~\ref{thm:2}.

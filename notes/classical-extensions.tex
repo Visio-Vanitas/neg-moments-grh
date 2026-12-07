@@ -1,0 +1,284 @@
+% Author: Anon.
+% Companion archive of classical extensions removed from paper/main.tex
+% when focusing the main manuscript exclusively on the 100% end-to-end
+% Lean 4 kernel-verified core (Theorems 1.1--1.6).
+%
+% Notation matches paper/main.tex and paper/sections/introduction.tex.
+% Note: Several building blocks below (including the sharp-cutoff uncentered
+% BDH variance `thm1_6_bdh_uncentered_variance_grh`, the squared and general-r
+% Euler divisor weight bounds `< 149` and `<= C_r`, the zero-free Euler-Maclaurin
+% disk `|G(s)-1| <= 29/40`, `TruncatedPerronMobiusR`, `ShortWindowStoppingAlgebra`,
+% `BdhSmoothShortRegrouping`, and `RationalArcTwistedWeight`) remain formally
+% verified in `lean/MertensRH/` and `lean/Conjectures/NegMoments/`.
+% The supercritical single-modulus hybrid moment (`r = 1 > theta`) and all three
+% short-interval exponential-sum bounds are 100% end-to-end verified in Lean 4
+% (`SupercriticalHybridMoment`, `ShortIntervalExpsum`) and included directly in
+% `paper/main.pdf` as Theorems 1.2(3) and 1.6(2)--(3).
+
+\section*{Companion Archive: Auxiliary Classical Extensions}
+
+This note preserves the auxiliary classical extensions from the full working
+manuscript that lie outside the 100\% end-to-end Lean~4 closed scope of
+\texttt{paper/main.pdf}.
+
+% ============================================================================
+\section{Short-Window, Supercritical, and Left-of-Micro-Line Moments}
+% ============================================================================
+
+\subsection*{Statements omitted from Theorems 1.1 and 1.2}
+\begin{itemize}
+\item \textbf{Short-window and supercritical $\zeta$-moments (RH):}
+For fixed $0<\theta\le1$, $k>0$, and $H=T^\theta$,
+\[
+ H^{-1}\int_T^{T+H}|\zeta(1/2+\eta+it)|^{-2k}\,dt
+ \ll_{k,\theta,c}\eta^{-k^2}
+\]
+holds for $0<k\le\theta/2$ and $c/\log T\le\eta\le1/4$, and for $k>\theta/2$
+on $K_{k,\theta}(\log T)^{-\theta/(2k)}/\log\log T\le\eta\le1/4$.
+\item \textbf{Shifts to the left of the microscopic scale (RH):}
+For $0<k<1/2$, $\beta=2k$, $p=\beta/(1-\beta)$, $A=\eta D$ ($D=\log T$), and
+$R=(A\log(e/A))^{-p}$, uniformly for $D^{-1/p}/\log D\le A\le1$,
+\[
+ I_{-k}(\eta,T)\ll_k D^{k^2}\exp\{C_k R/\log(eR)\},
+\]
+while $I_{-k}(\eta,T)\gg_k D^{k^2}$ on $0\le\eta\le1/D$ for every fixed $k>0$.
+\item \textbf{Arbitrary-$t$ polynomial bound and exceptional-modulus count (Dirichlet GRH):}
+At $\eta=1/\log Q$ and every real $t$, $\mathbb E_{\mathcal F(Q)}|L(1/2+\eta+it,\chi)|^{-2}\ll (\log Q)(2+|t|)^{2K}$
+for an absolute $K$. At each prescribed admissible $(\eta,t)$ with $c/\log Q\le\eta\le1/4$
+and $|t|\le100\log Q$, the number of nonempty conductors in $(Q/2,Q]$ whose individual
+primitive average exceeds $bC_{k,c}\eta^{-k^2}$ is $O(Q/\sqrt b)$ for $b\ge1$.
+\end{itemize}
+
+\subsection*{Proof of the left-of-micro-line upper bound}
+We treat the zeta mean with $D=\log T$, $\vartheta=1$, $\beta=2k<1$,
+$p=\beta/(1-\beta)$, $D^{-1/p}/\log D\le A=\eta D\le1$.
+Write $R=[A\log(e/A)]^{-p}$. At $h=\log D$,
+$\mathcal L(\eta h)\le (\log D)/\beta+O(1)$, and the explicit formula gives
+$Y\le C_0D$, $C_0=\lceil1/\beta\rceil+2$.
+The root layer in the stopping-tree argument is now $C_0D$. For large
+$V\le2C_0D$ the lower bound $w\ge1/(2C_0)$ suffices.
+
+Fix the constants of the floor estimate for this $C_0$ and fix a
+sufficiently large lower cutoff independent of $A,D$, denoted by $V_0=V_0(k)$.
+For $s=\log V$ and $n=\lfloor(s-C_1)/\beta\rfloor$, minimality gives
+the exact equivalence
+\[
+ s-\beta J\ge C_1
+ \quad\Longleftrightarrow\quad
+ n\ge4\ \text{and}\ A\ge(V/n)\mathcal L(n-2).
+\]
+In the cell $e^{C_1+\beta n}\le V<e^{C_1+\beta(n+1)}$, the supremum
+of the threshold on $A$ is
+\[
+ a_n=\frac{e^{C_1+\beta(n+1)}}{n}\mathcal L(n-2)
+ =\frac{e^{C_1+\beta+2}}{n}e^{-(1-\beta)n}(1+O(e^{-n})).
+\]
+The sequence decreases, as follows by expanding
+$e^{n-2}\mathcal L(n-2)=\sum_{j\ge1}e^{-(j-1)(n-2)}/j$.
+Let $v$ be one plus the maximum of $V_0$ and the supremum of all
+failures above $V_0$, omitting the latter if empty. For small $A$,
+if $m$ is the least cell index with $a_m\le A$, the last failing
+cell is $m-1$ and its right endpoint is $e^{C_1+\beta m}$.
+With $b_1=\log(1/A)$ it follows that
+$(1-\beta)m+\log m=b_1+O_k(1)$, whence
+$m=(b_1-\log b_1)/(1-\beta)+O_k(1)$. In particular $v\asymp_k R$.
+
+For $V\ge v$ use the weighted tail estimate with
+$\mathcal M\ll_k D^{k^2}$, which follows from $1+\log z_i\ll D$.
+The residual estimates require no positive lower bound for $A$
+when $g=\mu$, since only the Liouville numerator used $A\ge c$.
+For bounded $v$ stop at $2v$. Otherwise put $S=\log v$.
+The cell calculation gives
+$b_1=(1/\beta-1)S+\log S+O_k(1)$.
+For $v/S\le V\le v$, $J>4$ for large $v$ and success at $J$
+and failure at $J-1$ give $Je^J\asymp V/A$.
+It follows that $J+\log J=s+b_1+O(1)$, $J\asymp_k S$, and
+\[
+ \beta J-s=(1-\beta)\log(v/V)+O_k(1).
+\]
+Here $(s-C')/J\ge\beta/2$ for large $v$. The floor lower bound has deficit
+relative to $2kV$ at most
+\[
+ \frac{V}{J}(\beta J-s+C'+1)+s
+ \ll_k \frac{V}{S}(1+\log(v/V))+s\ll_k v/S .
+\]
+All other terms in the residual computation retain the stated bounds
+because $J\ll_k\log V$. Thus on this band the weighted tail multiplied
+by $e^{2kV}$ costs at most $O_k(\mathcal M(J+2)e^{C_k v/S})$.
+Stop at $L_*=2\max(V_0,v/S)$. At most $O(1+\log S)$ layers meet
+the intervening band. Their integrals have length $O(v)$ each, and
+these factors, the block count, and the lower endpoints all fit in
+$e^{O_k(v/S)}$. High exits remain summable. If there is no active layer,
+the initial pointwise bound already costs at most $e^{2k L_*}$.
+The terminal estimate now gives
+\[
+ I_{-k}(\eta,T)\ll_k D^{k^2}\exp(C_k R/\log(eR)).
+\]
+
+\subsection*{Proof of the arbitrary-$t$ and exceptional-modulus bounds}
+For arbitrary real $t$, take $u=\log(2+|t|)$, $r=2$, $\eta=1/\log Q$ in the
+general budget-moment lemma to get $O((\log Q)(2+|t|)^{2K})$. For a prescribed
+admissible pair $(\eta,t)$, let $M_q$ be its primitive mean, $U=C_{k,c}\eta^{-k^2}$
+the all-conductor upper bound, and $\mathcal B=\{q:M_q>bU\}$, $b\ge1$.
+Markov gives $\sum_{q\in\mathcal B}\varphi^*(q)\le|\mathcal F(Q)|/b$.
+On nonempty moduli,
+\[
+ q/\varphi^*(q)\le4\prod_{p\mid q,\,p>2}(1+2/(p-2)).
+\]
+Expanding over squarefree divisors and summing first over their multiples
+gives $\sum_{q\le Q,\,\varphi^*(q)>0}q/\varphi^*(q)\ll Q\prod_{p>2}(1+2/(p(p-2)))\ll Q$.
+Cauchy's inequality yields $|\mathcal B|^2\le(\sum_{\mathcal B}\varphi^*(q)/q)
+(\sum_{\mathcal B}q/\varphi^*(q))\ll Q^2/b$.
+
+% ============================================================================
+\section{Nonintegral Powers $\mu_r$, $f_{r,k}$, Hankel Cuts, and Reciprocal Sums}
+% ============================================================================
+
+\subsection*{Euler--Maclaurin disc and Hankel main term (RH)}
+Let $G(s)=(s-1)\zeta(s)$ with $G(1)=1$. For $\Re s>-1$, Euler--Maclaurin summation gives
+\[
+ \zeta(s)-\frac1{s-1}
+ =\frac12+\frac{s}{12}
+ -\frac{s(s+1)}2\int_1^\infty B_2(\{t\})t^{-s-2}\,dt ,
+ \qquad B_2(y)=y^2-y+\tfrac16.
+\]
+For $|s-1|\le3/4$, $|B_2|\le1/6$, $|s|\le7/4$, $|s+1|\le11/4$, and $\Re s+1\ge5/4$ yield
+\[
+ \left|\zeta(s)-\frac1{s-1}\right|\le\frac12+\frac7{48}+\frac{77}{240}=\frac{29}{30}<1,
+ \qquad |G(s)-1|\le\frac{29}{40}.
+\]
+(This zero-free disc is formally verified unconditionally in Lean as
+\texttt{MertensRH.riemannZeta\_disk\_zero\_free}.)
+Under RH, $Z_{-r}(s)=s^{-1}\exp(-r\log G(s))=\sum_{j\ge0}\gamma_{-r,j}(s-1)^j$
+is holomorphic on a neighbourhood of $|s-1|\le3/4$ with $|\gamma_{-r,j}|\ll_r(4/3)^j$.
+Shifting the Perron integral of $\zeta(s)^{-r}x^s/s$ to $d=1/2+\alpha$
+($\alpha=X^{-1/(r+1)}/\log X$) around the real slit $[d,1]$ yields
+\[
+ \sum_{n\le x}\mu_r(n)=\mathcal H_r(x)+O_r\big(\sqrt x\,\exp(C_r\Phi_r(X))\big),
+ \qquad
+ \mathcal H_r(x)=-\frac{\sin(\pi r)}{\pi}\,x
+ \int_0^{1/2} e^{-Xu}u^r Z_{-r}(1-u)\,du ,
+\]
+where $\Phi_r(X)=X^{r/(r+1)}/\log X$. Truncating the Taylor series at $N=\lfloor X/2\rfloor$
+gives
+\[
+ \mathcal H_r(x)=-\frac{\sin(\pi r)}{\pi}\frac{x}{X^{r+1}}
+ \sum_{j=0}^{\lfloor X/2\rfloor}
+   \frac{(-1)^j\gamma_{-r,j}\Gamma(r+j+1)}{X^j}
+ +O_r(\sqrt x).
+\]
+For $f_{r,k}$ with Dirichlet series $\zeta(2s)^k\zeta(s)^{-r}$,
+convolution $f_{r,k}(n)=\sum_{m^2\mid n}\tau_k(m)\mu_r(n/m^2)$ gives
+\[
+ \sum_{n\le x} f_{r,k}(n)
+ =\sum_{m\le\sqrt x}\tau_k(m)\mathcal H_r(x/m^2)
+   +O_{r,k}(\sqrt x\exp(C_{r,k}\Phi_r(X))).
+\]
+
+\subsection*{Reciprocal-weighted sums (RH)}
+Write $S(u)=\sum_{n\le u}g(n)$ for $g=\mu$ or $\lambda$. From
+$S(u)\ll\sqrt u\,e^{C\Phi_1(\log u)}$, partial summation and $\sigma\downarrow 1$
+give $\sum_{n\le x}g(n)/n=S(x)/x-\int_x^\infty S(u)u^{-2}\,du$, whence
+\[
+ \Big|\sum_{n\le x}\frac{g(n)}{n}\Big|\ll x^{-1/2}\exp(C\Phi_1(X)).
+\]
+
+\subsection*{Nonintegral powers $\mu_r$ in arithmetic progressions (Dirichlet GRH)}
+Put $B_{q,r}(s)=G(s)^{-r}\prod_{p\mid q}(1-p^{-s})^{-r}$ and
+\[
+ \mathcal H_r(x;q)=-\frac{\sin(\pi r)}{\pi\varphi(q)}
+   \int_{1/2}^1 x^s(1-s)^r B_{q,r}(s)\,\frac{ds}{s}.
+\]
+For fixed $r,\delta>0$ and all $q\ge x^\delta$, splitting conductors at $l_0=x^{\delta/2}$
+and shifting high conductors to $\eta=2/(\delta X)$ ($0<r\le1$) or
+$\eta=C_{r,\delta}X^{-1/r}/\log X$ ($r>1$), while shifting low conductors to
+$d=1/2+1/\log X$ and extracting the real slit on the principal character, gives uniformly
+on unit classes $a\bmod q$,
+\[
+ |S_{\mu_r}(x;q,a)-\mathcal H_r(x;q)|\ll_{r,\delta}\sqrt x
+ \begin{cases}
+ X^{1+r^2/4}, &0<r\le1,\\
+ \exp(C_{r,\delta} X^{1-1/r}/\log X),&r>1 .
+ \end{cases}
+\]
+
+% ============================================================================
+\section{Sharp-Cutoff $L^p$ Character Norms and Uncentered BDH Variance}
+% ============================================================================
+
+\noindent\textit{Note:} The sharp-cutoff uncentered Barban--Davenport--Halberstam
+variance $V_g(x; x^\delta)\ll_\delta Qx\exp(C_\delta X^{1/2-\delta}/\log X)$
+and the squared Euler divisor weight bound $<149$ are formally verified end-to-end
+in Lean~4 as \texttt{MertensRH.thm1\_6\_bdh\_uncentered\_variance\_grh} and
+\texttt{MertensRH.euler\_divisor\_weight\_sq\_and\_r}; the $L^p(\mathcal F(Q))$
+character norm and smooth-cutoff variance $V_{g,w}$ are classical companions.
+
+\begin{itemize}
+\item \textbf{Theorem (Dirichlet GRH, sharp moments and uncentered variance):}
+Let $Q=x^\delta$, $0<\delta<1/2$. For both $g=\mu,\lambda$,
+\begin{align*}
+ \|M_g(x;\cdot)\|_{L^p(\mathcal F(Q))}
+   &\ll_{\delta,p}\sqrt x X^{1+p/4} &&(1\le p\le1+2\delta),\\
+ V_g(x;Q)&\ll_\delta Qx\exp(C_\delta X^{1/2-\delta}/\log X).
+\end{align*}
+For every fixed $\delta>0$ and $w\in C_c^\infty(0,\infty)$ one has
+$V_{g,w}(x;x^\delta)\ll_{w,\delta}x^{1+\delta}\log x$.
+\end{itemize}
+
+\subsection*{Proof outline}
+For $R=x^\Delta$ ($0<\Delta<1/2$) and $H=\sqrt x/R$, define the weighted primitive measure
+$\nu_R f=R^{-2}\sum_{R/2<l\le R}(l/\varphi(l))\sum_{\chi\bmod l}^* f(\chi)$ and
+a smooth cutoff $w_H$ supported on $[0,1]$ transitioning on $[1-1/H,1]$.
+The boundary difference $x-x/H<n\le x$ has squared $\nu_R$-norm $O(x)$ by the large sieve.
+Partitioning dyadic height intervals $[B,2B]$ into translated windows of length
+$b=\min(B,H)$ yields budget ratio $\log(R^2b)/\log(Rb)\ge 1+2\Delta=\vartheta$
+and shifted analytic conductor logarithm $D+u+O(1)$ with $u=\log^+(B/H)$.
+Applying the budget-moment estimate with $r=p\le\vartheta$ at $\eta=1/\log R$ yields
+$\|M_g(x;\cdot)\|_{L^p(\mathcal F(Q))}\ll_{\delta,p}\sqrt x X^{1+p/4}$.
+Applying it at $r=2$ and $\eta=C_\Delta X^{-(1+2\Delta)/2}/\log X$ yields
+$\nu_R|M_g(x;\cdot)|^2\ll_\Delta x\exp(C'_\Delta X^{1/2-\Delta}/\log X)$.
+Grouping $V_g(x;Q)=\sum_{Q/2<q\le Q}\varphi(q)^{-1}\sum_{\psi\bmod q}|M_g(x;\psi)|^2$
+by $m=q/l$ uses $\sum_{m\ge1}A(m)^2/(m\varphi(m))\ll1$ for $m\le M_0=\exp(K_\delta X/\log X)$,
+and the individual Perron bound $|M_g(x;\psi)|\ll_{D_1}\sqrt x\exp(C_{D_1}X/\log X)$
+for $m>M_0$, giving the sharp-cutoff variance.
+For fixed $w\in C_c^\infty(0,\infty)$ and $Q=x^\delta$, taking $\eta=1/\log R$
+with $r=\vartheta=2$ for $m\le\sqrt Q$ and partial summation with the individual bound
+for $m>\sqrt Q$ yields $V_{g,w}(x;x^\delta)\ll_{w,\delta}x^{1+\delta}\log x$.
+
+% ============================================================================
+\section{Reduced Rational Frequencies and Rational-Arc Exponential Sums}
+% ============================================================================
+
+\noindent\textit{Note:} The global uniform bound $\sup_{\alpha\in\mathbb R}|T_g(x,\alpha)|\ll x^{3/4}X^{3/4}$
+and all three short-interval all-origin, all-frequency exponential-sum bounds
+(fixed exponent $y=x^\phi$, uniform $\sqrt x\le y\le x$, and uniform $o(y)$
+cancellation down to $\sqrt x\exp(A\sqrt X/\log X)$) are 100\% formally verified
+end-to-end in Lean~4 in \texttt{MertensRH.EndToEndClosures} and
+\texttt{MertensRH.ShortIntervalExpsum}, and appear as Theorem~1.6 of
+\texttt{paper/main.pdf}. This section preserves the classical reduced-rational
+and individual rational-arc refinements.
+
+\begin{itemize}
+\item \textbf{Reduced rational frequencies (Dirichlet GRH):}
+For $g\in\{\mu,\lambda\}$ and a reduced fraction $a/q$ ($q\ge1$),
+\[
+ |T_g(x,a/q)|\ll\sqrt{qx}\min\{e^{C\Phi_1(X)},\ X^{5/4}e^{CX/\log(2q)}\}.
+\]
+For $J=\lfloor\sqrt x/X\rfloor$, $q\le J$, and $|\beta|\le 1/(qJ)$,
+\[
+ |T_g(x,a/q+\beta)|\ll \sqrt{qx}X^{1/4}\big(\sqrt{1+x|\beta|}+X\big)+x^{1/2+7/200+o(1)}.
+\]
+\end{itemize}
+
+\subsection*{Proof of the reduced rational and rational-arc bounds}
+For reduced $a/q$ with $q\le\sqrt x$ and $\beta=0$, shifting the Mellin integral
+in the GCD--Gauss decomposition to $\eta_c=(\sqrt X\log X)^{-1}$ gives
+$T_g(x,a/q)\ll\sqrt{qx}\exp(C\Phi_1(X))$. When $\log q\ge K\Phi_1(X)$,
+splitting conductors at $l=\sqrt q$, shifting $l\ge\sqrt q$ to $\eta_l=2/\log q$,
+and using the weight bound $\sum_{l<\sqrt q,d}v_{d,l}\sqrt{l/q}\ll q^{-1/8+o(1)}$
+for small conductors yields the sharper $\sqrt{qx}X^{5/4}e^{2X/\log q}$ branch.
+For $q>\sqrt x$, the global uniform bound $\sup_\alpha|T_g(x,\alpha)|\ll x^{3/4}X^{3/4}$
+already implies both branches of the minimum. The individual rational-arc bound
+for $q\le J=\lfloor\sqrt x/X\rfloor$ and $|\beta|\le 1/(qJ)$ follows from the
+same Mellin decomposition at $\eta_l=100/X$ before substituting $q\le J$ and
+$q|\omega|\ll x/J$.

@@ -1,13 +1,13 @@
 {
   "status": "PASS",
-  "mertensrh_file_count": 52,
-  "mertensrh_theorem_count": 239,
-  "mertensrh_max_file_lines": 338,
+  "mertensrh_file_count": 76,
+  "mertensrh_theorem_count": 318,
+  "mertensrh_max_file_lines": 450,
   "conjectures_file_count": 27,
   "conjectures_neg_moments_targets": 24,
   "conjectures_total_lines": 78261,
-  "total_lean_file_count": 79,
-  "total_audited_theorems": 263,
+  "total_lean_file_count": 103,
+  "total_audited_theorems": 342,
   "errors": 0,
   "mertensrh_warnings": 0,
   "forbidden_source_patterns": "none",
@@ -1211,6 +1211,401 @@
       "Classical.choice",
       "Quot.sound",
       "propext"
+    ],
+    "dirichletGRH_of_nonvanishing_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "dirichletGRH_implies_RH": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "riemannHypothesis_of_nonvanishing_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thm1_1_critical_endpoint_zeta_grh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thm1_3_mertens_liouville_grh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "moebius_coprime_eq_sum_smoothDivs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "apSum_mobius_smooth_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sum_smoothSet_inv_sqrt_le_prod": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inv_sqrt_mul_smooth_euler_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "z13_ap_mobius_all_classes_polylog": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thm1_5_mobius_all_classes_polylog_grh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primSet_one_card_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercriticalMeanSquare_dirichlet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercriticalMeanSquare_zeta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "integrableOn_ite_continuous_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hybridAvg_markov_gen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "dirSuppBound_UOv_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "dirSuppBound_ULong0_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "dirSuppBound_ULongJ_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "dirSmooth_linear_sum_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BPolyLin_suppBound_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PLayer_pred_disjoint_QLayer_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PLong0_disjoint_PLayer_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PLongJ_disjoint_PLayer_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gwWeight_eq_bs_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercriticalMeanSquare_unified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "zeta_gw_uniform_any_b": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "norm_LFunction_two_lineS_le_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pointwise_Y_cap_q1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sum_inv_sq_Icc_le_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sum_higher_primePow_le_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primeAmp_eq_exp_div_sqrt_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primeAmp_sq_eq_exp_div_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primeAmp_sq_eq_rpow_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gwTerm_prime_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gwTerm_prime_sq_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gw_sum_split_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SVal_eq_sum_PLayer_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "flag_true_num_tail_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "residual_short_sq_le_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "residual_long_sq_le_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_gw_cover_unified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inv_le_rpow_neg_div_log_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_tail_thresholds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_m0_prep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_UOv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_ULong0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_ULongJ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_weighted_tail_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compact_layer_cake_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_section4_thresholds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BPoly_support_ge_one_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "measurableSet_GoodBlocks_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "measurableSet_Surv_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "surv_goodBlocks_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "surv_prev_R_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_block_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_residual_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "halving_tree_partition_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_single_modulus_moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "supercritical_single_modulus_moment_neg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "short_interval_small_block_pointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Kint_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistedV_si_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "short_interval_divisor_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "dyadic_symmetric_cover_si": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "small_dyadic_pow_sum_si": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "high_dyadic_inv_sum_si": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sum_disjoint_dyadic_le_Icc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expsum_sharp_blocks_si": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stationary_shell_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "short_interval_kernel_integrable_setup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nonstat_Kint_le_div_B": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "short_interval_stationary_shell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "short_interval_vertical_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "short_interval_master_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thm1_6_expsum_short_interval_phi_grh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thm1_6_expsum_short_interval_uniform_grh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thm1_6_expsum_short_interval_cancellation_grh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ]
   },
   "axioms_by_conjectures_target": {
@@ -1359,6 +1754,7 @@
     "MertensRH/EulerSmallPrimes.lean": 92,
     "MertensRH/EulerTail.lean": 122,
     "MertensRH/FiniteModels.lean": 79,
+    "MertensRH/GRHBridge.lean": 148,
     "MertensRH/GramOperator.lean": 56,
     "MertensRH/GramRows.lean": 100,
     "MertensRH/HFunction.lean": 73,
@@ -1372,6 +1768,9 @@
     "MertensRH/HybridWindowRows.lean": 127,
     "MertensRH/LayeredIntegration.lean": 109,
     "MertensRH/MainTheorems.lean": 84,
+    "MertensRH/MobiusAllClasses.lean": 268,
+    "MertensRH/MobiusSmoothEuler.lean": 304,
+    "MertensRH/MobiusSmoothIdentity.lean": 397,
     "MertensRH/MomentParameters.lean": 86,
     "MertensRH/MomentPointwise.lean": 95,
     "MertensRH/Nonvacuity.lean": 107,
@@ -1382,12 +1781,32 @@
     "MertensRH/Scales.lean": 55,
     "MertensRH/SchurGramDensityFree.lean": 118,
     "MertensRH/SchurHelpers.lean": 88,
+    "MertensRH/ShortIntervalDyadic.lean": 226,
+    "MertensRH/ShortIntervalExpsum.lean": 259,
+    "MertensRH/ShortIntervalGrid.lean": 361,
+    "MertensRH/ShortIntervalGridCore.lean": 265,
+    "MertensRH/ShortIntervalKernel.lean": 357,
+    "MertensRH/ShortIntervalMaster.lean": 350,
+    "MertensRH/ShortIntervalNonStat.lean": 168,
+    "MertensRH/ShortIntervalReduction.lean": 403,
+    "MertensRH/ShortIntervalShell.lean": 450,
+    "MertensRH/ShortIntervalSmallBlock.lean": 361,
     "MertensRH/SingleLine.lean": 100,
     "MertensRH/StartingPoint.lean": 45,
+    "MertensRH/SupercriticalHybridBase.lean": 399,
+    "MertensRH/SupercriticalHybridExit.lean": 341,
+    "MertensRH/SupercriticalHybridLong.lean": 295,
+    "MertensRH/SupercriticalHybridMoment.lean": 256,
+    "MertensRH/SupercriticalHybridTail.lean": 358,
+    "MertensRH/SupercriticalHybridUnion.lean": 434,
+    "MertensRH/SupercriticalZetaCover.lean": 448,
+    "MertensRH/SupercriticalZetaGW.lean": 393,
+    "MertensRH/SupercriticalZetaRes.lean": 270,
+    "MertensRH/SupercriticalZetaSplit.lean": 421,
     "MertensRH/TailBounds.lean": 76,
     "MertensRH/UnconditionalDischarges.lean": 211,
-    "MertensRH.lean": 37,
-    "AxiomsAudit.lean": 323
+    "MertensRH.lean": 61,
+    "AxiomsAudit.lean": 404
   },
   "conjecture_line_counts": {
     "Conjectures/Goldbach/RoughFifthMass.lean": 657,
