@@ -1,0 +1,51 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Critical-Endpoint Negative Moments of the Riemann Zeta-Function and Dirichlet L-Functions under RH and GRH, with Improved Bounds for M(x) and L(x)",
+  "creators": [
+    {
+      "name": "Luo, Zhengwang",
+      "affiliation": "Sichuan University"
+    },
+    {
+      "name": "Zhang, Jingshuo",
+      "affiliation": "Heilongjiang University"
+    },
+    {
+      "name": "Song, Xidan",
+      "affiliation": "Wuhan University"
+    },
+    {
+      "name": "Contributors from the Goldbach Open Conjecture Platform and the Zhihu AI4S Community",
+      "affiliation": "Goldbach Open Conjecture Platform (https://www.goldbach.tech/)"
+    }
+  ],
+  "description": "<p>Assuming the Riemann hypothesis (RH), we resolve the critical endpoint <em>k = 1/2</em> of Gonek's negative-moment conjecture in the shift regime <em>&eta; &ge; c / log T</em>: uniformly for <em>c / log T &le; &eta; &le; 1/4</em>, the dyadic mean <em>I<sub>-1/2</sub>(&eta;, T) = T<sup>-1</sup> &int;<sub>T</sub><sup>2T</sup> |&zeta;(1/2 + &eta; + it)|<sup>-1</sup> dt</em> satisfies <em>I<sub>-1/2</sub>(&eta;, T) &asymp;<sub>c</sub> &eta;<sup>-1/4</sup></em>, removing the super-polylogarithmic endpoint factor of Bui, Florea, and Heycock. Under the generalized Riemann hypothesis for Dirichlet <em>L</em>-functions (Dirichlet GRH), the same halving-schedule stopping tree weighted by truncated short-prime exponential polynomials yields the conductor-family negative-moment bound <em>E<sub>F(Q)</sub> |L(1/2 + &eta; + it, &chi;)|<sup>-2k</sup> &ll;<sub>k,c</sub> &eta;<sup>-k<sup>2</sup></sup></em> for all <em>0 &lt; k &le; 1</em> (giving <em>O<sub>c</sub>(log Q)</em> at <em>k = 1, &eta; = c / log Q</em>, together with H&ouml;lder and Mertens exceptional-modulus counts), as well as density-free single-modulus hybrid negative moments for <em>1/L(s, &chi;)</em> and <em>L(2s, &chi;<sup>2</sup>)/L(s, &chi;)</em> in both the sharp and supercritical regimes.</p><p>As an application on RH alone, writing <em>X = log x</em>, we prove that the summatory functions <em>M(x) = &sum;<sub>n &le; x</sub> &mu;(n)</em> and <em>L(x) = &sum;<sub>n &le; x</sub> &lambda;(n)</em> satisfy <em>M(x), L(x) &ll; x<sup>1/2</sup> exp(C X<sup>1/2</sup> / log X)</em>, together with <em>&sum;<sub>n &le; x</sub> g(n)/n &ll; x<sup>-1/2</sup> exp(C X<sup>1/2</sup> / log X)</em> for <em>g &isin; {&mu;, &lambda;}</em>, saving a full factor of <em>(log X)<sup>1/2</sup></em> inside the exponent over Bui, Florea, and Heycock. We also construct an unconditional model showing that the specified scalar block-tail bounds alone do not imply an exponent <em>o(X<sup>1/2</sup> / log X)</em>, even along curved contours. Companion Lean 4 (v4.36.0) formalizations under standard axioms only are provided in <a href=\"https://github.com/Visio-Vanitas/neg-moments-grh\">https://github.com/Visio-Vanitas/neg-moments-grh</a>.</p><p><strong>Corresponding author:</strong> Xidan Song (Wuhan University, liuqingdamafen@whu.edu.cn).</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Negative moments",
+    "Gonek conjecture",
+    "Riemann zeta-function",
+    "Dirichlet L-functions",
+    "Riemann hypothesis",
+    "Generalized Riemann hypothesis",
+    "Mertens function",
+    "Liouville function",
+    "Lean 4",
+    "Formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Visio-Vanitas/neg-moments-grh",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://www.goldbach.tech/",
+      "relation": "isPartOf",
+      "resource_type": "other"
+    }
+  ]
+}

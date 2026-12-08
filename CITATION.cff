@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you cite this preprint or its Lean 4 formalization, please use the metadata below."
+title: "Critical-Endpoint Negative Moments of the Riemann Zeta-Function and Dirichlet L-Functions under RH and GRH, with Improved Bounds for M(x) and L(x)"
+type: software
+authors:
+  - family-names: Luo
+    given-names: Zhengwang
+    affiliation: "Sichuan University, Chengdu, China"
+    email: luozhengwang@stu.scu.edu.cn
+  - family-names: Zhang
+    given-names: Jingshuo
+    affiliation: "Heilongjiang University, Harbin, China"
+    email: 370959657@qq.com
+  - family-names: Song
+    given-names: Xidan
+    affiliation: "Wuhan University, Wuhan, China"
+    email: liuqingdamafen@whu.edu.cn
+  - name: "Contributors from the Goldbach Open Conjecture Platform and the Zhihu AI4S Community"
+    website: "https://www.goldbach.tech/"
+repository-code: "https://github.com/Visio-Vanitas/neg-moments-grh"
+url: "https://www.goldbach.tech/"
+license: CC-BY-4.0
+date-released: "2026-12-08"
+keywords:
+  - Negative moments
+  - Gonek conjecture
+  - Riemann zeta-function
+  - Dirichlet L-functions
+  - Riemann hypothesis
+  - Generalized Riemann hypothesis
+  - Mertens function
+  - Liouville function
+  - Lean 4
+  - Formal verification

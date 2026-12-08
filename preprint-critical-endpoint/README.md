@@ -1,14 +1,45 @@
-# Standalone Preprint: Critical-Endpoint Negative Moments & Sharp Bounds for $M(x), L(x)$
+# Critical-Endpoint Negative Moments Preprint (Zenodo & arXiv Bundles)
 
-Focused 19-page AMS preprint extracted from [`Visio-Vanitas/neg-moments-grh`](https://github.com/Visio-Vanitas/neg-moments-grh), directly addressing:
+This directory contains the standalone preprint:
 
-1. **Critical endpoint $k = 1/2$ of Gonek's (1989) negative moment conjecture** in the shift regime $\eta \ge c/\log T$ under RH: $I_{-1/2}(\eta, T) \asymp_c \eta^{-1/4}$ (closing the quasi-polylogarithmic gap left at $k = 1/2$ by Bui–Florea–Heycock, [`arXiv:2610.27591v1`](https://arxiv.org/abs/2610.27591v1), Theorem 1.2).
-2. **Critical endpoint $k = 1$ over primitive conductors $\mathcal{F}(Q)$** under Dirichlet GRH ($\mathbb{E}_{\mathcal{F}(Q)}|L(1/2+\eta+it,\chi)|^{-2k} \ll_{k,c} \eta^{-k^2}$ for $0 < k \le 1$, plus Hölder $O_m(Q b^{-m/(m+1)})$ and Mertens $O((Q/b)(\log\log 3Q)^2)$ exceptional-modulus counts) and **density-free single-modulus hybrid negative moments** (sharp $0 < r \le \theta \le 1$ and supercritical $r = 1 > \theta$).
-3. **Sharp RH bounds for $M(x), L(x)$, and reciprocal sums** ($\sqrt{x}\exp(C\sqrt{\log x}/\log\log x)$, saving $\sqrt{\log\log x}$ inside the exponent over Bui–Florea–Heycock, Theorem 1.4), paired with an **unconditional curved-contour obstruction** showing scalar block-tail inputs alone cannot pass $\sqrt{\log x}/\log\log x$.
+> **Critical-Endpoint Negative Moments of the Riemann Zeta-Function and Dirichlet $L$-Functions under RH and GRH, with Improved Bounds for $M(x)$ and $L(x)$**
+> Zhengwang Luo (Sichuan University), Jingshuo Zhang (Heilongjiang University), Xidan Song\* (Wuhan University), and Contributors from the Goldbach Open Conjecture Platform and the Zhihu AI4S Community (`https://www.goldbach.tech/`)
 
-All theorems stated in this preprint are **100% end-to-end formally verified in Lean 4 (`v4.36.0`)** inside [`../lean/`](../lean/) under standard axioms `[propext, Classical.choice, Quot.sound]` only.
+## Directory Layout
 
-## Files
-- Compiled PDF (19 pages, 0 errors, 0 warnings, 0 overfull boxes): [`main.pdf`](main.pdf)
-- LaTeX source: [`main.tex`](main.tex) and [`sections/`](sections/)
-- Isolated-compile-tested arXiv upload bundle: [`arxiv-bundle/critical_negative_moments_arxiv.tar.gz`](arxiv-bundle/critical_negative_moments_arxiv.tar.gz)
+- `main.tex`, `sections/*.tex`: LaTeX source (`\documentclass[11pt,a4paper]{article}`, Page-1 affiliations & emails).
+- `main.pdf`: Compiled preprint PDF (0 warnings, 0 overfull/underfull boxes).
+- `zenodo-bundle/`: Ready-to-upload Zenodo preprint package:
+  - `critical_negative_moments_preprint.pdf` — Primary PDF (upload first for inline Zenodo PDF preview).
+  - `critical_negative_moments_source.zip` — Complete self-contained LaTeX source + `.zenodo.json` + `CITATION.cff`.
+- `arxiv-bundle/critical_negative_moments_arxiv.tar.gz`: Flat LaTeX source tarball for arXiv submission.
+
+## Automated GitHub -> Zenodo PDF Release Setup
+
+The repository root includes official Zenodo metadata (`.zenodo.json`), `CITATION.cff`, the standalone publisher `scripts/zenodo_publish.py`, and the ready-to-enable GitHub Actions workflow template `scripts/zenodo-publish.workflow.yml`, which uploads `critical_negative_moments_preprint.pdf` **first** so Zenodo displays the PDF inline on the record homepage.
+
+### Option A: One-Command Direct Publish from Local Terminal
+```bash
+ZENODO_TOKEN="<your_zenodo_token>" python3 scripts/zenodo_publish.py \
+  preprint-critical-endpoint/zenodo-bundle/critical_negative_moments_preprint.pdf \
+  preprint-critical-endpoint/zenodo-bundle/critical_negative_moments_source.zip
+```
+*(Add `ZENODO_SANDBOX=true` to test on `sandbox.zenodo.org`, or `ZENODO_PUBLISH=false` to upload an unpublished draft for preview in your Zenodo dashboard.)*
+
+### Option B: Automatic GitHub Tag -> Zenodo Release via GitHub Actions
+1. **Enable the workflow file** (requires GitHub CLI `workflow` scope once):
+   ```bash
+   gh auth refresh -h github.com -s workflow
+   mkdir -p .github/workflows
+   cp scripts/zenodo-publish.workflow.yml .github/workflows/zenodo-publish.yml
+   git add .github/workflows/zenodo-publish.yml && git commit -m "Enable Zenodo workflow" && git push
+   ```
+2. **Create a Zenodo Personal Access Token**:
+   - Sign in at `https://zenodo.org` -> *Applications* -> *Personal access tokens* -> *New token*.
+   - Enable scopes **`deposit:write`** and **`deposit:actions`**.
+3. **Add Token to GitHub Repository Secrets**:
+   - In `https://github.com/Visio-Vanitas/neg-moments-grh/settings/secrets/actions`, add repository secret **`ZENODO_TOKEN`**.
+4. **Trigger Automatic Release**:
+   - Either push a version tag (`git tag v1.0.0 && git push origin v1.0.0`) or click **Actions -> Publish Preprint PDF to Zenodo -> Run workflow**.
+5. **Subsequent Versions under the Same Concept DOI** *(optional)*:
+   - After v1.0.0 is published on Zenodo, save its numeric Record ID as a GitHub Repository Variable named **`ZENODO_RECORD_ID`**. Future tags (`v1.1.0`, `v2.0.0`) will automatically publish new versions under the same Zenodo Concept DOI.

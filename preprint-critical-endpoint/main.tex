@@ -1,11 +1,15 @@
-\documentclass[11pt,reqno]{amsart}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amssymb,booktabs,array}
+\usepackage{lmodern}
 \usepackage[expansion=false]{microtype}
-\setlength{\emergencystretch}{1em}
+\usepackage[reqno]{amsmath}
+\usepackage{amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\setlength{\textwidth}{5.95in}
-\calclayout
+
+\setlength{\emergencystretch}{1.5em}
 \numberwithin{equation}{section}
 
 \theoremstyle{plain}
@@ -26,47 +30,51 @@
 \hypersetup{
   pdfauthor={Zhengwang Luo; Jingshuo Zhang; Xidan Song; Contributors from the Goldbach Open Conjecture Platform and the Zhihu AI4S Community},
   pdftitle={Critical-Endpoint Negative Moments of the Riemann Zeta-Function and Dirichlet L-Functions under RH and GRH, with Improved Bounds for M(x) and L(x)},
+  pdfsubject={Analytic Number Theory; Formal Verification in Lean 4},
   pdfkeywords={Negative moments, Gonek conjecture, Riemann zeta-function, Dirichlet L-functions, Riemann hypothesis, generalized Riemann hypothesis, Mertens function, Liouville function, Lean 4}
 }
 
-\title[Critical-endpoint negative moments and $M(x)$]{Critical-Endpoint Negative Moments of the Riemann Zeta-Function and Dirichlet $L$-Functions under RH and GRH, with Improved Bounds for $M(x)$ and $L(x)$}
+\title{\textbf{Critical-Endpoint Negative Moments of the Riemann Zeta-Function\\
+and Dirichlet $L$-Functions under RH and GRH,\\[2pt]
+with Improved Bounds for $M(x)$ and $L(x)$}}
 
-\author[Z. Luo]{Zhengwang Luo}
-\address[Z. Luo]{Sichuan University, Chengdu, China}
-\email{luozhengwang@stu.scu.edu.cn}
+\author{%
+\begin{tabular}{c}
+Zhengwang Luo\textsuperscript{1}\qquad
+Jingshuo Zhang\textsuperscript{2}\qquad
+Xidan Song\textsuperscript{3,*}\\[0.6em]
+\href{https://www.goldbach.tech/}{Contributors from the Goldbach Open Conjecture Platform}\\
+\href{https://www.goldbach.tech/}{and the Zhihu AI4S Community}\\[0.15em]
+{\small\url{https://www.goldbach.tech/}}\\[0.7em]
+{\small\textsuperscript{1}Sichuan University, Chengdu, China,
+\href{mailto:luozhengwang@stu.scu.edu.cn}{\nolinkurl{luozhengwang@stu.scu.edu.cn}}}\\[0.2em]
+{\small\textsuperscript{2}Heilongjiang University, Harbin, China,
+\href{mailto:370959657@qq.com}{\nolinkurl{370959657@qq.com}}}\\[0.2em]
+{\small\textsuperscript{3}Wuhan University, Wuhan, China,
+\href{mailto:liuqingdamafen@whu.edu.cn}{\nolinkurl{liuqingdamafen@whu.edu.cn}}}\\[0.2em]
+{\small\textsuperscript{*}Corresponding author}
+\end{tabular}}
 
-\author[J. Zhang]{Jingshuo Zhang}
-\address[J. Zhang]{Heilongjiang University, Harbin, China}
-\email{370959657@qq.com}
-
-\author[X. Song]{Xidan Song$^*$}
-\address[X. Song]{Wuhan University, Wuhan, China}
-\email{liuqingdamafen@whu.edu.cn}
-
-\author[Goldbach \& Zhihu AI4S]{Contributors from the Goldbach Open Conjecture Platform and the Zhihu AI4S Community}
-\urladdr{https://www.goldbach.tech/}
-\thanks{$^*$Corresponding author.}
-
-\subjclass[2020]{Primary 11M26, 11N37; Secondary 11M06, 68V20}
-\keywords{Negative moments, Gonek conjecture, Riemann zeta-function, Dirichlet $L$-functions, Riemann hypothesis, generalized Riemann hypothesis, Mertens function, Liouville function, formal verification}
-\date{December 8, 2026}
+\date{8 December 2026}
 
 \begin{document}
 
+\maketitle
+
 \begin{abstract}
-Assuming the Riemann hypothesis (RH), we resolve the critical endpoint $k=1/2$
-of Gonek's negative-moment conjecture in the shift regime $\eta\ge c/\log T$:
-uniformly for $c/\log T\le\eta\le 1/4$, the dyadic mean
+\noindent Assuming the Riemann hypothesis (RH), we resolve the critical endpoint
+$k=1/2$ of Gonek's negative-moment conjecture in the shift regime
+$\eta\ge c/\log T$: uniformly for $c/\log T\le\eta\le 1/4$, the dyadic mean
 $I_{-1/2}(\eta,T)=T^{-1}\int_T^{2T}|\zeta(1/2+\eta+it)|^{-1}\,dt$ satisfies
-$I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}$. At $\eta\asymp1/\log T$ this removes
-the factor $\exp\{C\log\log T(\log_3T/\log_4T)^2\}$ in the endpoint upper
-bound of Bui, Florea, and Heycock, a factor that is $T^{o(1)}$ but grows faster
-than every fixed power of $\log T$.
-Under the generalized Riemann hypothesis for Dirichlet $L$-functions (Dirichlet
-GRH), the same halving-schedule stopping tree weighted by truncated short-prime
-exponential polynomials establishes the conductor-family negative-moment bound
+$I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}$. At $\eta\asymp 1/\log T$, this removes
+the endpoint factor $\exp\{C\log\log T\allowbreak(\log_3 T/\log_4 T)^2\}$ of
+Bui, Florea, and Heycock, which is $T^{o(1)}$ but grows faster than every fixed
+power of $\log T$. Under the generalized Riemann hypothesis for Dirichlet
+$L$-functions (Dirichlet GRH), the same halving-schedule stopping tree weighted
+by truncated short-prime exponential polynomials yields the conductor-family
+bound
 $\mathbb E_{\mathcal F(Q)}|L(1/2+\eta+it,\chi)|^{-2k}\ll_{k,c}\eta^{-k^2}$ for
-all $0<k\le 1$, $c/\log Q\le\eta\le1/4$, and $|t|\le100\log Q$. In particular,
+all $0<k\le 1$, $c/\log Q\le\eta\le 1/4$, and $|t|\le 100\log Q$. In particular,
 this yields the critical second moment $O_c(\log Q)$ at $k=1$ and
 $\eta=c/\log Q$, together with H\"older $O_m(Q\beta^{-m/(m+1)})$ and Mertens
 $O((Q/\beta)(\log\log(3Q))^2)$ exceptional-modulus counts. At a single modulus,
@@ -85,9 +93,13 @@ model showing that the specified scalar block-tail bounds alone do not imply an
 exponent $o(\sqrt X/\log X)$, even along curved contours. A Lean~4
 (\texttt{v4.36.0}) ledger records the exact formal scope of our machine-checked
 closures under standard axioms only.
-\end{abstract}
 
-\maketitle
+\medskip
+\noindent\textbf{Keywords:} Negative moments; Gonek conjecture; Riemann
+zeta-function; Dirichlet $L$-functions; Riemann hypothesis; generalized Riemann
+hypothesis; Mertens function; Liouville function; formal verification.\\[2pt]
+\textbf{MSC 2020:} Primary 11M26, 11N37; Secondary 11M06, 68V20.
+\end{abstract}
 
 \setcounter{tocdepth}{1}
 \tableofcontents
