@@ -68,7 +68,8 @@ All **79 core modules** (`MertensRH`, `AxiomsAudit`, max 450 lines, 0 warnings) 
 
 | Directory | Contents | Verification Status |
 |---|---|---|
-| [`paper/`](paper/) | 31-page preprint-ready AMS manuscript (`main.tex`, `sections/`, `main.pdf`, MSC 2020, 25-entry bibliography) + `checks.py` | 0 LaTeX errors, 0 warnings, 0 overfull/underfull boxes; `checks.py` PASS |
+| [`paper/`](paper/) | 31-page unified AMS manuscript (`main.tex`, `sections/`, `main.pdf`, MSC 2020, 25-entry bibliography) + `checks.py` | 0 LaTeX errors, 0 warnings, 0 overfull/underfull boxes; `checks.py` PASS |
+| [`preprint-critical-endpoint/`](preprint-critical-endpoint/) | Focused 19-page standalone preprint on Gonek's (1989) critical-endpoint negative moments & sharp $M(x),L(x)$ bounds + isolated arXiv bundle | 0 LaTeX errors, 0 warnings, 0 overfull/underfull boxes; 100% Lean 4 verified |
 | [`lean/`](lean/) | Unified Lean 4 (`v4.36.0`, Mathlib `fc4f59e5`) library: 79 core `MertensRH`/`AxiomsAudit` files (max 450 lines) + 31 harvested `Conjectures` files (85,283 lines) | **110 files**, **375 audited declarations**, 0 `sorry`, 0 errors, standard axioms `[propext, Classical.choice, Quot.sound]` only |
 | [`notes/`](notes/) | Companion archive of classical extensions (`classical-extensions.tex`) | Synced with A2 scope |
 | [`verification/`](verification/) | 9 zero-dependency Python 3 standard-library verification scripts (`> 650,000` finite checks) | `./run_all.sh` **9/9 PASS** |

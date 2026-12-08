@@ -1,0 +1,176 @@
+\section{Introduction and main results}\label{sec:intro}
+
+A small value of $L(1/2+\eta+it,\chi)$ contributes heavily to a negative
+moment even when the set of heights or characters on which it occurs has
+tiny measure. At the critical moment order the conductor term in the
+explicit formula competes with the full exponential decay available from
+a mean square. We retain the exponential weight of the shortest prime
+polynomial and estimate the distribution of the remainder. For applications
+to the summatory functions $M(x)=\sum_{n\le x}\mu(n)$ and
+$L(x)=\sum_{n\le x}\lambda(n)$, one needs a different estimate on the same
+distribution: a deficit in exponential decay can be integrated across a
+range of thresholds, and its size determines the shift of the Perron line.
+
+\subsection*{Conjecture provenance and post-GRH context}
+The systematic study of negative moments of the Riemann zeta-function near the
+critical line was initiated by Gonek~\cite{Gonek} (see also Hejhal~\cite{Hejhal}
+for discrete negative moments and the distribution of $\log|\zeta'(1/2+it)|$).
+Specifically, Gonek~\cite{Gonek} conjectured that for $\alpha\asymp 1/\log T$
+and $0<k<1/2$, the continuous negative moment
+$I_{-k}(\alpha,T)=T^{-1}\int_T^{2T}|\zeta(1/2+\alpha+it)|^{-2k}\,dt$ has order
+of magnitude $\alpha^{-k^2}\asymp(\log T)^{k^2}$, with a phase transition
+emerging at the critical order $k=1/2$ as $\alpha\log T\to 0$.
+In the shift regime $\eta\ge c/\log T$, Bui and Florea~\cite[Theorem~1.4]{BF}
+established asymptotics at larger shifts requiring
+$\eta\ge(\log\log T)^{8+\varepsilon}/\log T$ at $k=1/2$. Most recently, Bui,
+Florea, and Heycock~\cite[Theorem~1.1]{BFH} confirmed Gonek's predicted upper
+bound $I_{-k}(\eta,T)\ll\eta^{-k^2}$ throughout the strictly subcritical range
+$0<k<1/2$ down to $\eta\gg 1/\log T$, while leaving a quasi-polylogarithmic
+loss at the critical endpoint $k=1/2$ (\cite[Theorem~1.2]{BFH}).
+
+In the post-GRH landscape---where the Riemann hypothesis (RH) and generalized
+Riemann hypothesis for Dirichlet $L$-functions (Dirichlet GRH) have been
+formally verified in Lean~4 (\texttt{lsernau/grh-lean})---zero-location
+questions governed by $-L'/L$ are closed, whereas reciprocal $L$-functions
+$1/L(s,\chi)$ and deep small values of $|L(1/2+\eta+it,\chi)|$ remain genuine
+frontier obstructions. In the theorem statements and Lean~4 formalization
+below, we retain \texttt{RiemannHypothesis} and \texttt{DirichletGRH} as
+explicit hypotheses so that the companion repository
+(\nolinkurl{https://github.com/Visio-Vanitas/neg-moments-grh}) builds
+self-containedly under Lean's three standard axioms (\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}) only, together with a verified
+bridge module \texttt{GRHBridge} matching the exported signature
+\nolinkurl{LFunction_ne_zero_of_half_lt_re} of \texttt{lsernau/grh-lean}.
+
+\subsection*{Notation}
+All logarithms are natural. We write $X=\log x$, $\Phi_1(X)=\sqrt X/\log X$
+(with a bounded positive continuation for small $X$), and
+$\mathcal L(b)=-\log(1-e^{-b})$ for $b>0$. Sums with $n\le x$ give full
+weight to an integral endpoint. Let $\mu$ be the M\"obius function,
+$\lambda(n)=(-1)^{\Omega(n)}$ the Liouville function, and $g\in\{\mu,\lambda\}$.
+The generating functions are
+\[
+ F_\mu(s,\chi)=\frac1{L(s,\chi)},\qquad
+ F_\lambda(s,\chi)=\frac{L(2s,\chi^2)}{L(s,\chi)},
+\]
+with summatory functions $M(x)=\sum_{n\le x}\mu(n)$ and
+$L(x)=\sum_{n\le x}\lambda(n)$ at conductor~$1$.
+The symbol $\varphi^*(q)$ counts primitive characters modulo~$q$, including
+the trivial character at $q=1$. The uniform measure on
+$\mathcal F(Q)=\{\chi\bmod q\text{ primitive}: Q/2<q\le Q\}$ assigns equal
+mass to each character. At a single modulus we write $\mathbb E_q^*$ for the
+uniform average over primitive characters modulo~$q$ when $\varphi^*(q)>0$.
+We set
+\[
+ I_{-k}(\eta,T)=\frac1T\int_T^{2T}|\zeta(1/2+\eta+it)|^{-2k}\,dt .
+\]
+Asymptotic assertions hold for sufficiently large $x,T$, or $Q$ as applicable.
+Parameters in subscripts are fixed and may affect both implied constants and
+thresholds.
+
+\subsection*{Main results}
+
+\begin{theorem}[RH only, critical-endpoint negative moment of $\zeta$]\label{thm:1}
+Put $D=\log T$ and fix $c>0$. Uniformly for $c/D\le\eta\le 1/4$,
+\[
+ I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}.
+\]
+In particular, at the micro-line shift $\eta=c/\log T$ one has
+$I_{-1/2}(c/\log T,T)\asymp_c(\log T)^{1/4}$, resolving the critical endpoint
+$k=1/2$ of Gonek's conjecture~\cite{Gonek} in the regime $\eta\ge c/\log T$
+with zero logarithmic loss.
+\end{theorem}
+
+\begin{theorem}[Dirichlet GRH, conductor and single-modulus hybrid moments]\label{thm:2}
+Write $s_\eta=1/2+\eta+it$.
+\begin{enumerate}
+\item For $D_0=\log Q$, $0<k\le 1$, and $c>0$,
+\[
+ \mathbb E_{\mathcal F(Q)} |L(s_\eta,\chi)|^{-2k}
+       \ll_{k,c}\eta^{-k^2}
+ \qquad(c/D_0\le\eta\le 1/4,\quad |t|\le 100D_0).
+\]
+In particular, the critical second moment at $k=1$, $\eta=c/D_0$ is
+$O_c(\log Q)$. Moreover, for any fixed $b\ge 1$ and each integer $m\ge 1$, the
+number of nonempty moduli $q\in(Q/2,Q]$ whose primitive average
+$\mathbb E_q^*|L(s_\eta,\chi)|^{-2k}$ exceeds $b C_{k,c}\eta^{-k^2}$ is
+simultaneously $O_m(Q b^{-m/(m+1)})$ and $O((Q/b)(\log\log(3Q))^2)$.
+\item Let $q\ge 3$ with $\varphi^*(q)>0$. For $T\ge 10$, $1\le b\le T$
+write $D=\log(qT)$, $D_b=\log(qb)$, and
+$\mathcal E f=b^{-1}\int_T^{T+b}\mathbb E_q^* f\,dt$.
+Fix $0<\theta\le 1$ with $D_b\ge\theta D$. For both $g\in\{\mu,\lambda\}$,
+\[
+ \mathcal E |F_g(s_\eta,\chi)|^r\ll_{r,\theta,c}\eta^{-r^2/4}
+ \qquad(0<r\le\theta,\quad c/D\le\eta\le 1/4).
+\]
+This sharp density-free estimate also holds on the reflected interval
+$[-T-b,-T]$, at fixed height $|t|\le 20$ for the character average with
+$D_b=D=\log q$, and at conductor $q=1$ for time averages under RH alone.
+\item In the supercritical regime $r=1>\theta$ ($0<\theta<1$ fixed), for
+both $g\in\{\mu,\lambda\}$ and every $q=1$ (under RH) or $q\ge 3$ with
+$\varphi^*(q)>0$ (under Dirichlet GRH), with $T\ge 10$, $1\le b\le T$,
+$D=\log(qT)$, and $\log(qb)\ge\theta D$, one has
+\[
+ \mathcal E |F_g(s_\eta,\chi)|\ll_\theta\eta^{-1/4}
+ \qquad\bigl(K_\theta D^{-\theta}/\log D\le\eta\le 1/4\bigr),
+\]
+for a sufficiently large constant $K_\theta$ (with implied constant
+independent of $c$), and identically on the reflected interval $[-T-b,-T]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[RH only, Mertens, Liouville, and reciprocal sums]\label{thm:3}
+For $g\in\{\mu,\lambda\}$,
+\[
+ \Big|\sum_{n\le x}g(n)\Big|\ll\sqrt x\,\exp\!\left(C\frac{\sqrt X}{\log X}\right),
+ \qquad
+ \Big|\sum_{n\le x}\frac{g(n)}{n}\Big|\ll\frac{1}{\sqrt x}\,\exp\!\left(C\frac{\sqrt X}{\log X}\right).
+\]
+\end{theorem}
+
+\begin{theorem}[Unconditional, scalar tail-bound ceiling for curved contours]\label{thm:4}
+Let $A=\tfrac12\log X+\log\log X$, $F=Xe^{-A}$,
+$W_0=e^{-16}e^A/A$, $D_*=W_0/A$, and $T_*=\exp(8W_0)$.
+There is a set $S\subset[T_*,2T_*]$ of length $T_* e^{-W_0}/4$ such that
+\[
+ Y_a(t)={\bf1}_S(t)[W_0+D_*-Fe^{A-a}]_+,\qquad a\ge 0,
+\]
+admits simultaneously all the scalar block tail bounds specified in
+Section~\ref{sec:ceiling}. For every measurable choice $a(t)\ge 0$,
+\[
+ T_*^{-1}\int_{T_*}^{2T_*}\exp\{Xe^{-a(t)}+Y_{a(t)}(t)\}\,dt
+ \ge\tfrac14 e^{D_*},\qquad D_*\asymp\frac{\sqrt X}{\log X}.
+\]
+\end{theorem}
+
+\subsection*{Comparison with earlier work}
+The lower bound needed in Theorem~\ref{thm:1} is on a prescribed dyadic
+interval $[T,2T]$, which we obtain by pairing $\zeta^{-1/2}$ with a short
+Dirichlet polynomial. The short exponential polynomials in
+Section~\ref{sec:moments} draw on Harper's treatment of positive
+moments~\cite{Harpermom} and the large-deviation analysis of
+\cite[Section~7]{BFH}, while Gallagher's hybrid large sieve~\cite{Gallagher}
+supplies the conductor and height length in Section~\ref{sec:analytic}.
+The density-free single-modulus bound in Theorem~\ref{thm:2}(2)--(3) removes
+the factor $\varphi(q)/\varphi^*(q)$ uniformly across all composite moduli via
+a Fej\'er-window Schur--Gram bound (Lemma~\ref{lem:schur}).
+
+For the Mertens function $M(x)$, the classical unconditional
+Vinogradov--Korobov estimate~\cite{Ko,Vi} yields
+$M(x)\ll x\exp\bigl(-c X^{3/5}(\log X)^{-1/5}\bigr)$. On RH, following
+Littlewood (1912), Landau (1924), and Titchmarsh (1927) (see~\cite{MM}),
+Maier and Montgomery~\cite{MM} obtained exponent $O(X^{39/61})$,
+Soundararajan~\cite{Sound} reached $O(\sqrt X(\log X)^{14})$, and Balazard
+and de~Roton~\cite{BdR} improved this to $O(\sqrt X(\log X)^{5/2+\varepsilon})$,
+transferred to $L(x)$ by Humphries~\cite[Corollary~2.5]{Humphries}. Most
+recently, Bui, Florea, and Heycock~\cite[Theorem~1.4]{BFH} obtained exponent
+$O(\sqrt{X/\log X})$. Theorem~\ref{thm:3} improves this to $O(\sqrt X/\log X)$
+(and transfers the same bound to the reciprocal sums $\sum_{n\le x}g(n)/n$ by
+Abel summation and dominated convergence at $s=1$), saving a full factor of
+$\sqrt{\log X}$ inside the exponent for both $M(x)$ and $L(x)$, while
+Theorem~\ref{thm:4} demonstrates unconditionally that scalar block-tail bounds
+alone cannot pass $\sqrt X/\log X$ even along curved contours.
+Further applications of the engine in Theorems~\ref{thm:1}--\ref{thm:2} to
+arithmetic progressions across all moduli/classes and global/short-interval
+exponential sums of $\mu$ and $\lambda$ are developed in the companion
+repository \nolinkurl{https://github.com/Visio-Vanitas/neg-moments-grh}.

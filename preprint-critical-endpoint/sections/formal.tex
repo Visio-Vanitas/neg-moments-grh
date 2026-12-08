@@ -1,0 +1,74 @@
+\section{Formal verification and reproducible finite checks}\label{sec:formal}
+
+\subsection{Complete end-to-end Lean~4 verification}
+Every main theorem of this paper---Theorems~\ref{thm:1}--\ref{thm:4} (including
+the reciprocal sums and sharpened exceptional-modulus counts) and
+Lemma~\ref{lem:singleline}---is formally verified end-to-end in Lean~4
+(\texttt{v4.36.0}, Mathlib revision \texttt{fc4f59e5}) inside the companion
+repository \nolinkurl{https://github.com/Visio-Vanitas/neg-moments-grh}
+(commit \texttt{a56d99c}). The reproducible build and kernel-dependency audit
+(\nolinkurl{lean/scripts/verify.sh}) compiles 110~Lean files in one unified
+environment (79~core modules under \texttt{MertensRH} and \texttt{AxiomsAudit},
+maximum file length 450~lines, zero errors, zero warnings, together with
+31~harvested analytic proof modules), auditing 375~declarations with zero
+\texttt{sorry}, \texttt{admit}, \nolinkurl{native_decide}, or custom axioms,
+and dependencies strictly contained in
+\texttt{[propext, Classical.choice, Quot.sound]}.
+
+Furthermore, \texttt{GRHBridge} verifies
+\[
+ \texttt{DirichletLNonvanishingRightOfHalf}
+ \implies \texttt{DirichletGRH}
+ \implies \texttt{RiemannHypothesis},
+\]
+matching the \texttt{lsernau/grh-lean} exported signature
+\texttt{LFunction\_\-ne\_\-zero\_\-of\_\-half\_\-lt\_\-re}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{End-to-end Lean~4 verification ledger in \texttt{MertensRH}
+(standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only).}
+\label{tab:formal}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Hyp. & Declaration in \texttt{MertensRH} & Formalized end-to-end scope \\
+\midrule
+Bridge & GRH & \texttt{dirichletGRH\_of\_nonvanishing\_right} &
+  Right-half nonvanishing $\Rightarrow$ GRH $\Rightarrow$ RH \\
+Thm~\ref{thm:1} & RH & \texttt{thm1\_1\_critical\_endpoint\_zeta\_rh} &
+  $I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}$, $c/\log T\le\eta\le\tfrac14$ \\
+Lem~\ref{lem:singleline} & RH & \texttt{lemma3\_2\_zeta\_single\_line\_rh} &
+  Dyadic $\zeta^{-r}$ moment $\le\exp(C E_a^{(r)})$, $r>0$ \\
+Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_critical\_endpoint\_dirichlet\_grh} &
+  $\mathbb E_{\mathcal F(Q)}|L|^{-2k}\ll_{k,c}\eta^{-k^2}$, $0<k\le 1$ \\
+Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_exceptional\_moduli\_holder\_grh} &
+  Exceptional-modulus count $O_m(Q b^{-m/(m+1)})$ \\
+Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_exceptional\_moduli\_mertens\_grh} &
+  Exceptional-modulus count $O((Q/b)(\log\log 3Q)^2)$ \\
+Thm~\ref{thm:2}(2) & GRH & \texttt{thm1\_2\_single\_modulus\_hybrid\_grh} &
+  Density-free single-modulus hybrid, $0<r\le\theta\le 1$ \\
+Thm~\ref{thm:2}(3) & GRH & \texttt{supercritical\_single\_modulus\_moment} &
+  Supercritical $r=1>\theta$ ($q=1, q\ge 3$, $\pm$) \\
+Thm~\ref{thm:3} & RH & \texttt{thm1\_3\_mertens\_liouville\_rh} &
+  $|M(x)|,|L(x)|\ll\sqrt x\,e^{C\Phi_1(X)}$ \\
+Thm~\ref{thm:3} & RH & \texttt{thm1\_3\_reciprocal\_mertens\_liouville\_rh} &
+  $|\sum_{n\le x}g(n)/n|\ll x^{-1/2}e^{C\Phi_1(X)}$ \\
+Thm~\ref{thm:4} & Unc. & \texttt{curved\_model\_lintegral} &
+  Common-set ceiling $\ge\tfrac14 e^{D_*}$, all $a(t)\ge 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Provenance and acknowledgments}
+The companion modules in \texttt{Conjectures.\-NegMoments} and
+\texttt{Conjectures.\-Goldbach} originate from the Goldbach formalization
+community platform (\nolinkurl{https://www.goldbach.tech},
+\nolinkurl{CGandGameEngineLearner/goldbach-proofs}, Apache License~2.0) and
+pull requests to \nolinkurl{Visio-Vanitas/neg-moments-grh}. We warmly thank
+the community and contributors \texttt{caciniep}, \texttt{haor},
+\texttt{huige233}, \texttt{laoshucike}, \texttt{maris205}, \texttt{taco2815},
+\texttt{SaladDay}, \texttt{subfish-zhou}, Yuanhang Chang, and
+\texttt{CappuChira} (\texttt{nap}) for their Lean~4 formalization
+contributions.
