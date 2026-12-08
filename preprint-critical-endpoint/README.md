@@ -12,7 +12,30 @@ This directory contains the standalone preprint:
 - `zenodo-bundle/`: Ready-to-upload Zenodo preprint package:
   - `critical_negative_moments_preprint.pdf` — Primary PDF (upload first for inline Zenodo PDF preview).
   - `critical_negative_moments_source.zip` — Complete self-contained LaTeX source + `.zenodo.json` + `CITATION.cff`.
-- `arxiv-bundle/critical_negative_moments_arxiv.tar.gz`: Flat LaTeX source tarball for arXiv submission.
+- `arxiv-bundle/critical_negative_moments_arxiv.tar.gz`: Flat LaTeX source tarball for arXiv submission (the six `.tex` files, nothing else).
+
+## Rebuilding the PDF and Bundles
+
+Run from this directory after editing `main.tex` or `sections/*.tex`:
+
+```bash
+# PDF: three passes settle the table of contents and all cross-references
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+cp main.pdf zenodo-bundle/critical_negative_moments_preprint.pdf
+
+# arXiv tarball: LaTeX sources only, without macOS metadata
+COPYFILE_DISABLE=1 tar --no-xattrs -czf arxiv-bundle/critical_negative_moments_arxiv.tar.gz main.tex sections/*.tex
+```
+
+On macOS, `tar` otherwise records extended attributes in two ways: as binary `._<name>` AppleDouble entries and as `LIBARCHIVE.xattr.*` headers. Neither is LaTeX source: on Linux the `._` entries unpack as visible stray files, and GNU tar reports the headers as unknown extended header keywords. `COPYFILE_DISABLE=1` suppresses both and is ignored on other platforms. Before uploading, confirm that the listing contains exactly the six source files:
+
+```bash
+tar -tzf arxiv-bundle/critical_negative_moments_arxiv.tar.gz
+```
+
+The Zenodo source zip is produced by the `zip` step of `scripts/zenodo-publish.workflow.yml`.
 
 ## Automated GitHub -> Zenodo PDF Release Setup
 
