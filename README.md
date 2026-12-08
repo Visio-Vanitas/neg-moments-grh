@@ -39,7 +39,7 @@ uniformly for all $\sqrt{x} \le y \le x$ (with sharper exponent $X^{(2-2\phi)/(3
 
 ## End-to-End Lean 4 Formalization (`lean/`)
 
-All **76 core modules** (`MertensRH`, `AxiomsAudit`, max 450 lines, 0 warnings) together with all **24 harvested analytic modules** (`Conjectures.NegMoments.*`) and **3 multiplicative large-sieve modules** (`Conjectures.Goldbach.*`) build and audit in one unified Lean 4 (`v4.36.0`, Mathlib `fc4f59e5`) environment: **103 Lean files**, **342 kernel-audited exported theorems** (`318` in `MertensRH`, `24` in `Conjectures.NegMoments`), **0 `sorry`**, **0 custom axioms**, **0 errors**, **0 warnings in `MertensRH`/`AxiomsAudit`**, and strictly `[propext, Classical.choice, Quot.sound]`.
+All **79 core modules** (`MertensRH`, `AxiomsAudit`, max 450 lines, 0 warnings) together with all **28 harvested analytic modules** (`Conjectures.NegMoments.*`) and **3 multiplicative large-sieve modules** (`Conjectures.Goldbach.*`) build and audit in one unified Lean 4 (`v4.36.0`, Mathlib `fc4f59e5`) environment: **110 Lean files**, **375 kernel-audited declarations** (`326` in `MertensRH`, `28` in `Conjectures.NegMoments`, `21` audited helper declarations), **0 `sorry`**, **0 custom axioms**, **0 errors**, **0 warnings in `MertensRH`/`AxiomsAudit`**, and strictly `[propext, Classical.choice, Quot.sound]`.
 
 | Paper Result | Hypothesis | Interface-Free Lean 4 Declaration (`MertensRH.*`) | Verified End-to-End Scope |
 |---|---|---|---|
@@ -60,7 +60,7 @@ All **76 core modules** (`MertensRH`, `AxiomsAudit`, max 450 lines, 0 warnings) 
 | **Thm 1.6(3)** | Dirichlet GRH | `thm1_6_expsum_short_interval_uniform_grh` | Uniform $\sqrt{x} \le y \le x$: $\sup_\alpha|T_g(x+y,\alpha) - T_g(x,\alpha)| \ll \sqrt{y}\,x^{1/4}e^{C\Phi_1(X)}$ |
 | **Thm 1.6(3)** | Dirichlet GRH | `thm1_6_expsum_short_interval_cancellation_grh` | Uniform $o(y)$ cancellation down to $y \ge \sqrt{x}\exp(A\Phi_1(X))$ ($A > 2C$) |
 
-- **Verified Bonus Modules & Companion Archive**: The Lean repository also retains verified bonus closures including the sharp-cutoff uncentered BDH variance (`thm1_6_bdh_uncentered_variance_grh`), the squared and general-$r$ Euler divisor weight bounds (`euler_divisor_weight_sq_and_r`), and the unconditional zero-free Euler–Maclaurin disc (`riemannZeta_disk_zero_free`). Auxiliary classical extensions outside the 100% Lean-verified scope of `paper/main.pdf` are preserved in [`notes/classical-extensions.tex`](notes/classical-extensions.tex).
+- **Verified Bonus Modules & Companion Archive**: The Lean repository also retains verified end-to-end closures including reciprocal-weighted Möbius/Liouville sums (`thm1_3_reciprocal_mertens_liouville_rh`), sharpened exceptional-modulus counts (`thm1_2_exceptional_moduli_count_grh`, `thm1_2_exceptional_moduli_holder_grh`, `thm1_2_exceptional_moduli_mertens_grh`), reduced rational and major-arc exponential sums (`thm1_7_expsum_rational_grh`, `thm1_7_expsum_rational_grh_five_fourths`, `thm1_7_expsum_major_arc_grh` with $x^{1/2+3/100+\varepsilon}$, `thm1_7_expsum_major_arc_grh_seven_200`), the sharp-cutoff uncentered BDH variance (`thm1_6_bdh_uncentered_variance_grh`), the squared and general-$r$ Euler divisor weight bounds (`euler_divisor_weight_sq_and_r`), and the unconditional zero-free Euler–Maclaurin disc (`riemannZeta_disk_zero_free`). Auxiliary classical extensions outside the 100% Lean-verified scope of `paper/main.pdf` are preserved in [`notes/classical-extensions.tex`](notes/classical-extensions.tex).
 
 ---
 
@@ -69,7 +69,7 @@ All **76 core modules** (`MertensRH`, `AxiomsAudit`, max 450 lines, 0 warnings) 
 | Directory | Contents | Verification Status |
 |---|---|---|
 | [`paper/`](paper/) | 31-page preprint-ready AMS manuscript (`main.tex`, `sections/`, `main.pdf`, MSC 2020, 25-entry bibliography) + `checks.py` | 0 LaTeX errors, 0 warnings, 0 overfull/underfull boxes; `checks.py` PASS |
-| [`lean/`](lean/) | Unified Lean 4 (`v4.36.0`, Mathlib `fc4f59e5`) library: 76 core `MertensRH`/`AxiomsAudit` files (max 450 lines) + 27 harvested `Conjectures` files (78,261 lines) | **103 files**, **342 audited theorems**, 0 `sorry`, 0 errors, standard axioms `[propext, Classical.choice, Quot.sound]` only |
+| [`lean/`](lean/) | Unified Lean 4 (`v4.36.0`, Mathlib `fc4f59e5`) library: 79 core `MertensRH`/`AxiomsAudit` files (max 450 lines) + 31 harvested `Conjectures` files (85,283 lines) | **110 files**, **375 audited declarations**, 0 `sorry`, 0 errors, standard axioms `[propext, Classical.choice, Quot.sound]` only |
 | [`notes/`](notes/) | Companion archive of classical extensions (`classical-extensions.tex`) | Synced with A2 scope |
 | [`verification/`](verification/) | 9 zero-dependency Python 3 standard-library verification scripts (`> 650,000` finite checks) | `./run_all.sh` **9/9 PASS** |
 
@@ -91,4 +91,4 @@ cd paper && pdflatex main.tex && pdflatex main.tex && pdflatex main.tex
 
 Licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-The 24 community proof modules under `lean/Conjectures/NegMoments/` and 3 large-sieve support modules under `lean/Conjectures/Goldbach/` originate from [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) (Apache License 2.0). Full per-module contributor attribution (`caciniep`, `haor`, `huige233`, `laoshucike`, `maris205`, `taco2815`; plus `SaladDay`, `subfish-zhou`, and Yuanhang Chang) and exact upstream commit SHAs are documented in [`lean/Conjectures/NegMoments/ATTRIBUTION.md`](lean/Conjectures/NegMoments/ATTRIBUTION.md).
+The 24 community proof modules under `lean/Conjectures/NegMoments/` and 3 large-sieve support modules under `lean/Conjectures/Goldbach/` originate from [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) (Apache License 2.0). Full per-module contributor attribution (`caciniep`, `haor`, `huige233`, `laoshucike`, `maris205`, `taco2815`; plus `SaladDay`, `subfish-zhou`, and Yuanhang Chang) and exact upstream commit SHAs are documented in [`lean/Conjectures/NegMoments/ATTRIBUTION.md`](lean/Conjectures/NegMoments/ATTRIBUTION.md). Additional end-to-end Lean 4 closures for reciprocal sums, sharpened exceptional-modulus counts, and reduced rational / major-arc exponential sums (`ReciprocalSums`, `ExtendedClosures`, `Theorem17Closures`, `ExceptionalModuliDensity`, `ExceptionalModuliSharpCount`, `SupercriticalSingleModulusMoment`, `ExpsumRationalAndArcClosure`) were contributed by `CappuChira` (`nap`) via PR #1 and PR #2.

@@ -52,6 +52,9 @@ import MertensRH.ShortIntervalGrid
 import MertensRH.ShortIntervalShell
 import MertensRH.ShortIntervalMaster
 import MertensRH.ShortIntervalExpsum
+import MertensRH.ReciprocalSums
+import MertensRH.ExtendedClosures
+import MertensRH.Theorem17Closures
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

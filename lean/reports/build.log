@@ -1,80 +1,92 @@
-⚠ [18380/18457] Replayed Conjectures.NegMoments.SingleModulusHybridMoment
-info: Conjectures/NegMoments/SingleModulusHybridMoment.lean:753:15: Try this:
+⚠ [18380/18470] Replayed Conjectures.NegMoments.SingleModulusHybridMoment
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:390:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:390:54: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:403:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:403:54: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Conjectures/NegMoments/SingleModulusHybridMoment.lean:775:15: Try this:
   [apply] ring_nf
   
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:753:6: Unused tactic linter: `congr 2` does not change the goal.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:775:6: Unused tactic linter: `congr 2` does not change the goal.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:3890:20: Variable name `hC1H` is not explicitly referenced.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:3912:20: Variable name `hC1H` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hC1H
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:5425:48: Variable name `hη0` is not explicitly referenced.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:5447:48: Variable name `hη0` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hη0
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:5671:8: Variable name `ε` is not explicitly referenced.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:5693:8: Variable name `ε` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _ε
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6564:47: Variable name `hrθ` is not explicitly referenced.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6586:47: Variable name `hrθ` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hrθ
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6564:61: Variable name `hc` is not explicitly referenced.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6586:61: Variable name `hc` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hc
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6761:39: Variable name `hθ0` is not explicitly referenced.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6783:39: Variable name `hθ0` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hθ0
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6767:5: Variable name `hm0_pos` is not explicitly referenced.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6789:5: Variable name `hm0_pos` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hm0_pos
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6871:5: Variable name `hθ0` is not explicitly referenced.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:6893:5: Variable name `hθ0` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hθ0
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:7619:71: Variable name `hab` is not explicitly referenced.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:7641:71: Variable name `hab` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hab
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:7774:93: Variable name `hLt` is not explicitly referenced.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:7796:93: Variable name `hLt` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hLt
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:7939:5: Variable name `hθ0` is not explicitly referenced.
+warning: Conjectures/NegMoments/SingleModulusHybridMoment.lean:7961:5: Variable name `hθ0` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hθ0
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [18386/18457] Replayed Conjectures.Goldbach.SelbergSharpLargeSieve
+⚠ [18386/18470] Replayed Conjectures.Goldbach.SelbergSharpLargeSieve
 warning: Conjectures/Goldbach/SelbergSharpLargeSieve.lean:1349:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -82,7 +94,7 @@ open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-ℹ [18390/18457] Replayed Conjectures.NegMoments.CriticalEndpointDirichletMoment
+ℹ [18390/18470] Replayed Conjectures.NegMoments.CriticalEndpointDirichletMoment
 info: Conjectures/NegMoments/CriticalEndpointDirichletMoment.lean:4285:65: Try this:
   [apply] ring_nf
   
@@ -107,7 +119,7 @@ info: Conjectures/NegMoments/CriticalEndpointDirichletMoment.lean:6090:72: Try t
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-⚠ [18398/18457] Replayed Conjectures.NegMoments.ApAllModuliGrhClosure
+⚠ [18398/18470] Replayed Conjectures.NegMoments.ApAllModuliGrhClosure
 warning: Conjectures/NegMoments/ApAllModuliGrhClosure.lean:3732:8: Variable name `ε` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -208,7 +220,7 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [18400/18457] Replayed Conjectures.NegMoments.BdhUncenteredVarianceClosure
+⚠ [18400/18470] Replayed Conjectures.NegMoments.BdhUncenteredVarianceClosure
 warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:216:36: `simp` already closes the goal
 
 Hint: Use `simp` instead of `simpa`:
@@ -670,7 +682,7 @@ Hint: Replace the deprecated name:
 warning: Conjectures/NegMoments/BdhUncenteredVarianceClosure.lean:5863:16: Unused tactic linter: `change 2 * familyMean (Q / m) F + 2 * familyMean (Q / m) G ≤ _` does not change the goal.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18402/18457] Replayed Conjectures.NegMoments.ExpsumUniformGrhClosure
+⚠ [18402/18470] Replayed Conjectures.NegMoments.ExpsumUniformGrhClosure
 info: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:1493:15: Try this:
   [apply] ring_nf
   
@@ -740,16 +752,42 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hθ0
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:6572:29: Variable name `hf_nn` is not explicitly referenced.
+warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:6628:29: Variable name `hf_nn` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hf_nn
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:6599:10: Unused tactic linter: `rw [hR5]` does not change the goal.
+warning: Conjectures/NegMoments/ExpsumUniformGrhClosure.lean:6655:10: Unused tactic linter: `rw [hR5]` does not change the goal.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-ℹ [18455/18457] Replayed AxiomsAudit
+⚠ [18460/18470] Replayed Conjectures.NegMoments.SupercriticalSingleModulusMoment
+warning: Conjectures/NegMoments/SupercriticalSingleModulusMoment.lean:3445:60: Variable name `hC1H` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC1H
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18462/18470] Replayed Conjectures.NegMoments.ExpsumRationalAndArcClosure
+warning: Conjectures/NegMoments/ExpsumRationalAndArcClosure.lean:167:5: Variable name `hq1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Conjectures/NegMoments/ExpsumRationalAndArcClosure.lean:167:44: Variable name `hq_le_x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq_le_x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Conjectures/NegMoments/ExpsumRationalAndArcClosure.lean:197:18: Variable name `hC_osc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC_osc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [18468/18470] Built AxiomsAudit (23s)
 info: AxiomsAudit.lean:9:0: 'MertensRH.hankelMain_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AxiomsAudit.lean:10:0: 'MertensRH.hankelMain_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AxiomsAudit.lean:11:0: 'MertensRH.generalizedMobius_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1070,28 +1108,438 @@ info: AxiomsAudit.lean:375:0: 'MertensRH.short_interval_master_bound' depends on
 info: AxiomsAudit.lean:376:0: 'MertensRH.thm1_6_expsum_short_interval_phi_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AxiomsAudit.lean:377:0: 'MertensRH.thm1_6_expsum_short_interval_uniform_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AxiomsAudit.lean:378:0: 'MertensRH.thm1_6_expsum_short_interval_cancellation_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:381:0: 'Conjectures.NegMoments.ApAllModuliGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:382:0: 'Conjectures.NegMoments.BdhSmoothShortRegrouping' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:383:0: 'Conjectures.NegMoments.BdhUncenteredVarianceClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:384:0: 'Conjectures.NegMoments.BeurlingSelbergMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:385:0: 'Conjectures.NegMoments.CriticalEndpointDirichletMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:386:0: 'Conjectures.NegMoments.CriticalEndpointZetaMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:387:0: 'Conjectures.NegMoments.DirichletGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:388:0: 'Conjectures.NegMoments.EulerDivisorWeightSqAndR' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:389:0: 'Conjectures.NegMoments.EulerMaclaurinZetaDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:390:0: 'Conjectures.NegMoments.ExpsumUniformGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:391:0: 'Conjectures.NegMoments.FejerFourierHybridIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:392:0: 'Conjectures.NegMoments.HalvingTreeTiltedHoeffding' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:393:0: 'Conjectures.NegMoments.ImprimitiveGaussGcdSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:394:0: 'Conjectures.NegMoments.MertensLiouvilleRhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:395:0: 'Conjectures.NegMoments.OscillatoryMellinKernelDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:396:0: 'Conjectures.NegMoments.PrimitiveCharGramIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:397:0: 'Conjectures.NegMoments.RationalArcTwistedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:398:0: 'Conjectures.NegMoments.ShortWindowStoppingAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:399:0: 'Conjectures.NegMoments.SingleModulusHybridMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:400:0: 'Conjectures.NegMoments.TruncatedPerronMobiusR' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:401:0: 'Conjectures.NegMoments.ZetaGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:402:0: 'Conjectures.NegMoments.ZetaHadamardVerticalDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:403:0: 'Conjectures.NegMoments.ZetaSingleLineMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AxiomsAudit.lean:404:0: 'Conjectures.NegMoments.ZetaUnweightedGoodHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (18457 jobs).
+info: AxiomsAudit.lean:379:0: 'ReciprocalSums.envelope_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:380:0: 'ReciprocalSums.kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:381:0: 'ReciprocalSums.integral_at_one_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:382:0: 'ReciprocalSums.reciprocal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:383:0: 'ReciprocalSums.zeta_inverse_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:384:0: 'SingleModulusHybrid.q_div_primSet_le_odd_prime_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:385:0: 'ExceptionalModuliDensity.localTerm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:386:0: 'ExceptionalModuliDensity.squarefreeWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:387:0: 'ExceptionalModuliDensity.divisor_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:388:0: 'ExceptionalModuliDensity.reciprocal_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:389:0: 'ExceptionalModuliDensity.sum_log_prime_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:390:0: 'ExceptionalModuliDensity.shifted_product_le_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:391:0: 'ExceptionalModuliDensity.zeta_real_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:392:0: 'ExceptionalModuliDensity.small_prime_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:393:0: 'ExceptionalModuliDensity.mertens_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:394:0: 'ExceptionalModuli.dyadic_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:395:0: 'ExceptionalModuli.primitive_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:396:0: 'ExceptionalModuli.exceptional_density_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:397:0: 'ExceptionalModuli.holder_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:398:0: 'ExceptionalModuli.holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:399:0: 'ExceptionalModuli.mertens' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:400:0: 'MertensRH.thm1_3_reciprocal_mertens_liouville_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:401:0: 'MertensRH.thm1_2_exceptional_moduli_holder_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:402:0: 'MertensRH.thm1_2_exceptional_moduli_count_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:403:0: 'MertensRH.thm1_2_exceptional_moduli_mertens_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:404:0: 'MertensRH.thm1_7_expsum_rational_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:405:0: 'MertensRH.thm1_7_expsum_rational_grh_five_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:406:0: 'MertensRH.thm1_7_expsum_major_arc_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:407:0: 'MertensRH.thm1_7_expsum_major_arc_grh_seven_200' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:410:0: 'Conjectures.NegMoments.ApAllModuliGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:411:0: 'Conjectures.NegMoments.BdhSmoothShortRegrouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:412:0: 'Conjectures.NegMoments.BdhUncenteredVarianceClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:413:0: 'Conjectures.NegMoments.BeurlingSelbergMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:414:0: 'Conjectures.NegMoments.CriticalEndpointDirichletMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:415:0: 'Conjectures.NegMoments.CriticalEndpointZetaMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:416:0: 'Conjectures.NegMoments.DirichletGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:417:0: 'Conjectures.NegMoments.EulerDivisorWeightSqAndR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:418:0: 'Conjectures.NegMoments.EulerMaclaurinZetaDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:419:0: 'Conjectures.NegMoments.ExceptionalModuliDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:420:0: 'Conjectures.NegMoments.ExceptionalModuliSharpCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:421:0: 'Conjectures.NegMoments.ExpsumRationalAndArcClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:422:0: 'Conjectures.NegMoments.ExpsumUniformGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:423:0: 'Conjectures.NegMoments.FejerFourierHybridIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:424:0: 'Conjectures.NegMoments.HalvingTreeTiltedHoeffding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:425:0: 'Conjectures.NegMoments.ImprimitiveGaussGcdSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:426:0: 'Conjectures.NegMoments.MertensLiouvilleRhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:427:0: 'Conjectures.NegMoments.OscillatoryMellinKernelDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:428:0: 'Conjectures.NegMoments.PrimitiveCharGramIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:429:0: 'Conjectures.NegMoments.RationalArcTwistedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:430:0: 'Conjectures.NegMoments.ShortWindowStoppingAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:431:0: 'Conjectures.NegMoments.SingleModulusHybridMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:432:0: 'Conjectures.NegMoments.SupercriticalSingleModulusMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:433:0: 'Conjectures.NegMoments.TruncatedPerronMobiusR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:434:0: 'Conjectures.NegMoments.ZetaGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:435:0: 'Conjectures.NegMoments.ZetaHadamardVerticalDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:436:0: 'Conjectures.NegMoments.ZetaSingleLineMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsAudit.lean:437:0: 'Conjectures.NegMoments.ZetaUnweightedGoodHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18470 jobs).
+'MertensRH.hankelMain_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hankelMain_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.generalizedMobius_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.generalizedMobius_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.liouville_pole_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.successful_bandwidth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.badScaleV_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_bad_scale_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.kappa_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.concave_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.logarithmic_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.floor_block_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.high_tail_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z_one_add_log_inv_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.middle_parameters_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.middle_scale_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.scale_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.middle_band_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.last_qBlock_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.last_block_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.bad_scale_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contourScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contourScale_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contour_balance_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.optimalA_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contour_balance_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contour_balance_optimal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contour_balance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.top_edge_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.top_edge_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.zero_free_disk_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_maclaurin_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_maclaurin_disk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_maclaurin_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.disk_G_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_maclaurin_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hankel_exponent_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hankel_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_blockCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.leastJ_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.leastJ_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.leastJ_eq_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dynamic_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dynamic_H_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dynamic_bandwidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.eventually_linear_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.bandwidth_log_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_bandwidth_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.bandwidthConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_dynamic_log_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_uniform_slope_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveGram_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.divisor_budget_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.squarefreeMass_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.conductor_length_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalizedGram_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalizedGram_model_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.extension_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalized_primitive_gram_norm_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalized_primitive_gram_log_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.residue_filter_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_offdiag_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.divisorMass_le_squarefreeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exp_neg_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.H_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.H_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exp_neg_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.H_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.H_le_exp_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exp_neg_lt_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.H_four_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.four_sub_H_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hankel_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hankel_majorant_littleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.highKernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.highKernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.highTailMass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.layered_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.absorb_layered_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.perronExponent_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z11_generalized_mobius_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.contourScale_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z11_classical_mertens_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z11_liouville_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_log_sqrt_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.good_moment_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.goodThreshold_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.good_parameter_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.middleD_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.block_tail_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.negativeMoment_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.weightedProbability_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.singleLine_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.perron_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.model_parameters_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.perron_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.perron_balanced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.leftResidues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rightResidues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.offResidues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.E_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.U_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.E_eq_U_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.U_eq_exp_div_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.E_eq_exp_div_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.log_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.log_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.E_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_full_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.schur_gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.single_conductor_density_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.logarithmic_length_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.shorteningMargin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.conductor_overhead_from_log_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.log_two_lt_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.schur_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.schur_quadratic_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.squarefree_divisor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.floor_row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.momentConstant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z11_single_line_negative_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_perron_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.fejerEnvelope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.fejer_envelope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.high_fejer_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.zero_apCoarsePerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_all_polylog_of_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_all_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z13_ap_liouville_all_classes_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.apSum_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.abs_apSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.zero_apCharacterPerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_unit_polylog_of_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_unit_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z13_ap_mobius_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.apSum_divisor_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.apSum_gcd_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.liouville_apSum_gcd_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.apTransition_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_transition_analytic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_transition_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_transition_all_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.ap_transition_unified_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.polylog_conductor_exponential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z13_ap_subpolynomial_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.commonRareSet_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.commonRareSet_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.commonRareSet_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.commonRareSet_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_common_rare_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.curved_model_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.Y_model_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.curved_model_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.curved_model_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.blockCriterion_log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.curved_envelope_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rareA_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rareW_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.log_rareW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exp_twice_rareA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rareF_ge_twenty_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.eventually_curved_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.exists_curved_envelope_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveAF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.eulerBase_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.A_ql_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_divisor_weight_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_divisor_weight_le_prime_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_divisor_weight_lt_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.small_euler_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_increment_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.prime_euler_product_lt_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveCount_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.omega_factorial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitive_density_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.squarefreeMass_eq_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.omega_lt_explicit_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.density_log_lt_explicit_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_density_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.fejer_support_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.fejer_kernel_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_fejer_density_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybridFejer_identity_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybridFejer_singleton_energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybridFejer_positive_singleton_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.fejer_support_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_single_conductor_exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_normal_length_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_single_conductor_density_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybridGram_inputs_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_threshold_positive_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.window_residues_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gram_window_offdiag_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rightEdgeFactor_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.right_edge_exp_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.right_edge_profile_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rightEdgeScalarCost_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rightEdgeScalarCost_sqrt_isLittleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.rightEdgeScalarCost_sqrt_log_sq_isLittleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.right_edge_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.right_edge_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.right_edge_budget_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.riemannZeta_eulerMaclaurinInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.riemannZeta_disk_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primitiveGramInputs_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.single_conductor_density_free_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalizedGramOperatorInputs_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.normalized_primitive_gram_norm_le_two_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MertensRH.hybridFejerIdentityInputs_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybrid_fejer_density_free_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_1_critical_endpoint_zeta_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.lemma3_2_zeta_single_line_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_2_critical_endpoint_dirichlet_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_2_single_modulus_hybrid_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_3_mertens_liouville_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.euler_divisor_weight_sq_and_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_5_ap_all_moduli_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_6_bdh_uncentered_variance_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_uniform_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.mobius_apCharacterPerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.liouville_apCharacterPerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.mobius_apCoarsePerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.liouville_apCoarsePerronInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.mobius_apTransitionInputs_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.liouville_apTransitionInputs_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_5_mobius_unit_polylog_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_5_liouville_all_classes_polylog_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_5_subpolynomial_transition_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dirichletGRH_of_nonvanishing_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dirichletGRH_implies_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.riemannHypothesis_of_nonvanishing_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_1_critical_endpoint_zeta_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_3_mertens_liouville_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.moebius_coprime_eq_sum_smoothDivs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.apSum_mobius_smooth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.sum_smoothSet_inv_sqrt_le_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.inv_sqrt_mul_smooth_euler_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.z13_ap_mobius_all_classes_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_5_mobius_all_classes_polylog_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primSet_one_card_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercriticalMeanSquare_dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercriticalMeanSquare_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.integrableOn_ite_continuous_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.hybridAvg_markov_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dirSuppBound_UOv_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dirSuppBound_ULong0_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dirSuppBound_ULongJ_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dirSmooth_linear_sum_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.BPolyLin_suppBound_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.PLayer_pred_disjoint_QLayer_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.PLong0_disjoint_PLayer_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.PLongJ_disjoint_PLayer_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gwWeight_eq_bs_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercriticalMeanSquare_unified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.zeta_gw_uniform_any_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.norm_LFunction_two_lineS_le_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.pointwise_Y_cap_q1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.sum_inv_sq_Icc_le_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.sum_higher_primePow_le_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primeAmp_eq_exp_div_sqrt_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primeAmp_sq_eq_exp_div_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.primeAmp_sq_eq_rpow_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gwTerm_prime_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gwTerm_prime_sq_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.gw_sum_split_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.SVal_eq_sum_PLayer_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.flag_true_num_tail_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.residual_short_sq_le_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.residual_long_sq_le_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_gw_cover_unified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.inv_le_rpow_neg_div_log_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_tail_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_m0_prep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_UOv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_ULong0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_ULongJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_weighted_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.compact_layer_cake_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_section4_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.BPoly_support_ge_one_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.measurableSet_GoodBlocks_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.measurableSet_Surv_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.surv_goodBlocks_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.surv_prev_R_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_block_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_residual_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.halving_tree_partition_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_single_modulus_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.supercritical_single_modulus_moment_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.short_interval_small_block_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.Kint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.twistedV_si_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.short_interval_divisor_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.dyadic_symmetric_cover_si' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.small_dyadic_pow_sum_si' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.high_dyadic_inv_sum_si' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.sum_disjoint_dyadic_le_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.expsum_sharp_blocks_si' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.stationary_shell_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.short_interval_kernel_integrable_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.nonstat_Kint_le_div_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.short_interval_stationary_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.short_interval_vertical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.short_interval_master_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_6_expsum_short_interval_phi_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_6_expsum_short_interval_uniform_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_6_expsum_short_interval_cancellation_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalSums.envelope_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalSums.kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalSums.integral_at_one_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalSums.reciprocal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalSums.zeta_inverse_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleModulusHybrid.q_div_primSet_le_odd_prime_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuliDensity.localTerm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuliDensity.squarefreeWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuliDensity.divisor_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuliDensity.reciprocal_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuliDensity.sum_log_prime_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuliDensity.shifted_product_le_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuliDensity.zeta_real_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuliDensity.small_prime_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuliDensity.mertens_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuli.dyadic_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuli.primitive_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuli.exceptional_density_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuli.holder_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuli.holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExceptionalModuli.mertens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_3_reciprocal_mertens_liouville_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_2_exceptional_moduli_holder_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_2_exceptional_moduli_count_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_2_exceptional_moduli_mertens_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_rational_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_rational_grh_five_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_major_arc_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MertensRH.thm1_7_expsum_major_arc_grh_seven_200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ApAllModuliGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.BdhSmoothShortRegrouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.BdhUncenteredVarianceClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.BeurlingSelbergMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.CriticalEndpointDirichletMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.CriticalEndpointZetaMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.DirichletGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.EulerDivisorWeightSqAndR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.EulerMaclaurinZetaDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ExceptionalModuliDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ExceptionalModuliSharpCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ExpsumRationalAndArcClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ExpsumUniformGrhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.FejerFourierHybridIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.HalvingTreeTiltedHoeffding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ImprimitiveGaussGcdSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.MertensLiouvilleRhClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.OscillatoryMellinKernelDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.PrimitiveCharGramIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.RationalArcTwistedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ShortWindowStoppingAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.SingleModulusHybridMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.SupercriticalSingleModulusMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.TruncatedPerronMobiusR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ZetaGuinandWeilInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ZetaHadamardVerticalDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ZetaSingleLineMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NegMoments.ZetaUnweightedGoodHeight' depends on axioms: [propext, Classical.choice, Quot.sound]

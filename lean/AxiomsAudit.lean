@@ -376,8 +376,37 @@ set_option Elab.async false
 #print axioms MertensRH.thm1_6_expsum_short_interval_phi_grh
 #print axioms MertensRH.thm1_6_expsum_short_interval_uniform_grh
 #print axioms MertensRH.thm1_6_expsum_short_interval_cancellation_grh
+#print axioms ReciprocalSums.envelope_growth
+#print axioms ReciprocalSums.kernel_integrable
+#print axioms ReciprocalSums.integral_at_one_eq_zero
+#print axioms ReciprocalSums.reciprocal_transfer
+#print axioms ReciprocalSums.zeta_inverse_limit
+#print axioms SingleModulusHybrid.q_div_primSet_le_odd_prime_product
+#print axioms ExceptionalModuliDensity.localTerm_bounds
+#print axioms ExceptionalModuliDensity.squarefreeWeight_nonneg
+#print axioms ExceptionalModuliDensity.divisor_expansion
+#print axioms ExceptionalModuliDensity.reciprocal_moment
+#print axioms ExceptionalModuliDensity.sum_log_prime_div
+#print axioms ExceptionalModuliDensity.shifted_product_le_zeta
+#print axioms ExceptionalModuliDensity.zeta_real_upper
+#print axioms ExceptionalModuliDensity.small_prime_product
+#print axioms ExceptionalModuliDensity.mertens_density
+#print axioms ExceptionalModuli.dyadic_mem
+#print axioms ExceptionalModuli.primitive_mass_le
+#print axioms ExceptionalModuli.exceptional_density_mass
+#print axioms ExceptionalModuli.holder_count
+#print axioms ExceptionalModuli.holder
+#print axioms ExceptionalModuli.mertens
+#print axioms MertensRH.thm1_3_reciprocal_mertens_liouville_rh
+#print axioms MertensRH.thm1_2_exceptional_moduli_holder_grh
+#print axioms MertensRH.thm1_2_exceptional_moduli_count_grh
+#print axioms MertensRH.thm1_2_exceptional_moduli_mertens_grh
+#print axioms MertensRH.thm1_7_expsum_rational_grh
+#print axioms MertensRH.thm1_7_expsum_rational_grh_five_fourths
+#print axioms MertensRH.thm1_7_expsum_major_arc_grh
+#print axioms MertensRH.thm1_7_expsum_major_arc_grh_seven_200
 
--- Harvested Conjectures.NegMoments.* (24 / 24)
+-- Harvested Conjectures.NegMoments.* (28 / 28)
 #print axioms Conjectures.NegMoments.ApAllModuliGrhClosure
 #print axioms Conjectures.NegMoments.BdhSmoothShortRegrouping
 #print axioms Conjectures.NegMoments.BdhUncenteredVarianceClosure
@@ -387,6 +416,9 @@ set_option Elab.async false
 #print axioms Conjectures.NegMoments.DirichletGuinandWeilInequality
 #print axioms Conjectures.NegMoments.EulerDivisorWeightSqAndR
 #print axioms Conjectures.NegMoments.EulerMaclaurinZetaDisk
+#print axioms Conjectures.NegMoments.ExceptionalModuliDensity
+#print axioms Conjectures.NegMoments.ExceptionalModuliSharpCount
+#print axioms Conjectures.NegMoments.ExpsumRationalAndArcClosure
 #print axioms Conjectures.NegMoments.ExpsumUniformGrhClosure
 #print axioms Conjectures.NegMoments.FejerFourierHybridIdentity
 #print axioms Conjectures.NegMoments.HalvingTreeTiltedHoeffding
@@ -397,6 +429,7 @@ set_option Elab.async false
 #print axioms Conjectures.NegMoments.RationalArcTwistedWeight
 #print axioms Conjectures.NegMoments.ShortWindowStoppingAlgebra
 #print axioms Conjectures.NegMoments.SingleModulusHybridMoment
+#print axioms Conjectures.NegMoments.SupercriticalSingleModulusMoment
 #print axioms Conjectures.NegMoments.TruncatedPerronMobiusR
 #print axioms Conjectures.NegMoments.ZetaGuinandWeilInequality
 #print axioms Conjectures.NegMoments.ZetaHadamardVerticalDeriv
