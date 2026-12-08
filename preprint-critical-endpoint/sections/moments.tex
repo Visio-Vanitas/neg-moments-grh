@@ -1,638 +1,837 @@
-\section{The explicit formula, the hybrid large sieve and the Fej\'er--Schur mean square}\label{sec:analytic}
+\section{The explicit formula, the hybrid large sieve, and the Fej\'er--Schur mean square}\label{sec:analytic}
 
-Write $s_u=1/2+u+it$, $Z(n)=\chi(n)n^{-it}$, with $Z(n)=n^{-it}$
-at conductor one. Our Fourier transform has kernel $e^{-iyv}$.
-Throughout this section the character is primitive. We use the classical
-continuation, functional equation and order-one Hadamard factorization of
-the completed Dirichlet functions. The next calculation gives the precise
-version of the explicit formula needed here.
+Throughout this section $\chi\bmod q$ denotes a primitive Dirichlet character of
+conductor $q\ge 1$ (including the trivial character at $q=1$). For any real
+ordinate $t$ and integer $n\ge 1$, we write
+\[
+ Z(n):=\chi(n)n^{-it}
+\]
+(so that $Z(n)=n^{-it}$ when $q=1$), and we normalize the Fourier transform of
+an integrable function $\phi\colon\mathbb R\to\mathbb C$ by
+$\widehat\phi(y):=\int_{\mathbb R}\phi(v)e^{-iyv}\,dv$. We use the classical
+analytic continuation, functional equation, and order-one Hadamard product of
+completed Dirichlet $L$-functions. Our first lemma provides the band-limited
+explicit-formula upper bound for $-\log|L(s_\eta,\chi)|$ that drives all
+subsequent moment and contour estimates.
 
-\begin{lemma}[RH at conductor one, Dirichlet GRH otherwise]\label{lem:explicit}
-Suppose $0<\eta\le1$, $h>0$, and put $H_1=\mathcal L(\eta h)$.
-For conductor $l>1$ put $D_t=\log(l(2+|t|))$ and $P_t=0$.
-At conductor one assume $|t|\ge10$ and put $D_t=\log(2+|t|)$ and
-$P_t=|t|^{-2}\{1+(1+e^{h/2})(1+H_1)/h^2\}$. Then
+\begin{lemma}[Explicit-formula upper bound under RH and Dirichlet GRH]\label{lem:explicit}
+Assume RH when $q=1$ and Dirichlet GRH when $q>1$. Suppose $0<\eta\le 1$ and
+$h>0$, and recall $\mathcal L(z)=-\log(1-e^{-z})$ from~\eqref{eq:Lcal-def}. For
+conductor $q>1$, put $D_t:=\log(q(2+|t|))$ and $P_t:=0$. At conductor $q=1$,
+assume $|t|\ge 10$ and put
+\[
+ D_t:=\log(2+|t|),\qquad
+ P_t:=|t|^{-2}\Bigl\{1+\frac{(1+e^{h/2})(1+\mathcal L(\eta h))}{h^2}\Bigr\}.
+\]
+Then at $s_\eta=\frac{1}{2}+\eta+it$ we have
 \begin{equation}\label{eq:pointwise}
- -\log |L(s_\eta,\chi)|\le \frac{D_t H_1}{h}
- -\Re\sum_{p^m\le e^h}\frac{b_h(m\log p)Z(p)^m}{mp^{m/2}}
- +O\left(1+\frac{H_1}{h}+\frac{1+H_1}{h^2}+P_t\right).
+ -\log|L(s_\eta,\chi)|
+ \le\frac{D_t\,\mathcal L(\eta h)}{h}
+ -\Re\sum_{p^\nu\le e^h}\frac{b_h(\nu\log p)Z(p)^\nu}{\nu p^{\nu/2}}
+ +O\!\left(1+\frac{\mathcal L(\eta h)}{h}
+ +\frac{1+\mathcal L(\eta h)}{h^2}+P_t\right),
 \end{equation}
-Writing $v=y/h$ for $0<y\le h$, the same real coefficients satisfy
+where, writing $\tau:=y/h\in(0,1]$ for $0<y\le h$, the real weights $b_h(y)$
+satisfy
 \begin{equation}\label{eq:coef}
 \begin{aligned}
- 0\le b_h(y)&\ll 1+v(1-v)H_1,\\
- b_h(y)&=e^{-\eta y}-e^{-2y}+O(v(1+H_1)),\\
+ 0\le b_h(y)&\ll 1+\tau(1-\tau)\mathcal L(\eta h),\\
+ b_h(y)&=e^{-\eta y}-e^{-2y}+O\bigl(\tau(1+\mathcal L(\eta h))\bigr),\\
  b_h(y)&\le (1-e^{-\eta h})^{-2} e^{-\eta y}.
 \end{aligned}
 \end{equation}
-All constants here are absolute.
+All implied constants in~\eqref{eq:pointwise} and~\eqref{eq:coef} are absolute.
 \end{lemma}
+
 \begin{proof}
-Let $K_0(s)=(l/\pi)^{(s+\epsilon)/2}\Gamma((s+\epsilon)/2)$,
-where $\chi(-1)=(-1)^\epsilon$. Complete with $K=K_0$ for $l>1$
-and $K=s(s-1)K_0/2$ for $l=1$. The real part of the logarithmic
-derivative of $KL$ on $s_u$ is
+Let $\mathfrak a\in\{0,1\}$ be determined by $\chi(-1)=(-1)^{\mathfrak a}$, and
+define the archimedean factor
+$K_0(s):=(q/\pi)^{(s+\mathfrak a)/2}\Gamma((s+\mathfrak a)/2)$. We form the
+completed function $(K L)(s,\chi)$ by setting $K(s):=K_0(s)$ when $q>1$ and
+$K(s):=\frac{1}{2}s(s-1)K_0(s)$ when $q=1$. By hypothesis, every nontrivial zero
+$\frac{1}{2}+i\gamma$ of $L(s,\chi)$ lies on the critical line. Differentiating
+the Hadamard product of $(K L)(s,\chi)$ horizontally at
+$s=\frac{1}{2}+w+it$ ($w>0$) yields
 \begin{equation}\label{eq:horizontal-monotone}
- \partial_u\log|KL(s_u)|=\sum_\gamma \frac{u}{u^2+(t-\gamma)^2}.
+ \partial_w\log\Bigl|(K L)\Bigl(\frac{1}{2}+w+it,\chi\Bigr)\Bigr|
+ =\sum_\gamma\frac{w}{w^2+(t-\gamma)^2},
 \end{equation}
-Indeed the zeros in the product have real part $1/2$ by hypothesis.
-The remaining constant real part vanishes by reflection on the central
-line at any regular ordinate. The sum for $u>0$ converges absolutely,
-with multiplicity. Integration for $\eta\le u\le2$ gives
+where the constant real part in the Hadamard logarithmic derivative vanishes by
+functional-equation reflection at any regular point on $\Re s=\frac{1}{2}$, and
+the sum over ordinates $\gamma$ (counted with multiplicity) converges
+absolutely for $w>0$. Integrating~\eqref{eq:horizontal-monotone} with respect
+to $w\in[\eta,2]$ gives, with $s_2:=\frac{5}{2}+it$,
 \[
- -\log|L(s_\eta)|=\tfrac12\sum_\gamma f(t-\gamma)
-     -\log|K(s_2)/K(s_\eta)|-\log|L(s_2)|,\qquad
- f(v)=\log\frac{4+v^2}{\eta^2+v^2}.
+ -\log|L(s_\eta,\chi)|
+ =\frac{1}{2}\sum_\gamma f(t-\gamma)
+  -\log\Bigl|\frac{K(s_2)}{K(s_\eta)}\Bigr|-\log|L(s_2,\chi)|,\qquad
+ f(v):=\log\frac{4+v^2}{\eta^2+v^2}.
 \]
-The last logarithm is bounded by the absolutely convergent Euler product.
-The function
-\[
- m(v)=2\int_\eta^2 \frac{u}{u^2+v^2}
-                  \frac{\cosh(hu)-\cos(hv)}{\cosh(hu)-1}\,du
-\]
-is entire, the integrand having removable singularities at $v=\pm iu$.
-In each fixed horizontal strip it is $O_{h,\eta,\mathrm{strip}}((1+|\Re v|)^{-2})$.
-On the real axis $R=m-f\ge0$. The transform of $u/(u^2+v^2)$
-is $\pi e^{-u|y|}$. The two translates arising from the cosine give
-\[
- \widehat m(y)=2\pi {\bf1}_{|y|\le h}
-   \int_\eta^2 \frac{\sinh((h-|y|)u)}{\cosh(hu)-1}\,du,\qquad
- \int R=\frac{4\pi}{h}\{H_1-\mathcal L(2h)\}.
-\]
-Here the zero-frequency difference integrates $\coth(hu/2)-1=2/(e^{hu}-1)$.
-Also $R(v)\ll(1+H_1)/(h^2v^2)$ for $|v|\ge1$ by splitting
-$\int_\eta^2u/(\cosh(hu)-1)\,du$ at $hu=1$.
+Here $|\log|L(s_2,\chi)||=O(1)$ by absolute convergence of the Euler product on
+$\Re s=\frac{5}{2}$.
 
-For completeness, let $Q(s)=m(t-(s-1/2)/i)$. Integrate
-$Q(K_0L)'/(K_0L)$ on the lines $\Re s=2,-1$. The functional equation
-carries the left integral to the right line with $Q(1-s)$ and the
-dual character. For a fixed modulus the horizontal segments tend to zero
-along a sequence of heights. In fact \eqref{eq:horizontal-monotone}
-at $u=3/2$, Stirling's formula, and absolute convergence of $L'/L(2+it)$
-give $O(\log(l(2+|t|)))$ zeros in a unit window. In each unit interval
-choose a height separated from ordinates by $\gg_l 1/\log(2+|t|)$.
-Subtracting the logarithmic derivative at $2+it$ in the Hadamard
-expansion gives $O_l(\log^2(2+|t|))$ throughout the horizontal strip
-there. Zeros at distance $>1$ contribute
-$O_l(\sum_{j\ge1}j^{-2}\log(2+|t|+j))$ to the difference.
-The decay of $Q$ proves the assertion. The residues are the zero sum
-and, when $l=1$, the negative test values at $0,1$.
+To majorize $f(v)$ by a function of compactly supported Fourier transform,
+consider
+\[
+ \widetilde f_h(v)
+ :=2\int_\eta^2\frac{w}{w^2+v^2}\,
+   \frac{\cosh(hw)-\cos(hv)}{\cosh(hw)-1}\,dw.
+\]
+Because the zeros of $\cosh(hw)-\cos(hv)$ cancel the simple poles at
+$v=\pm iw$, the function $\widetilde f_h$ extends to an entire function of $v$
+satisfying $\widetilde f_h(v)\ll_{h,\eta,\mathrm{strip}}(1+|\Re v|)^{-2}$ in
+every fixed horizontal strip. On the real axis, since $1-\cos(hv)\ge 0$, the
+excess $\mathcal K_h(v):=\widetilde f_h(v)-f(v)$ is nonnegative. Using the
+Fourier transform $\int_{\mathbb R}\frac{w}{w^2+v^2}e^{-iyv}\,dv=\pi e^{-w|y|}$
+and expanding $\cos(hv)=\frac{1}{2}(e^{ihv}+e^{-ihv})$, we obtain
+\[
+ \widehat{\widetilde f_h}(y)
+ =2\pi\,\mathbf 1_{|y|\le h}
+  \int_\eta^2\frac{\sinh((h-|y|)w)}{\cosh(hw)-1}\,dw,\qquad
+ \int_{\mathbb R}\mathcal K_h(v)\,dv
+ =\frac{4\pi}{h}\bigl\{\mathcal L(\eta h)-\mathcal L(2h)\bigr\},
+\]
+since at zero frequency $\coth(hw/2)-1=2/(e^{hw}-1)$ integrates to
+$-\frac{2}{h}\log(1-e^{-hw})$. Moreover, splitting the integral
+$\int_\eta^2 w/(\cosh(hw)-1)\,dw$ at $hw=1$ shows that
+$\mathcal K_h(v)\ll(1+\mathcal L(\eta h))/(h^2 v^2)$ for all real $|v|\ge 1$.
 
-The gamma and constant factors may be moved separately to the centre.
-Expand both $L'/L$ on the right, absolutely, before shifting each
-Fourier integral to the centre. The two frequencies there give conjugate
-terms. Thus half the zero sum of $m(t-\cdot)$ equals
+Now set $\mathcal Q_h(s):=\widetilde f_h(t-(s-\frac{1}{2})/i)$ and integrate
+$\mathcal Q_h(s)\frac{(K_0 L)'}{K_0 L}(s,\chi)$ around the vertical strip between
+$\Re s=2$ and $\Re s=-1$. By the functional equation, the integral on
+$\Re s=-1$ transforms into the conjugate integral on $\Re s=2$ with $\mathcal Q_h(1-s)$
+and $\bar\chi$. To justify discarding the horizontal connecting segments along
+a sequence of heights tending to $\pm\infty$, note from~\eqref{eq:horizontal-monotone}
+at $w=\frac{3}{2}$, Stirling's formula, and boundedness of $(L'/L)(2+i\tau,\chi)$
+that each unit height interval contains $O(\log(q(2+|\tau|)))$ zeros. Choosing
+an ordinate in each unit window separated from every zero by
+$\gg_q 1/\log(2+|\tau|)$ and subtracting the Hadamard expansion at $2+i\tau$
+bounds $(L'/L)(s,\chi)$ by $O_q(\log^2(2+|\tau|))$ across that horizontal
+segment, so the quadratic decay of $\mathcal Q_h(s)$ makes the horizontal integrals
+vanish in the limit. Cauchy's residue theorem picks up the nontrivial zeros
+(plus the poles at $s=0,1$ when $q=1$). Expanding $L'/L$ into its Dirichlet
+series on $\Re s=2$ before shifting the archimedean integral back to
+$\Re s=\frac{1}{2}$, we find that $\frac{1}{2}\sum_\gamma\widetilde f_h(t-\gamma)$
+equals
 \begin{align*}
- &\frac{1}{4\pi}\int_{\mathbb R}m(v)
- \left[\log(l/\pi)+\Re\psi\left(\frac{1/2+\epsilon+i(t-v)}{2}\right)\right]dv\\
- &\hspace{6mm}-\frac{1}{2\pi}\Re\sum_{n\ge2}
- \frac{\Lambda(n)Z(n)}{\sqrt n}\widehat m(\log n)
- +\frac{\mathbf1_{l=1}}{2}\{m(t+i/2)+m(t-i/2)\},
+ &\frac{1}{4\pi}\int_{\mathbb R}\widetilde f_h(v)
+ \left[\log\frac{q}{\pi}
+ +\Re\frac{\Gamma'}{\Gamma}\!\left(\frac{1/2+\mathfrak a+i(t-v)}{2}\right)\right]dv\\
+ &\qquad-\frac{1}{2\pi}\Re\sum_{n\ge 2}
+ \frac{\Lambda(n)Z(n)}{\sqrt n}\,\widehat{\widetilde f_h}(\log n)
+ +\frac{\mathbf 1_{q=1}}{2}\bigl\{\widetilde f_h(t+i/2)+\widetilde f_h(t-i/2)\bigr\}.
 \end{align*}
-where $\psi=\Gamma'/\Gamma$. To see the cancellation for $f$, insert
-$f(v)=2\int_\eta^2u/(u^2+v^2)\,du$. The Poisson integral gives
-the real digamma value at $(1/2+\epsilon+u+it)/2$. This harmonic
-function has at most logarithmic growth, so the Poisson formula follows
-also by closing in a half disk and letting its radius tend to infinity.
-Integration in $u$ gives exactly $\log|K_0(s_2)/K_0(s_\eta)|$.
-In particular the conductor excess is exactly
-$h^{-1}\log(l/\pi)(H_1-\mathcal L(2h))$.
-For $R$, Stirling bounds the bracket by
-$D_t+C+\log(1+|v|)$. Integrate the constant part against $R$ on the
-whole line. For the logarithmic part use the mass on $|v|\le1$ and the
-inverse-square bound outside. At $l=1$ the additional
-polynomial completion has log increment $O(t^{-2})$. At $v=t\pm i/2$
-we have $|u^2+v^2|\gg t^2$ and $|\cos(hv)|\le e^{h/2}$. Splitting the
-numerator into $\cosh(hu)-1$ and $1-\cos(hv)$ gives $O(P_t)$ for the
-two test values. This proves \eqref{eq:pointwise} with coefficient one.
+When $\widetilde f_h$ is replaced in the first integral by
+$f(v)=2\int_\eta^2\frac{w}{w^2+v^2}\,dw$, Poisson's integral formula on the
+half-plane (justified by logarithmic growth of $\Gamma'/\Gamma$ on closing in
+a large half-disk) evaluates the inner $v$-integral to
+$\log\frac{q}{\pi}+\Re\frac{\Gamma'}{\Gamma}(\frac{1/2+\mathfrak a+w+it}{2})$,
+whose $w$-integral over $[\eta,2]$ reproduces $\log|K_0(s_2)/K_0(s_\eta)|$
+exactly. Subtracting this identity leaves only $\mathcal K_h=\widetilde f_h-f\ge 0$
+against the archimedean bracket. By Stirling's formula that bracket is at most
+$D_t+O(1)+\log(1+|v|)$; integrating $D_t+O(1)$ against $\mathcal K_h$ on
+$\mathbb R$ and using $\mathcal K_h(v)\ll(1+\mathcal L(\eta h))/(h^2 v^2)$ on
+$|v|\ge 1$ for $\log(1+|v|)$ yields the main term
+$\frac{D_t\,\mathcal L(\eta h)}{h}$ and the first three error terms
+in~\eqref{eq:pointwise}. At conductor $q=1$, the extra factor $\frac{1}{2}s(s-1)$
+changes $\log|K(s_2)/K(s_\eta)|$ by $O(|t|^{-2})$ for $|t|\ge 10$, while at
+$v=t\pm i/2$ we have $|w^2+v^2|\gg |t|^2$ and $|\cos(hv)|\le e^{h/2}$; splitting
+$\cosh(hw)-\cos(hv)=(\cosh(hw)-1)+(1-\cos(hv))$ bounds the pole terms by
+$O(P_t)$, establishing~\eqref{eq:pointwise} with prime-power weights
+$b_h(y):=y\widehat{\widetilde f_h}(y)/(2\pi)$.
 
-Finally $b_h(y)=y\widehat m(y)/(2\pi)$. With $z=hu$ it is the integral
-over $[\eta h,2h]$ of
+Finally, substituting $z=hw$ expresses $b_h(y)$ for $0<y\le h$ ($\tau=y/h$) as
 \[
- v e^{-vz}\frac{1-e^{-2(1-v)z}}{(1-e^{-z})^2}.
+ b_h(y)=\int_{\eta h}^{2h}\tau e^{-\tau z}\,
+ \frac{1-e^{-2(1-\tau)z}}{(1-e^{-z})^2}\,dz.
 \]
-After division by $v$ this is $O((1-v)/z)$ on $z\le1$ and
-$e^{-vz}+O(e^{-z})$ on $z\ge1$, uniformly in $v$. Integration
-gives the first two assertions of \eqref{eq:coef}. For the third,
-bound the numerator by one and extend the upper limit to infinity.
+Dividing by $\tau$, the integrand is $O((1-\tau)/z)$ on $0<z\le 1$ and
+$e^{-\tau z}+O(e^{-z})$ on $z\ge 1$, uniformly in $\tau\in(0,1]$; integrating
+over $[\eta h,2h]$ gives the first two estimates in~\eqref{eq:coef}. Bounding
+$1-e^{-2(1-\tau)z}\le 1$ and $(1-e^{-z})^{-2}\le(1-e^{-\eta h})^{-2}$ and
+extending the upper limit to $\infty$ gives the third.
 \end{proof}
 
-For $g=\lambda$ the companion numerator has, for every real $t$,
+When $g=\lambda$, the generating function $F_\lambda(s,\chi)=L(2s,\chi^2)/L(s,\chi)$
+also carries a numerator on $\Re(2s_\eta)=1+2\eta>1$. Expanding its Euler
+product gives, uniformly for all real $t$ and $0<\eta\le 1$,
 \begin{equation}\label{eq:numerator}
- \log |L(2s_\eta,\chi^2)|=\Re\sum_p p^{-1-2\eta}Z(p)^2+O(1).
+ \log|L(2s_\eta,\chi^2)|=\Re\sum_p p^{-1-2\eta}Z(p)^2+O(1),
 \end{equation}
-The contribution of the higher powers is bounded by
-$\sum_p\sum_{j\ge2}p^{-j}/j$. This includes the case of a principal square.
+since the prime powers $p^\nu$ with $\nu\ge 2$ contribute at most
+$\sum_p\sum_{\nu\ge 2}\nu^{-1}p^{-\nu}=O(1)$ (including the case in which
+$\chi^2$ is principal). Consequently,
+$\log|F_\lambda(s_\eta,\chi)|=-\log|L(s_\eta,\chi)|+\log|L(2s_\eta,\chi^2)|$,
+so the numerator enters with a positive sign and frequency $Z(p)^2$.
 
-\begin{lemma}[Unconditional Fej\'er mean square]\label{lem:schur}
-Let the primitive family modulo $l$ be nonempty, $b\ge1$, $D_b=\log(lb)$,
-and let $I$ be any interval of length $b$. For $P=\sum_{n\le N}c_nZ(n)$,
-\[
- \frac{1}{b}\int_I\mathbb E_l^* |P|^2dt\le
- \frac{4\pi}{c_W}\left(1+\frac{N2^{\omega(l)}}{b\varphi^*(l)}\right)
- \sum_n|c_n|^2,\qquad c_W=\left(\frac{\sin(1/8)}{1/8}\right)^2 .
-\]
-The fixed-time estimate has factor $1+N2^{\omega(l)}/\varphi^*(l)$.
-In particular the parenthesis is at most two if
-$D_b\ge e^{100}$ and $\log N\le D_b-0.8D_b/\log D_b$.
-At conductor one, $N\le b$ gives an exactly diagonal whole-line
-Fej\'er mean square.
+Next we establish a density-free mean-square estimate for Dirichlet polynomials
+averaged over the primitive characters modulo a single modulus~$q$.
+
+\begin{lemma}[Unconditional Fej\'er--Schur mean square]\label{lem:schur}
+Let $q\ge 1$ satisfy $\varphi^*(q)>0$, let $I\subset\mathbb R$ be any interval
+of length $H\ge 1$, and put $D_H:=\log(qH)$. For any Dirichlet polynomial
+$P(t,\chi)=\sum_{n\le N}a_n Z(n)$, we have
+\begin{equation}\label{eq:fejer-schur}
+ \frac{1}{H}\int_I\mathbb E_q^*|P(t,\chi)|^2\,dt
+ \le\frac{4\pi}{\kappa_{\mathrm F}}
+ \left(1+\frac{N\,2^{\omega(q)}}{H\varphi^*(q)}\right)
+ \sum_{n\le N}|a_n|^2,\qquad
+ \kappa_{\mathrm F}:=\left(\frac{\sin(1/8)}{1/8}\right)^2.
+\end{equation}
+At a single fixed height $t\in\mathbb R$, the corresponding character average
+satisfies $\mathbb E_q^*|P(t,\chi)|^2\le(1+N\,2^{\omega(q)}/\varphi^*(q))
+\sum_{n\le N}|a_n|^2$. In particular, the parenthetical factor
+in~\eqref{eq:fejer-schur} (and in the fixed-time bound with $H=1$) is at most
+$2$ whenever $D_H\ge e^{100}$ and
+\begin{equation}\label{eq:schur-slack}
+ \log N\le D_H-\frac{0.8\,D_H}{\log D_H}.
+\end{equation}
+At conductor $q=1$, the off-diagonal term vanishes identically whenever
+$N\le H$.
 \end{lemma}
-\begin{proof}
-On any finite abelian unit group the sum over all its characters is
-its order on the identity and zero otherwise. In the latter case a
-character nontrivial at the given element permutes the summands by a
-nontrivial factor. Such a character exists by cyclic factorization.
-After deletion of nonunit columns the primitive kernel is
-\[
- G_l(n,m)=\sum_{d\mid(l,n-m)}\mu(l/d)\varphi(d),
- \qquad G_l(n,n)=\varphi^*(l).
-\]
-Indeed reduction of units is surjective for $d\mid l$, and grouping
-characters by their unique primitive inducing characters and inverting
-gives the identity. Let $W(v)=(\sin(v/4)/(v/4))^2$.
-Convolving two interval indicators gives
-$\widehat W(\xi)=4\pi(1-2|\xi|)_+$.
-If $t_c$ is the centre of $I$, whole-line integration with
-$W((t-t_c)/b)\,dt/(4\pi b)$ multiplies the kernel by
-$(n/m)^{-it_c}(1-2b|\log(n/m)|)_+$. For $n\ne m$ this requires
-$|n-m|\le N/(2b)$ by $1-e^{-z}\le z$. Each $d$ accounts for at most
-$2\lfloor N/(2bd)\rfloor$ off-diagonal positions in a row.
-The normalized absolute off-diagonal row sum is at most
-\[
- \frac{N}{b\varphi^*(l)}\sum_{d\mid l}|\mu(l/d)|\varphi(d)/d
- \le \frac{N2^{\omega(l)}}{b\varphi^*(l)} .
-\]
-Schur's inequality here is just $2|c_mc_n|\le |c_m|^2+|c_n|^2$.
-The hard window costs $4\pi/c_W$ since $W\ge c_W$ on $[-1/2,1/2]$.
-At fixed time the relevant count is at most
-$\lfloor(n-1)/d\rfloor+\lfloor(N-n)/d\rfloor\le N/d$.
-For $l=1$ distinct frequencies have spacing at least $1/N$.
 
-Locally $\varphi^*(p)=p-2$ and $\varphi^*(p^j)=p^{j-2}(p-1)^2$
-for $j\ge2$. Writing $v=\omega(l)$, the factor at 2 costs at most four.
-The $i$th odd prime divisor is at least $2i+1$, so the odd local
-ratios $\le p/(p-2)$ telescope to a product $\le 2v+1$.
-Also $v!\le l$. If $S=\log D_b\ge100$ and $v\ge1.1D_b/S$, then
-$\log(v!)\ge v(\log v-1)\ge1.1D_b(1-(\log S+1)/S)>D_b$,
-a contradiction. Since $\log(4(2v+1))\le S+3\le0.02e^S/S$
-and $\log 2<0.7$,
+\begin{proof}
+For any finite abelian group $(\mathbb Z/d\mathbb Z)^\times$, character
+orthogonality gives $\sum_{\psi\bmod d}\psi(x)=\varphi(d)$ if $x\equiv 1\pmod d$
+and $0$ otherwise. Grouping characters modulo~$q$ according to the conductor
+$d\mid q$ of their inducing primitive character (using surjectivity of the
+natural projection $(\mathbb Z/q\mathbb Z)^\times\to(\mathbb Z/d\mathbb Z)^\times$)
+and applying M\"obius inversion yields, for $(nm,q)=1$, the primitive Gram
+kernel
 \[
- \log\{l2^v/\varphi^*(l)\}\le0.79D_b/\log D_b .
+ G_q(n,m):=\sum_{\chi\bmod q}^*\chi(n)\bar\chi(m)
+ =\sum_{d\mid(q,n-m)}\mu(q/d)\varphi(d),\qquad
+ G_q(n,n)=\varphi^*(q)
 \]
-Multiplication by $N/(lb)$ proves the numerical assertion.
+(and $G_q(n,m)=0$ if $(nm,q)>1$). Introduce the Fej\'er kernel
+$\mathcal W_{\mathrm F}(v):=(\frac{\sin(v/4)}{v/4})^2$, whose Fourier transform
+is $\widehat{\mathcal W_{\mathrm F}}(\xi)=4\pi(1-2|\xi|)_+$, and notice that
+$\mathcal W_{\mathrm F}(v)\ge\kappa_{\mathrm F}$ on $[-1/2,1/2]$. If $t_c$
+denotes the midpoint of $I$, dominating $\mathbf 1_I(t)$ by
+$\kappa_{\mathrm F}^{-1}\mathcal W_{\mathrm F}((t-t_c)/H)$ and integrating over
+$t\in\mathbb R$ multiplies $G_q(n,m)$ by
+$(n/m)^{-it_c}(1-2H|\log(n/m)|)_+$. Any nonzero off-diagonal entry ($n\ne m$)
+must satisfy $|\log(n/m)|<\frac{1}{2H}$, which implies $|n-m|\le\frac{N}{2H}$
+since $1-e^{-z}\le z$ for $z\ge 0$. For a fixed divisor $d\mid q$ and fixed
+$n\le N$, there are at most $2\lfloor N/(2Hd)\rfloor\le N/(Hd)$ indices
+$m\ne n$ in $[1,N]$ with $d\mid(n-m)$ (and at conductor $q=1$, none at all when
+$N\le H$, because $|\log(n/m)|>1/N\ge 1/H$). Hence the normalized absolute
+off-diagonal row sum is bounded by
+\[
+ \frac{N}{H\varphi^*(q)}\sum_{d\mid q}|\mu(q/d)|\frac{\varphi(d)}{d}
+ \le\frac{N\,2^{\omega(q)}}{H\varphi^*(q)}.
+\]
+Applying Schur's test ($2|a_n a_m|\le|a_n|^2+|a_m|^2$) proves~\eqref{eq:fejer-schur};
+the fixed-time bound follows identically on counting
+$\lfloor(n-1)/d\rfloor+\lfloor(N-n)/d\rfloor\le N/d$ off-diagonal multiples of
+$d$ in $[1,N]$.
+
+To verify the numerical sufficiency of~\eqref{eq:schur-slack}, recall the local
+evaluation $\varphi^*(p)=p-2$ and $\varphi^*(p^j)=p^{j-2}(p-1)^2$ ($j\ge 2$).
+Let $\nu:=\omega(q)$. The prime $2$ contributes at most a factor $4$ to
+$q/\varphi^*(q)$ (since $\varphi^*(2)=0$ excludes $2\parallel q$), while if the
+odd prime divisors of $q$ are $p_1<\cdots<p_s$ ($s\le\nu$), then $p_i\ge 2i+1$
+and $p_i^2/(p_i-1)^2\le p_i/(p_i-2)\le\frac{2i+1}{2i-1}$, a telescoping product
+at most $2\nu+1$. Moreover $\nu!\le q\le qH=e^{D_H}$. If
+$\log D_H\ge 100$ and $\nu\ge 1.1\,D_H/\log D_H$, Stirling's bound
+$\log(\nu!)\ge\nu(\log\nu-1)$ would exceed $D_H$, a contradiction. Thus
+$\nu<1.1\,D_H/\log D_H$, and since $\log 2<0.7$ and
+$\log(4(2\nu+1))\le\log D_H+3\le 0.02\,D_H/\log D_H$, we obtain
+$\log(q\,2^\nu/\varphi^*(q))\le 0.79\,D_H/\log D_H$, so~\eqref{eq:schur-slack}
+forces $N\,2^\nu/(H\varphi^*(q))\le 1$.
 \end{proof}
 
-\subsection{Conductor and height averages}
-For $Q\ge3$ and $b\ge1$ we shall use
+\subsection{Conductor and height averages}\label{ssec:gallagher}
+
+For dyadic conductor families we also use Gallagher's hybrid large
+sieve~\cite{Gallagher}: for $Q\ge 3$ and any interval $I\subset\mathbb R$ of
+length $H\ge 1$,
 \begin{equation}\label{eq:hybrid-sieve}
  \sum_{q\le Q}\frac{q}{\varphi(q)}\sum_{\chi\bmod q}^*
- \int_I\left|\sum_{n\le N}c_n\chi(n)n^{-it}\right|^2dt
- \ll (Q^2 b+N)\sum_n|c_n|^2 .
+ \int_I\left|\sum_{n\le N}a_n\chi(n)n^{-it}\right|^2 dt
+ \ll (Q^2 H+N)\sum_{n\le N}|a_n|^2.
 \end{equation}
-Here is a derivation including the fixed-time input. For a primitive
-$\chi$ the Fourier sums $G(v)=\sum_{a\bmod q}\bar\chi(a)e(av/q)$
-equal $\chi(v)G(1)$ on units. If $(v,q)>1$, the additive factor is
-constant on fibers modulo a proper divisor, and summing $\bar\chi$
-over any such unit fiber gives zero by primitivity. Finite Parseval now
-gives $|G(1)|=\sqrt q$. Applying this expansion to $\sum c_n\chi(n)$,
-extending the resulting nonnegative sum of squares to all characters
-and using orthogonality bounds the weighted sum over $q,\chi$ by
-$\sum_{(a,q)=1,q\le Q}|\sum_n c_ne(an/q)|^2$.
-For coefficients on $L$ consecutive integers remove the initial
-frequency by modulation. The reduced fractions are $Q^{-2}$-separated
-on the circle. On the disjoint arcs of length $Q^{-2}$ about them,
-the central value of $|P|^2$ is bounded by its average plus the integral
-of $|(|P|^2)'|$. Parseval gives $\|P'\|_2\le2\pi L\|P\|_2$, proving
-the bound $O((Q^2+L)\sum|c_n|^2)$.
-Modulate to centre $I$ at zero. The Fourier transform of
-$\sum_{u<\log n\le u+1/b}c_n\chi(n)$ in $u$ is the original polynomial
-times an interval kernel of modulus $\gg1/b$ on $I$.
-By Plancherel the time integral costs at most $Cb^2$ times the
-$u$-integral of this moving sum squared. Each integer interval has
-length $O(1+N/b)$, and each $n$ occurs for $u$ in a set of length
-$1/b$. The fixed-time estimate proves \eqref{eq:hybrid-sieve}.
+For completeness we recall its short proof. For primitive $\chi\bmod q$, the
+Gauss sum $\mathcal G(v,\bar\chi):=\sum_{a\bmod q}\bar\chi(a)e(av/q)$ satisfies
+$\mathcal G(v,\bar\chi)=\chi(v)\mathcal G(1,\bar\chi)$ when $(v,q)=1$ and
+vanishes when $(v,q)>1$ (by primitivity along fibers modulo $q/(v,q)$), so
+finite Parseval gives $|\mathcal G(1,\bar\chi)|=\sqrt q$. Expanding $\chi(n)$,
+extending the nonnegative square sum to all characters modulo~$q$, and applying
+orthogonality bounds the fixed-time character sum by
+$\sum_{q\le Q}\sum_{(a,q)=1}|\sum_n a_n e(an/q)|^2$. For a polynomial supported
+on $M$ consecutive integers, modulating the initial frequency to $0$ and
+applying the Sobolev inequality on disjoint arcs of radius $\frac{1}{2}Q^{-2}$
+around Farey fractions of denominator $\le Q$ (with
+$\|P'\|_2\le 2\pi M\|P\|_2$) yields the fixed-time large sieve
+$O((Q^2+M)\sum|a_n|^2)$. Modulating $I$ to $[-H/2,H/2]$, the $y$-Fourier
+transform of the short-window slice $\sum_{y<\log n\le y+1/H}a_n\chi(n)$ equals
+$\sum_n a_n\chi(n)n^{-it}$ multiplied by an interval kernel of modulus
+$\gg H^{-1}$ on $[-H/2,H/2]$; applying Plancherel in $t$, the fixed-time sieve
+on each slice of integer length $M\ll 1+N/H$, and integrating over $y$ yields~\eqref{eq:hybrid-sieve}.
 
-Finally $\varphi^*=\mu*\mu*\mathrm{id}$. Summing $\mathrm{id}$ first,
-using $\sum_{n\le z}n=z^2/2+O(z)$ for $z\ge1$, gives
+Finally, since $\varphi^*=\mu*\mu*\mathrm{id}$, summing $\mathrm{id}$ first via
+$\sum_{n\le z}n=\frac{1}{2}z^2+O(z)$ ($z\ge 1$) and bounding the divisor-sum
+tails by $\sum_{d\le Q}\tau(d)/d\ll\log^2(2Q)$ and
+$\sum_{d>Q}\tau(d)/d^2\ll\log(2Q)/Q$ gives
 \[
- |\mathcal F(Q)|=\frac{3Q^2}{8\zeta(2)^2}+O(Q\log^2(2Q)).
+ |\mathcal F(Q)|=\frac{3Q^2}{8\zeta(2)^2}+O\bigl(Q\log^2(2Q)\bigr).
 \]
-Indeed the convolution error uses $\sum_{d\le Q}\tau(d)/d\ll\log^2(2Q)$
-and the main term tail uses $\sum_{d>Q}\tau(d)/d^2\ll\log(2Q)/Q$,
-both by counting products. Thus the unweighted normalized square mean
-is $O(\sum|c_n|^2)$ for $N\le Q^2b$, and likewise for $N\le Q^2$ at
-any fixed time. Keeping the weights $q/\varphi(q)$ and normalizing by
-$|\mathcal F(Q)|$ gives a positive measure of bounded mass as well.
+Consequently, normalizing~\eqref{eq:hybrid-sieve} by $|\mathcal F(Q)|$ (either
+with or without the weights $q/\varphi(q)\ge 1$) bounds the mean square over
+$\mathcal F(Q)$ (or $\mathcal F(Q)\times I$) by $O(\sum_{n\le N}|a_n|^2)$
+whenever $N\le Q^2$ at a fixed height (respectively $N\le Q^2 H$ on $I$).
 
-\section{The stopping tree, integer moment orders and the negative moment bounds}\label{sec:moments}
+\section{The stopping tree and negative-moment estimates}\label{sec:moments}
 
-We give a common proof in which $\vartheta$ is the available logarithmic
-length divided by $D$. For a single modulus on $[T,T+b]$ we use
-$D=\log(lT)$, $D_b=\log(lb)$ and any fixed $0<\vartheta\le1$ with
-$D_b\ge\vartheta D$. At a fixed bounded height take $D=D_b=\log l$.
-For the dyadic zeta mean $D=\log T$ and $\vartheta=1$.
-The measure in each case is the normalized one of the introduction.
-On a dyadic conductor family we may use the bounded-mass large-sieve
-measure of Section~\ref{sec:analytic}. On a window of length $b$
-put $D=\log(Qb)$, and at fixed time put $b=1$.
-Here $1\le\vartheta\le2$ with $e^{\vartheta D}\le Q^2b$.
-When the window is translated, let $u\ge0$ satisfy
-$D_t\le D+O(1)+u$ throughout the sample, with an absolute $O(1)$.
-In the single-modulus and zeta windows above one can take $u=0$.
-Write $\mathcal E$ for integration over the sample and
-$\mathcal P(A)=\mathcal E{\bf1}_A$.
+\subsection{Unified sample framework and structure of the stopping tree}\label{ssec:tree-sketch}
 
-\begin{lemma}[RH for zeta, Dirichlet GRH for character families]\label{lem:budgetmoment}
-Let $r,c>0$, $k=r/2$, and $0<\eta\le1/4$. For $g=\mu,\lambda$,
+All negative-moment upper bounds in Theorems~\ref{thm:1} and~\ref{thm:2} follow
+from a single large-deviation stopping-tree estimate (Lemma~\ref{lem:budgetmoment}),
+parameterized by an ambient logarithmic scale $D$ and a relative polynomial
+length budget $\vartheta\in(0,2]$:
+\begin{itemize}
+\item \emph{Dyadic $\zeta$ mean} (Theorem~\ref{thm:1}): $q=1$, $t\in[T,2T]$,
+$D=\log T$, $D_H=\log T$, $\vartheta=1$, and $\mathcal E f=T^{-1}\int_T^{2T}f(t)\,dt$.
+\item \emph{Single-modulus hybrid mean} (Theorem~\ref{thm:2}(2)--(3)): $q\ge 3$
+with $\varphi^*(q)>0$ (or $q=1$ under RH), $t\in[T,T+H]$ with $1\le H\le T$,
+$D=\log(qT)$, $D_H=\log(qH)\ge\vartheta D$ ($0<\vartheta\le 1$), and
+$\mathcal E f=H^{-1}\int_T^{T+H}\mathbb E_q^* f\,dt$. At a fixed bounded height
+$|t|\le 20$ for $q\ge 3$, we take $D=D_H=\log q$ and $\mathcal E=\mathbb E_q^*$.
+\item \emph{Dyadic conductor family at moderate height} (Theorem~\ref{thm:2}(1)):
+$\chi\in\mathcal F(Q)$ at fixed $|t|\le 100\log Q$, with $D=\log Q$,
+$\vartheta=2$, and $\mathcal E=\mathbb E_{\mathcal F(Q)}$.
+\end{itemize}
+In each case we write $\mathcal P(A):=\mathcal E\mathbf 1_A$. Observe that on
+the dyadic $\zeta$ and single-modulus samples, the explicit-formula factor
+$D_t$ of Lemma~\ref{lem:explicit} satisfies $D_t\le D+O(1)$ uniformly, while on
+$\mathcal F(Q)$ at $|t|\le 100D$ it satisfies $D_t\le D+O(\log D)$.
+
+Before giving the technical proof of Lemma~\ref{lem:budgetmoment}, let us
+summarize its five steps so the role of each parameter is transparent:
+\begin{enumerate}
+\item \emph{Adaptive integer bandwidth.} For any tail threshold $V\le 4D$, we
+choose the smallest integer $J\ge 4$ such that $J-\mathcal L(\eta DJ/V)\ge 2$,
+and apply Lemma~\ref{lem:explicit} at bandwidth $h=JD/V$. This pushes the
+conductor main term $\frac{D\,\mathcal L(\eta h)}{h}$ down to $V-2V/J$, leaving
+a deterministic cushion of $2V/J$ while ensuring that $\log V-\rho J$
+($\rho=r/\vartheta$) exceeds any prescribed constant $C_1$ once $V$ is above a
+fixed cutoff.
+\item \emph{Short-prime Taylor product.} Along a halving sequence of layer
+scales $W_i=2D/2^i\ge W_*$, we isolate the short primes $p\le z_i:=\exp(D/W_i^4)$
+into partial sums $S_i$ and incremental slices $B_i=S_i-S_{i-1}$. Truncating
+the Taylor series of $\exp(k B_j)$ at degree $\lceil C_k W_j\rceil$ forms a
+Dirichlet polynomial $P_i$ of tiny logarithmic length $\le C_2 D/W_i^3$ that
+majorizes $e^{r\Re S_i}$ whenever $|B_j|\le W_j$ for all $j\le i$, while its
+torus mean square is $\mathcal M\ll_k\eta^{-k^2}$.
+\item \emph{Residual prime decomposition.} For thresholds $V\in[W_i/2,2W_i]$,
+subtracting $\Re S_i$ from $Y=\log|F_g(s_\eta,\chi)|$ leaves a remainder
+$R_i=Y-\Re S_i$ consisting of bounded deterministic errors, a tiny overlapping
+kernel-error sum $U$ on $p\le z_i$, and $J$ disjoint linear prime blocks $U_j$
+on $j D/V<\log p\le(j+1)D/V$ ($0\le j<J$). Because $b_h(y)$ decays linearly near
+$y=h$, block $U_j$ has variance $\ll(j+1)(J-j)^2/J^2$ and receives threshold
+$V/(16J(J-j)^2)$ for $j\ge 1$.
+\item \emph{Synchronized moments with log-length slack.} Raising block $U_j$ to
+the integer power $m_j=\lfloor\frac{(\vartheta-1/\log V)V}{j+1}\rfloor$ keeps
+$\log\operatorname{len}(P_i U_j^{m_j})$ strictly below $\vartheta D$ by at
+least $0.8 D_H/\log D_H$, enabling Lemma~\ref{lem:schur} (without any
+$\varphi(q)/\varphi^*(q)$ loss) as well as~\eqref{eq:hybrid-sieve}. Summing the
+resulting Markov bounds over $0\le j<J$ yields the $|P_i|^2$-weighted tail
+$\mathcal E(|P_i|^2\mathbf 1_{R_i>V})\ll\mathcal M e^{-rV-3V/J}$.
+\item \emph{Layer-exit summation.} Every sample either exits at the first layer
+where $|B_i|>W_i$, exits where $|B_i|\le W_i$ and $R_i\in(W_i/2,2W_i]$, or
+survives down to the terminal fixed layer $W<W_*$ where $Y$ is bounded by
+$O(W_*)$ modulo $\Re S_{i-1}$. Summing the convergent geometric/stretched-exponential
+series over $W_i\ge W_*$ produces $\ll\mathcal M\ll_k\eta^{-k^2}$.
+\end{enumerate}
+
+\begin{lemma}[Stopping-tree negative-moment bound]\label{lem:budgetmoment}
+Assume RH for conductor-one samples and Dirichlet GRH for character samples.
+Let $r>0$, $k:=r/2$, and $0<\eta\le 1/4$. For each sample family above and both
+$g\in\{\mu,\lambda\}$, we have
+\begin{equation}\label{eq:budgetmoment}
+ \mathcal E|F_g(s_\eta,\chi)|^r\ll_{r,c,\vartheta}\eta^{-k^2}
+\end{equation}
+in the subcritical/critical regime $0<r\le\vartheta$ with $\eta D\ge c>0$, and
 \[
- \mathcal E |F_g(s_\eta,\chi)|^r\ll_{r,c,\vartheta}
- e^{Kru}\eta^{-k^2}
+ \mathcal E|F_g(s_\eta,\chi)|^r\ll_{r,\vartheta}\eta^{-k^2}
 \]
-if either $r\le\vartheta$ and $\eta D\ge c$, or $r>\vartheta$ and
-$\eta\ge K_{r,\vartheta}D^{-\vartheta/r}/\log D$.
-Here $K$ is absolute and $K_{r,\vartheta}$ is sufficiently large.
-For fixed-time primitive character samples at $|t|\le100D$ the
-exponential factor can be omitted, with $D=\log l$ or $\log Q$.
+in the supercritical regime $r>\vartheta$ whenever
+$\eta\ge K_{r,\vartheta}D^{-\vartheta/r}/\log D$ for a sufficiently large
+constant $K_{r,\vartheta}>0$.
 \end{lemma}
 
 \begin{proof}
-We need three elementary estimates for primes. The inequality $\sum_{p\le z}\log p\ll z$ follows by applying
-$\prod_{n<p\le2n}p\le\binom{2n}{n}\le4^n$ on successive dyadic
-intervals. Partial summation gives
-$\sum_{\log p\le y}(\log p)^j/p\ll_j y^j$ for $j=1,2$ and, for
-$w\ge w_0>0$, $j\ge1$,
-\[
- \sum_{jw<\log p\le(j+1)w}p^{-1}
- \ll \frac{1}{(j+1)w}+\log(1+1/j)\ll_{w_0} 1/j .
-\]
-We also use $\sum_{p\le z}p^{-1}=\log\log z+O(1)$ for $z\ge2$.
-Indeed for $u_0=1/\log z$ the difference between the sum and
-$\log\zeta(1+u_0)$ is bounded. Indeed higher prime powers are summable,
-the damping error below $z$ is $\ll u_0\sum_{p\le z}(\log p)/p$,
-and the tail above $z$ is bounded by summing over
-$2^j\log z<\log p\le2^{j+1}\log z$, using Chebyshev and $e^{-2^j}$.
-The integral test for $\zeta(1+u_0)$ finishes the comparison.
+We begin by recording three elementary prime-sum estimates. First, Chebyshev's
+bound $\sum_{p\le z}\log p\ll z$ follows immediately from
+$\prod_{n<p\le 2n}p\le\binom{2n}{n}\le 4^n$ summed over dyadic blocks. Partial
+summation then yields $\sum_{\log p\le y}(\log p)^\nu/p\ll_\nu y^\nu$ for
+$\nu\in\{1,2\}$ and, for any $w\ge w_0>0$ and integer $j\ge 1$,
+\begin{equation}\label{eq:prime-block}
+ \sum_{jw<\log p\le(j+1)w}\frac{1}{p}
+ \ll\frac{1}{(j+1)w}+\log\Bigl(1+\frac{1}{j}\Bigr)
+ \ll_{w_0}\frac{1}{j}.
+\end{equation}
+We also use Mertens's estimate $\sum_{p\le z}p^{-1}=\log\log z+O(1)$ ($z\ge 2$),
+obtained by comparing with $\log\zeta(1+u_0)$ at $u_0=1/\log z$: higher prime
+powers converge, the damping difference $(1-p^{-u_0})/p$ below $z$ contributes
+$\ll u_0\sum_{p\le z}(\log p)/p=O(1)$, and the tail above $z$ is $O(1)$ on
+summing over $2^j\log z<\log p\le 2^{j+1}\log z$ via Chebyshev.
 
-Put $A=\eta D$ and $Y=\log|F_g(s_\eta,\chi)|-Ku$.
-In the fixed moderate-height case put $Y=\log|F_g|$.
-At $h=\log D$, $H_1\le\log D+O_c(1)$, the absolute prime-power
-sum in \eqref{eq:pointwise} is $O((1+H_1)\sqrt D)=o(D)$, and
-\eqref{eq:numerator} costs $O(1+\log(1/\eta))$. It follows for
-large $D$ that $Y\le2D$. The excess $uH_1/h$ is absorbed by $Ku$. At moderate heights it is only $O_c(\log D)$. In the
-supercritical range $A\to\infty$ and the same argument applies.
+First assume $D$ is sufficiently large, and put $Y:=\log|F_g(s_\eta,\chi)|$.
+Applying~\eqref{eq:pointwise} at $h=\log D$, we have
+$\mathcal L(\eta h)\le\log D+O_c(1)$ when $\eta D\ge c$ (and
+$\mathcal L(\eta h)\le\log D+O(1)$ in the supercritical range, where
+$\eta D\to\infty$), so the prime-power sum in~\eqref{eq:pointwise} has modulus
+$O((1+\mathcal L(\eta h))\sqrt D)=o(D)$, while~\eqref{eq:numerator} contributes
+at most $O(1+\log(1/\eta))=O(\log D)$. Hence $Y\le 2D$ throughout the sample.
 
 \smallskip\noindent
-\textit{Integer bandwidth.}
-For large $V\le4D$ let $s=\log V$, $w=D/V$, and take the least integer
-$J\ge4$ with $J-\mathcal L(AJ/V)\ge2$. Such an integer exists by
-monotonicity. Put $h=Jw$, so $DH_1/h\le V-2V/J$. If $J>4$ then
-failure at $J-1$, using $\mathcal L(\mathcal L(v))=v$, gives
+\textit{Step 1: Integer bandwidth.}
+For large $V\le 4D$, put $w:=D/V\ge 1/4$ and let $J\ge 4$ be the least integer
+satisfying $J-\mathcal L(\eta DJ/V)\ge 2$ (which exists because $\mathcal L$ is
+decreasing). Setting $h:=Jw$, we have $\mathcal L(\eta h)=\mathcal L(\eta DJ/V)
+\le J-2$, and therefore $\frac{D\,\mathcal L(\eta h)}{h}\le V-\frac{2V}{J}$.
+Whenever $J>4$, minimality at $J-1$ and the involution property
+$\mathcal L(\mathcal L(z))=z$ give
 \begin{equation}\label{eq:J-minimal}
- A(J-1)/V<\mathcal L(J-3)\ll e^{-J},\qquad AJe^J\ll V .
+ \frac{\eta D(J-1)}{V}<\mathcal L(J-3)\ll e^{-J},\qquad
+ \eta D J e^J\ll V.
 \end{equation}
-Put $\rho=r/\vartheta$. For any prescribed $C_1$ we have
+Set $\rho:=r/\vartheta$. We claim that for any prescribed constant $C_1>0$,
+after choosing the lower cutoff on $V$ (and $K_{r,\vartheta}$ when $\rho>1$)
+sufficiently large,
 \begin{equation}\label{eq:positive-gap}
- s-\rho J\ge C_1
+ \log V-\rho J\ge C_1.
 \end{equation}
-throughout the stated ranges after selecting the lower cutoff on $V$.
-If $\rho\le1$ and $J$ is large this follows from
-$s-J\ge\log(cJ)-O(1)$, and bounded $J$ costs a constant.
-For $\rho>1$ suppose it fails. Large $V$ forces $J>4$, and
-$V\gg A\ge K_{r,\vartheta}D^{1-1/\rho}/\log D$. Hence
-$s,J\gg_\rho\log D$. By \eqref{eq:J-minimal} and $J>(s-C_1)/\rho$,
-$A\log D\ll_{\rho,C_1}V^{1-1/\rho}\ll_{\rho,C_1}D^{1-1/\rho}$,
-contradicting a sufficiently large $K_{r,\vartheta}$.
+Indeed, if $\rho\le 1$, then either $J=4$ (which is absorbed by taking $V$
+large) or $J>4$, in which case~\eqref{eq:J-minimal} and $\eta D\ge c$ give
+$\log V-J\ge\log(cJ)-O(1)\ge C_1$ once $J$ (or $V$) is large. If $\rho>1$ and
+\eqref{eq:positive-gap} failed for some large $V\le 4D$, then $J>4$ and
+$V\gg\eta D\ge K_{r,\vartheta}D^{1-1/\rho}/\log D$, forcing
+$\log V,J\gg_\rho\log D$; substituting $J>(\log V-C_1)/\rho$
+into~\eqref{eq:J-minimal} would yield
+$\eta D\log D\ll_{\rho,C_1}V^{1-1/\rho}\ll_{\rho,C_1}D^{1-1/\rho}$,
+contradicting $\eta D\ge K_{r,\vartheta}D^{1-1/\rho}/\log D$ once
+$K_{r,\vartheta}$ is chosen large enough in terms of $\rho$ and $C_1$.
 
-In particular $J\ll_{r,\vartheta}\log V$, $w\ge1/4$, $h\le D$,
-and $H_1/h\le V/D\le4$. Thus $Ku$ covers the excess at every
-bandwidth, with one absolute $K$. In the fixed moderate-height case
-the excess $O(\log D)H_1/h$, divided by $V/J$, is
-$O(J\log D/D)=o(1)$. At conductor one $e^{h/2}\le\sqrt T$.
-All other independent errors in \eqref{eq:pointwise} are $O(1)$,
-as $H_1\le J$, $h=Jw$.
+In particular, \eqref{eq:positive-gap} implies $J\ll_{r,\vartheta}\log V$,
+$h=Jw\le D$ (once $C_1\ge 0$ and $\log V/\rho$ is below $V/4$), and
+$\mathcal L(\eta h)/h\le V/D\le 4$. Consequently the $D_t-D$ excess
+in~\eqref{eq:pointwise} is $O(1)$ on the $\zeta$ and single-modulus samples,
+and at most $O(\log D)\frac{V}{D}=o(V/J)$ on $\mathcal F(Q)$ at $|t|\le 100D$.
+At conductor $q=1$ we have $|t|\ge T=e^D$ and $e^{h/2}\le e^{D/2}=\sqrt T$, so
+$P_t=O(1)$, and all remaining error terms in~\eqref{eq:pointwise} are $O(1)$.
 
 \smallskip\noindent
-\textit{The short-prime factor.}
-Let $L_i=2D/2^i$. Use the layers $L=L_i\ge L_*$ and write
-$z_i=\exp(D/L_i^4)$, $z_{-1}=1$, $a_p=p^{-1/2-\eta}$,
-$\epsilon_\mu=-1$, $\epsilon_\lambda=1$. Define
+\textit{Step 2: Short-prime Taylor product.}
+Define the halving layer scales $W_i:=2D/2^i$ for $i\ge 0$, restricted to
+$W=W_i\ge W_*$ (where $W_*\ge 1$ is a large constant chosen below). Set
+$z_i:=\exp(D/W_i^4)$, $z_{-1}:=1$, $\alpha_p:=p^{-1/2-\eta}$,
+$\epsilon_\mu:=-1$, and $\epsilon_\lambda:=1$. Define the short-prime sums
 \[
- S_i=\sum_{p\le z_i}(-a_p Z(p)+\epsilon_g a_p^2 Z(p)^2/2),
- \quad B_i=S_i-S_{i-1},\quad R_i=Y-\Re S_i,\quad S_{-1}=0 .
+ S_i:=\sum_{p\le z_i}\Bigl(-\alpha_p Z(p)+\frac{\epsilon_g}{2}\alpha_p^2 Z(p)^2\Bigr),
+ \qquad B_i:=S_i-S_{i-1},\qquad R_i:=Y-\Re S_i,\qquad S_{-1}:=0.
 \]
-In $P_i$ multiply the Taylor polynomials of $\exp(kB_j)$ of degrees
-$n_j=\lceil C_kL_j\rceil$, $0\le j\le i$, and put $P_{-1}=1$.
-On $|B_j|\le L_j$ the relative error for one exponential is at most
-$e^{2kL_j}(kL_j)^{n_j+1}/(n_j+1)!\le e^{-2L_j}$, on taking $C_k$ large.
-Since the earlier $L_j$ double successively,
+For $0\le j\le i$, let $P_i$ be the product over $0\le j\le i$ of the degree-$n_j$
+Taylor polynomials of $\exp(k B_j)$, with $n_j:=\lceil C_k W_j\rceil$ and
+$P_{-1}:=1$. On the event $|B_j|\le W_j$, the relative Taylor remainder of a
+single factor is at most $e^{2k W_j}(k W_j)^{n_j+1}/(n_j+1)!\le e^{-2W_j}$ once
+$C_k$ is large enough in terms of $k$. Because $W_j$ doubles as $j$ decreases,
+these relative errors sum to a bounded constant, giving
 \[
- e^{r\Re S_i}\ll |P_i|^2\quad (|B_j|\le L_j,\ j\le i),
- \qquad
- \log\operatorname{len}(P_i)\le 2\sum_{j\le i} n_jD/L_j^4\le C_2D/L_i^3 .
+ e^{r\Re S_i}\ll |P_i|^2\quad(|B_j|\le W_j\text{ for all }0\le j\le i),\qquad
+ \log\operatorname{len}(P_i)\le 2\sum_{j\le i}n_j\frac{D}{W_j^4}\le\frac{C_2 D}{W_i^3},
 \]
-Here length means the largest integer index of a Dirichlet polynomial.
-The absolute coefficients of $P_i$ are bounded termwise by those of
+where $\operatorname{len}(P_i)$ denotes the largest integer $n$ appearing in
+$P_i$ with a nonzero coefficient.
+
+Term-by-term in the prime factorizations of indices, the absolute coefficients
+of $P_i$ are majorized by those of the convergent generating product
 \[
- E_z(\boldsymbol\xi)=\prod_{p\le z}
-    \exp(ka_p\xi_p+ka_p^2\xi_p^2/2),\qquad z=z_i .
+ E_z(\boldsymbol\xi):=\prod_{p\le z}
+ \exp\Bigl(k\alpha_p\xi_p+\frac{k}{2}\alpha_p^2\xi_p^2\Bigr),\qquad z=z_i,
 \]
-With independent uniform unit-circle $\xi_p$, unique factorization and
-Parseval identify the sum of squared coefficients with the squared
-norm on the product of circles. The local squared norm of $E_z$ is
-$1+k^2a_p^2+O_k(a_p^3)$ by Taylor expansion. Thus
+where $\boldsymbol\xi=(\xi_p)_{p\le z}$ consists of independent uniform random
+variables on the unit circle $\mathbb T\subset\mathbb C$. By unique
+factorization and Parseval's identity on the product torus, the sum of squared
+moduli of the coefficients of $P_i$ does not exceed
+$\mathcal M_z:=\mathbb E_{\boldsymbol\xi}|E_z(\boldsymbol\xi)|^2$. Since each
+local factor has mean square $1+k^2\alpha_p^2+O_k(\alpha_p^3)$, we have
 \[
- \mathcal M_z=\mathbb E_{\boldsymbol\xi}|E_z|^2
- \ll_k \min(\eta^{-1},1+\log z)^{k^2},
+ \mathcal M_z\ll_k\prod_{p\le z}(1+k^2 p^{-1-2\eta})
+ \ll_k\min\bigl(\eta^{-1},1+\log z\bigr)^{k^2},
 \]
-by $\sum_p p^{-1-2\eta}\le\log\zeta(1+2\eta)$ and the reciprocal
-prime sum. Write $\mathcal M=1+\max_i\mathcal M_{z_i}$,
-interpreting an empty maximum as zero. If $U=\sum_p d_p Z(p)$
-is supported on $p>z$, the squared coefficient sum of $P_iU^m$
-is at most $\mathcal M m!(\sum|d_p|^2)^m$. The two norms factor,
-and for each multiplicity pattern the multinomial coefficient is
-at most $m!$. For support on $p\le z$ the bound is
+using $\sum_p p^{-1-2\eta}\le\log\zeta(1+2\eta)$ and Mertens's sum
+$\sum_{p\le z}p^{-1}=\log\log z+O(1)$. Put $\mathcal M:=1+\max_i\mathcal M_{z_i}
+\ll_k\eta^{-k^2}$. If a linear prime polynomial $U=\sum_p d_p Z(p)$ is supported
+on primes $p>z_i$, disjoint prime support and multinomial expansion show that
+the sum of squared coefficients of $P_i U^m$ is at most
+$\mathcal M\,m!\bigl(\sum_p|d_p|^2\bigr)^m$. When $U$ is supported on
+$p\le z_i$, the corresponding squared-coefficient sum of $P_i U^m$ is at most
 \begin{equation}\label{eq:overlapping}
- \mathcal M\left[C_k\left(m\sum_p|d_p|^2+
-            \left(\sum_p|d_p|/\sqrt p\right)^2\right)\right]^m .
+ \mathcal M\left[C_k\left(m\sum_{p\le z_i}|d_p|^2
+ +\Bigl(\sum_{p\le z_i}\frac{|d_p|}{\sqrt p}\Bigr)^2\right)\right]^m.
 \end{equation}
-Indeed replace coefficients by absolute values before Parseval. Under
-the product density $|E_z|^2/\mathcal M_z$ the variables remain
-independent, and $|\mathbb E\xi_p|\ll_k a_p$ by expanding the
-single factor (its normalization is at least one). For the centred
-real and imaginary sums the real exponential moment at $v$ is at most
-$\exp(Cv^2\sum|d_p|^2)$. For one bounded variable this follows by
-convexity on its range, or by integrating twice the second derivative
-of its log moment generating function, the tilted variance, bounded by
-the square of its range. Markov's inequality optimized in $v$ therefore
-gives a modulus tail $4\exp(-u_1^2/(C\sum|d_p|^2))$. Integrate
-$2mu_1^{2m-1}\,du_1$ and restore the mean to obtain \eqref{eq:overlapping}.
+Indeed, replacing all coefficients by their moduli before applying Parseval on
+the torus reduces this bound to the $2m$-th moment of $\sum_{p\le z_i}|d_p|\xi_p$
+under the tilted product probability measure $|E_{z_i}(\boldsymbol\xi)|^2/\mathcal M_{z_i}$.
+Under that product measure the coordinates $\xi_p$ remain independent with
+$|\mathbb E\xi_p|\ll_k\alpha_p\le p^{-1/2}$; centering each real and imaginary
+part gives bounded independent variables whose log-moment generating functions
+have second derivative at most $O(|d_p|^2)$, yielding a sub-Gaussian tail
+$4\exp(-u_1^2/(C\sum|d_p|^2))$ whose integration against $2m u_1^{2m-1}\,du_1$
+(after restoring the mean) produces~\eqref{eq:overlapping}.
 
 \smallskip\noindent
-\textit{Residual prime sums.}
-For $L/2\le V\le2L$ one has $\log z_i<w$, $2\log z_i\le h$.
-Subtract $\Re S_i$ in \eqref{eq:pointwise} and \eqref{eq:numerator}.
-In the linear sum on $p\le z_i$ the $e^{-2y}$ correction is absolutely
-summable, and the remaining error $U=\sum d_pZ(p)$ has
+\textit{Step 3: Residual prime blocks.}
+Fix an active layer $W=W_i\ge W_*$ and consider any threshold
+$V\in[W/2,2W]$. Then $\log z_i=D/W^4<w=D/V$ (for $W_*\ge 4$) and
+$2\log z_i\le h=Jw$. Subtracting $\Re S_i$ from $Y=\log|F_g(s_\eta,\chi)|$
+via~\eqref{eq:pointwise} and~\eqref{eq:numerator}:
+\begin{itemize}
+\item On the short linear primes $p\le z_i$, the term $e^{-2\log p}p^{-1/2}$
+from~\eqref{eq:coef} is absolutely summable, leaving an overlapping remainder
+$U=\sum_{p\le z_i}d_p Z(p)$ whose coefficients satisfy, by~\eqref{eq:coef} and
+$(1+\mathcal L(\eta h))/h\le 1/w$,
 \[
- |d_p|\ll \frac{\log p}{w\sqrt p},\qquad
- \sum|d_p|/\sqrt p\ll V/L^4,\qquad
- \sum|d_p|^2\ll(V/L^4)^2 .
+ |d_p|\ll\frac{\log p}{w\sqrt p},\qquad
+ \sum_{p\le z_i}\frac{|d_p|}{\sqrt p}\ll\frac{V}{W^4},\qquad
+ \sum_{p\le z_i}|d_p|^2\ll\Bigl(\frac{V}{W^4}\Bigr)^2.
 \]
-These follow from \eqref{eq:coef}, $(1+H_1)/h\le1/w$, and the
-weighted prime sums above. The short squares cost $O(1+V/L^4)$.
-For the remaining squares use
-$\sum_{z_i<p\le e^{h/2}}1/p\ll1+\log^+(h/\log z_i)$ and
-$(1+H_1)h^{-1}\sum_{\log p\le h}\log p/p\ll1+J$.
-Powers $m\ge3$ cost $O(1+J)$ by absolute convergence. For $g=\lambda$
-the numerator changes the short square coefficient from $-1/2$ to
-$1/2$ and costs on its remaining terms
-\[
- \sum_{p>z_i}p^{-1-2\eta}\ll1+\log^+(1/(\eta\log z_i))
- \ll_c1+\log L .
-\]
-For this bound split at $\log p=1/\eta$ and double $\log p$ above
-the split. All deterministic costs are $O(1+J+\log L)+o(V/J)<V/J$
-on taking the fixed layer threshold large. This estimate also applies
-when $z_i<2$, by raising a prime lower limit to 2.
+\item For the prime squares $p^2\le e^h$ in~\eqref{eq:pointwise}, the short
+range $p\le z_i$ differs from $-\frac{1}{2}\alpha_p^2 Z(p)^2$ by $O(1+V/W^4)$,
+while the range $z_i<p\le e^{h/2}$ contributes at most
+$O(1+\log^+(h/\log z_i))+O((1+\mathcal L(\eta h))h^{-1}\sum_{\log p\le h}(\log p)/p)
+=O(1+\log W+J)$. Prime powers $\nu\ge 3$ contribute $O(1)$ (or $O(1+J)$ with
+kernel bounds) by absolute convergence. When $g=\lambda$, the numerator~\eqref{eq:numerator}
+flips the short-square sign from $\epsilon_\mu=-1$ to $\epsilon_\lambda=+1$,
+and its tail above $z_i$ satisfies
+$\sum_{p>z_i}p^{-1-2\eta}\ll 1+\log^+(1/(\eta\log z_i))\ll_c 1+\log W$ (with an
+absolute constant when $\eta D\ge 1$), found by splitting at $\log p=1/\eta$.
+\end{itemize}
+All deterministic remainder terms therefore total at most
+$O_c(1+J+\log W)+o(V/J)<V/(2J)$ once $W_*$ is chosen sufficiently large (noting
+that when $z_i<2$, short-prime sums are simply empty).
 
-Split the linear terms for $p>z_i$ into sums $U_j$ on
-$jw<\log p\le(j+1)w$, $0\le j<J$. For $j=0$ the coefficient
-$b_h$ is bounded and the variance (squared coefficient sum) is
-$O(1+\log^+(w/\log z_i))=O(1+\log L)$. For $j\ge1$, let $d=J-j$.
-Then $|b_h|\ll(j+1)d/J$ by \eqref{eq:coef}, and
-its squared coefficient sum is $\ll(j+1)d^2/J^2$, by the block reciprocal
-prime estimate. Give $U,U_0$ respective thresholds $V/(16J)$, and
-$U_j$ threshold $V/(16Jd^2)$ for $j\ge1$. Their sum is less than
-$V/J$. If $R_i>V$ at least one threshold is exceeded.
+We split the remaining linear sum over $z_i<p\le e^h$ into $J$ disjoint blocks
+$U_j$ supported on $\max(\log z_i,jw)<\log p\le(j+1)w$ for $0\le j<J$. For
+$j=0$, $b_h(\log p)=O(1)$ and the variance (sum of squared coefficients) of
+$U_0$ is $O(1+\log^+(w/\log z_i))=O(1+\log W)$. For $1\le j<J$, the first bound
+in~\eqref{eq:coef} gives $|b_h(\log p)|\ll(j+1)(J-j)/J$, so~\eqref{eq:prime-block}
+bounds the variance of $U_j$ by $O((j+1)(J-j)^2/J^2)$. Assigning thresholds
+$V/(16J)$ to $U$ and $U_0$, and $V/(16J(J-j)^2)$ to $U_j$ ($1\le j<J$), the sum
+of all thresholds plus the deterministic error is strictly less than $V$
+(indeed, the prime thresholds sum to $<\frac{V}{2J}$ since $\sum_{l\ge 1}l^{-2}<2$,
+and the deterministic cushion is $V-\frac{2V}{J}+\frac{V}{2J}<V-\frac{V}{J}$);
+hence $\{R_i>V\}$ forces at least one of $|U|$, $|U_0|$, or $|U_j|$ ($1\le j<J$)
+to exceed its assigned threshold.
 
 \smallskip\noindent
-\textit{Lengths and integer moments.}
-For all blocks, including $j=0$, take
+\textit{Step 4: Synchronized integer moments and weighted tail.}
+For every $0\le j<J$, define the integer moment order
 \begin{equation}\label{eq:order-synchronized}
- m_j=\left\lfloor\frac{(\vartheta-1/s)V}{j+1}\right\rfloor .
+ m_j:=\left\lfloor\frac{(\vartheta-1/\log V)V}{j+1}\right\rfloor
 \end{equation}
-The overlapping sum uses $m_0$. At fixed $\vartheta>0$ one has
-$m_0\ge\vartheta V/2$ for sufficiently large $V$. The four logarithmic
-length bounds (including both exit and terminal estimates used below)
-are respectively
-\begin{align*}
- P_i U_j^{m_j} &: \quad C_2D/L^3+(\vartheta-1/s)D,\\
- P_i U^{m_0} &: \quad (C_2+4)D/L^3,\\
- P_{i-1}(B_i^{(1)})^{\lfloor L\rfloor} &: \quad C_2D/(2L)^3+D/L^3,\\
- P_{i-1}\ \text{at termination} &: \quad C_2D/L_*^3 .
-\end{align*}
-Here $B_i^{(1)}$ is the linear part. For $\vartheta\le1$ the second
-coefficient is $C_2+2$. All but the first bound are at most
-$\vartheta D/2$ if $L_*$ is sufficiently large. In the first the saving
-below $\vartheta D$ is at least $0.9D/s$, since
-$C_2/L^3\le0.1/\log(2L)$ and $V\le2L$. For large $D$,
+(using $m_0\ge\vartheta V/2$ for the overlapping polynomial $U$ as well).
+Writing $B_i^{(1)}$ for the linear prime part of $B_i$, the logarithmic lengths
+of all four families of Dirichlet-polynomial products used in this layer and at
+exit/termination satisfy
+\begin{equation}\label{eq:len-bounds}
+\begin{aligned}
+ \log\operatorname{len}\bigl(P_i U_j^{m_j}\bigr)
+ &\le\frac{C_2 D}{W^3}+\Bigl(\vartheta-\frac{1}{\log V}\Bigr)D,\\
+ \log\operatorname{len}\bigl(P_i U^{m_0}\bigr)
+ &\le\frac{(C_2+4)D}{W^3},\\
+ \log\operatorname{len}\Bigl(P_{i-1}\bigl(B_i^{(1)}\bigr)^{\lfloor W\rfloor}\Bigr)
+ &\le\frac{C_2 D}{(2W)^3}+\frac{D}{W^3},\\
+ \log\operatorname{len}(P_{i-1})\quad(W<W_*)
+ &\le\frac{C_2 D}{W_*^3}.
+\end{aligned}
+\end{equation}
+Once $W_*$ is large, the last three bounds in~\eqref{eq:len-bounds} are at most
+$\vartheta D/2$, while in the first bound (since $V\le 2W\le 4D$ and
+$C_2/W^3\le 0.1/\log(2W)$) the slack below $\vartheta D$ is at least
 \[
- \frac{0.9D}{\log(4D)}\ge\frac{0.8D}{\log D}
-       \ge \frac{0.8D_b}{\log D_b}
-       \qquad(D_b\le D,\ D_b\ge e^{100}).
+ \frac{0.9\,D}{\log(4D)}\ge\frac{0.8\,D}{\log D}\ge\frac{0.8\,D_H}{\log D_H}
+ \qquad(e^{100}\le D_H\le D,\ D\ge 4^8),
 \]
-The first inequality holds for $D\ge4^8$, and the second uses
-monotonicity of $v/\log v$. Thus Lemma~\ref{lem:schur} applies to
-each single-modulus product, including the first block. In the
-all-conductor family every product has length at most $e^{\vartheta D}$
-and the large sieve applies. Each entire product incurs the mean-square
-constant just once.
+by monotonicity of $z\mapsto z/\log z$. Therefore~\eqref{eq:schur-slack} holds
+for every single-modulus product (and on $\mathcal F(Q)$ every product has
+length $\le e^{\vartheta D}=Q^2$), so Lemma~\ref{lem:schur}
+and~\eqref{eq:hybrid-sieve} bound the sample mean square of each product by an
+absolute constant times its squared-coefficient sum.
 
-For $U_0,U$ the two Markov bases after removing $O(\mathcal M)$ are
-$O(J^2(1+\log L)/V)$ and $O_k(J^2(m_0+1)/L^8)$, by
-\eqref{eq:overlapping}. Both tend uniformly to zero, giving
-$O(\mathcal M e^{-(r+2)V})$ after taking the $m_0$th power.
-For every long block Markov and $m_j!\le m_j^{m_j}$ give
+Applying Markov's inequality with weight $|P_i|^2$ at exponent $2m_0$, the
+bases for $U_0$ and $U$ (after factoring out $\mathcal M$ via~\eqref{eq:overlapping})
+are $O(J^2(1+\log W)/V)$ and $O_k(J^2(m_0+1)/W^8)$, both of which are $o(1)$
+as $W_*\to\infty$ and therefore yield $O(\mathcal M e^{-(r+2)V})$. For each
+long block $1\le j<J$, disjoint support and $m_j!\le m_j^{m_j}$ yield
 \begin{equation}\label{eq:block-prob}
- \mathcal E\big(|P_i|^2{\bf1}_{|U_j|>V/(16Jd^2)}\big)
- \ll\mathcal M(Cd^6/V)^{m_j}.
+ \mathcal E\Bigl(|P_i|^2\mathbf 1_{|U_j|>V/(16J(J-j)^2)}\Bigr)
+ \ll\mathcal M\left(\frac{C(J-j)^6}{V}\right)^{m_j}.
 \end{equation}
-Fix $C\ge e$ covering these bounds, put $\kappa=\min(1/3,\rho/2)$,
-and choose $C'\ge\log C+\sup_{d\ge1}(6\log d-\kappa(d-1))$.
-Choose $C_1>C'+12/\vartheta$ in \eqref{eq:positive-gap}.
-Then $(s-C')/J\ge\kappa$ and $sJ/V\le1$ above a fixed cutoff.
-Since $j+1=J-(d-1)$,
-\[
- 0<(j+1)(s-C')/J\le s-6\log d-\log C\le s.
-\]
-The loss from taking the integer part is at most $s$. Explicitly,
+Fix an absolute constant $C\ge e$ valid in~\eqref{eq:block-prob}, set
+$\kappa:=\min(1/3,\rho/2)$, and fix
+$C'\ge\log C+\sup_{l\ge 1}(6\log l-\kappa(l-1))$. Choosing
+$C_1>C'+12/\vartheta$ in~\eqref{eq:positive-gap} guarantees
+$(\log V-C')/J\ge\kappa$ and $J\log V/V\le 1$ above our fixed cutoff on $W_*$.
+Since $j+1=J-(J-j-1)$, we have
+$0<(j+1)(\log V-C')/J\le\log V-6\log(J-j)-\log C\le\log V$, and dropping the
+floor in~\eqref{eq:order-synchronized} loses at most $\log V$:
 \begin{align}
- m_j(s-6\log d-\log C)
- &\ge (\vartheta-1/s)\frac{V}{J}(s-C')-s\label{eq:floor-lower}\\
- &\ge rV+\frac{V}{J}\{\vartheta(C_1-C')-1-sJ/V\}
- \ge rV+8V/J .\notag
+ m_j\bigl(\log V-6\log(J-j)-\log C\bigr)
+ &\ge\Bigl(\vartheta-\frac{1}{\log V}\Bigr)\frac{V}{J}(\log V-C')-\log V
+ \label{eq:floor-lower}\\
+ &\ge rV+\frac{V}{J}\Bigl\{\vartheta(C_1-C')-1-\frac{J\log V}{V}\Bigr\}
+ \ge rV+\frac{8V}{J}.\notag
 \end{align}
-The choices of $C,C',C_1$ precede the choice of the large-shift constant
-and the lower cutoff on $V$. Since $\log J=o(V/J)$ the union bound is
+Summing~\eqref{eq:block-prob} over $1\le j<J$ (absorbing $J=e^{o(V/J)}$ into
+$e^{5V/J}$) together with the $U_0$ and $U$ bounds gives
 \begin{equation}\label{eq:weighted-tail}
- \mathcal E\big(|P_i|^2{\bf1}_{R_i>V}\big)
- \ll\mathcal M e^{-rV-3V/J}.
+ \mathcal E\bigl(|P_i|^2\mathbf 1_{R_i>V}\bigr)
+ \ll\mathcal M\,e^{-rV-3V/J}\qquad(W/2\le V\le 2W).
 \end{equation}
 
 \smallskip\noindent
-\textit{Integration over exits.}
-A sample enters a layer when all earlier short blocks are good and
-$R_{i-1}\le L$. The first layer contains every sample. The new
-block has $\sum1/p\ll1$ because consecutive $\log z_i$ have ratio
-16 and the initial block is empty. If $|B_i|>L$, its linear part
-has modulus $>L/2$. Here $e^{rY}\ll e^{rL}|P_{i-1}|^2$ by the
-entry condition. The third length bound and disjoint-support estimate
-show that the contribution of this exit is
-$O(\mathcal M e^{rL}(C/L)^{\lfloor L\rfloor})\ll\mathcal M e^{-L}$.
-If $|B_i|\le L$ but $R_i>L/2$, then $R_i\le2L$.
-The contribution is bounded, to a constant factor, by
+\textit{Step 5: Integration over layer exits.}
+A sample point enters layer $i$ ($W=W_i\ge W_*$) when $|B_j|\le W_j$ for all
+$0\le j<i$ and $R_{i-1}\le W_i$ (every point enters $i=0$, since $R_{-1}=Y\le 2D=W_0$).
+Because $\log z_i/\log z_{i-1}=16$ (and $z_{-1}=1$), the slice $B_i$ satisfies
+$\sum_{z_{i-1}<p\le z_i}p^{-1}=O(1)$ and its prime-square part is $O(1)$.
+\begin{itemize}
+\item \emph{Slice exit ($|B_i|>W$).} For large $W_*$, $|B_i|>W$ forces
+$|B_i^{(1)}|>W/2$, while the entry condition $R_{i-1}\le W$ gives
+$e^{rY}\le e^{rW}e^{r\Re S_{i-1}}\ll e^{rW}|P_{i-1}|^2$. By the third bound
+in~\eqref{eq:len-bounds} and disjoint prime support of $P_{i-1}$ and $B_i^{(1)}$
+ at exponent $2\lfloor W\rfloor$, this exit contributes
+$O(\mathcal M e^{rW}(C/W)^{\lfloor W\rfloor})\ll\mathcal M e^{-W}$.
+\item \emph{Remainder exit ($|B_i|\le W$ and $R_i>W/2$).} Here $|B_j|\le W_j$
+holds up to $i$ (so $e^{r\Re S_i}\ll|P_i|^2$) and
+$R_i=R_{i-1}-\Re B_i\le 2W$. Integrating by parts in $V$ bounds this exit by a
+constant multiple of
 \[
- e^{rL/2}\mathcal E(|P_i|^2{\bf1}_{R_i>L/2})
- +r\int_{L/2}^{2L}e^{rV}\mathcal E(|P_i|^2{\bf1}_{R_i>V})\,dV .
+ e^{rW/2}\,\mathcal E\bigl(|P_i|^2\mathbf 1_{R_i>W/2}\bigr)
+ +r\int_{W/2}^{2W}e^{rV}\,\mathcal E\bigl(|P_i|^2\mathbf 1_{R_i>V}\bigr)\,dV
+ \ll\mathcal M\,e^{-W^{1/3}},
 \]
-By \eqref{eq:weighted-tail} it is $O(\mathcal M e^{-L^{1/3}})$
-since $V/J\gg L/\log(2L)$. The remaining samples enter the next layer.
-At the first $L<L_*$ their contribution is $O(e^{rL_*}\mathcal M)$.
-In reverse order the active $L$ double, so both series of exit bounds
-converge uniformly. This proves the lemma for large $D$.
-For bounded $D$ in the original unshifted windows or moderate fixed
-heights, the modulus and heights range over compact sets and the allowed
-shifts have positive lower bound. GRH gives boundedness there. For arbitrary
-translated nonprincipal samples with bounded $D$ and shifts bounded
-below use \eqref{eq:pointwise} with a fixed sufficiently large $h$ to
-ensure $H_1/h\le1$ uniformly, which pays $O(1)+Ku$. This also settles
-the bounded-parameter cases whenever the displayed shift range is
-nonempty.
+using~\eqref{eq:weighted-tail} and $V/J\gg W/\log(2W)$.
+\end{itemize}
+Points neither exiting by $|B_i|>W_i$ nor by $R_i>W_i/2$ satisfy $R_i\le W_i/2=W_{i+1}$
+and pass to layer $i+1$. At the first index where $W_i<W_*$, surviving points
+satisfy $Y\le\Re S_{i-1}+W_*$, contributing $O(e^{rW_*}\mathcal E|P_{i-1}|^2)
+\ll_{r,c,\vartheta}\mathcal M$ by the fourth bound in~\eqref{eq:len-bounds}.
+Summing $\mathcal M(e^{-W_i}+e^{-W_i^{1/3}})$ over the doubling sequence
+$W_i\ge W_*$ proves~\eqref{eq:budgetmoment} for large $D$ (and large $D_H$).
+Finally, when $D$ or $D_H$ is bounded, the moduli and heights lie in a fixed
+compact set while $\eta$ has a positive lower bound, so nonvanishing on
+$\Re s>\frac{1}{2}$ under RH/GRH gives boundedness by compactness whenever the
+asserted shift interval is nonempty.
 \end{proof}
 
-\begin{lemma}[RH for zeta, Dirichlet GRH for a single modulus]\label{lem:singleline}
-For the unshifted windows, and also for a nonprincipal family at
-fixed bounded height, put $\rho=r/\vartheta>0$, $\eta=e^{-a}$,
-$E=e^{\rho a}/a^{\rho+1}$. If $a>0$ and $D\ge E$, then
+For the contour shift in Section~\ref{sec:contour}, we also need a single-line
+dyadic bound valid at much smaller shifts $\eta=e^{-u}$ where $\eta D$ may tend
+to zero and~\eqref{eq:positive-gap} fails on a compact range of thresholds~$V$.
+
+\begin{lemma}[Single-line moment bound with deficit exponent]\label{lem:singleline}
+Assume RH for the dyadic $\zeta$ window (or single-modulus conductor-one window)
+and Dirichlet GRH for a single modulus $q\ge 3$ (either on $[T,T+H]$ or at
+fixed height $|t|\le 20$). Put $\rho:=r/\vartheta>0$, write $\eta=e^{-u}$ with
+$u>0$, and define
 \[
- \mathcal E |F_g(s_\eta,\chi)|^r\le \exp(C_{r,\vartheta}E).
+ \Psi_\rho(u):=\frac{e^{\rho u}}{u^{\rho+1}}.
 \]
+Whenever $D\ge\Psi_\rho(u)$, we have for both $g\in\{\mu,\lambda\}$ the bound
+\begin{equation}\label{eq:singleline}
+ \mathcal E|F_g(s_\eta,\chi)|^r\le\exp\bigl(C_{r,\vartheta}\,\Psi_\rho(u)\bigr).
+\end{equation}
 \end{lemma}
+
 \begin{proof}
-First take $a$ large and put $U=aE$. Since $D\ge E$ one has
-$a\le C_\rho\log D$. Applying \eqref{eq:pointwise} at $h=\log D$
-gives $Y=\log|F_g|\le C_0D$ with $C_0$ depending only on $\rho$.
-The numerator contributes at most $O(1+a)$. For $E\le V\le C_0D$
-use the same least $J$. When $J>4$, \eqref{eq:J-minimal} gives
-$Je^J\ll_\rho e^a$. Consequently in both cases
-\[
- J\le a-\log a+C_\rho,qquad
- s=\log V\ge\rho a-(\rho+1)\log a.
-\]
-For the first bound insert $a-\log a+C_\rho$ in $v+\log v$
-and increase $C_\rho$. Thus $J\ll_\rho s$, $(s-C')/J\ge\kappa$
-and $sJ/V=o(1)$ for the constants in the preceding proof.
-The lower bound $w\ge1/C_0$ suffices for the block reciprocal prime
-estimate. The bandwidth is at most $D$, and $H_1\le J-2$, so the
-gamma and pole errors remain $O_\rho(1)$.
+First assume $u$ is sufficiently large in terms of $r,\vartheta$, and put
+$V_\rho(u):=u\Psi_\rho(u)=e^{\rho u}/u^\rho$. Since $D\ge\Psi_\rho(u)$, we have
+$u\le C_\rho\log D$. Applying~\eqref{eq:pointwise} at $h=\log D$ (and~\eqref{eq:numerator}
+contributing $O(1+u)$ when $g=\lambda$) gives $Y=\log|F_g(s_\eta,\chi)|\le C_0 D$
+for a constant $C_0$ depending only on $\rho$.
 
-Apply Markov directly to $Y$ without the short-prime factor. All
-square terms together cost $O(1+a+J)$ by the second bound in
-\eqref{eq:coef}, $\sum p^{-1-2\eta}\ll1+a$ and
-$h^{-1}\sum_{\log p\le h}\log p/p\ll1$. Higher powers cost $O(1+J)$.
-These errors are $o(V/J)$. On the first linear block
-$b_h(y)\ll e^{-\eta y}+y/w$, so its variance is $O(1+a)$.
-With order \eqref{eq:order-synchronized} its Markov base
-$O(J^2(1+a)/V)$ gives $O(e^{-(r+2)V})$.
-On all long blocks \eqref{eq:block-prob} holds with $P_i=1$ and
-$\mathcal M=1$. The products have log length at most
-$(\vartheta-1/s)D$. Since $s\le\log(C_0D)$ their saving suffices
-for Lemma~\ref{lem:schur} when $D$ is large.
-
-If $s-\rho J\ge C_1$, the last line of \eqref{eq:floor-lower}
-gives $e^{rV}\mathcal P(Y>V)\ll e^{-3V/J}$.
-Otherwise $J\gg_\rho a$, $V\ll_{r,\vartheta} U$ and
-$\rho J-s\le\log(U/V)+O_\rho(1)$ by the bandwidth bound.
-The first line of \eqref{eq:floor-lower} now falls short of $rV$
-by at most
+For $\Psi_\rho(u)\le V\le C_0 D$, choose the same minimal integer $J\ge 4$ with
+$J-\mathcal L(e^{-u}DJ/V)\ge 2$ and set $w:=D/V\ge 1/C_0$ and $h:=Jw$. When
+$J>4$, \eqref{eq:J-minimal} gives $J e^J\ll_\rho(V/D)e^u\le C_0 e^u$; inserting
+$u-\log u+C_\rho$ into $z\mapsto z+\log z$ therefore yields, in both cases
+$J=4$ and $J>4$,
 \[
- \frac{V}{J}\{\vartheta(\rho J-s+C')+1\}+s
- \ll_{r,\vartheta}\frac{V}{a}(1+\log^+(U/V))+s
- \ll_{r,\vartheta} E .
+ J\le u-\log u+C_\rho,\qquad
+ \log V\ge\log\Psi_\rho(u)=\rho u-(\rho+1)\log u.
 \]
-For $V\le U$ use $z(1+\log(1/z))\le1$ on $(0,1]$. Elsewhere
-$V\ll U$ and $s=O_{r,\vartheta}(a)$. The union costs $O(1+a)$
-blocks on a set of $V$ of length $O(U)$. The logarithm of this
-combined factor is $O_{r,\vartheta}(a)=o(E)$. The high-tail
-integral is bounded since $J\ll_{r,\vartheta}\log V$.
-Integrating $r e^{rV}\mathcal P(Y>V)$ above $E$ and allowing
-$e^{rE}$ below it gives the assertion. If $a$ is bounded above,
-$\eta$ is bounded below. For large $D$ the proof of
-Lemma~\ref{lem:budgetmoment} works unchanged to $\eta\le1$ since
-\eqref{eq:pointwise} holds up to 1 and $\eta^{-k^2}\ge1$.
-For bounded $D$ compactness suffices. On this range of $a$,
-$E$ has a positive lower bound depending on $r,\vartheta$.
+Hence $J\ll_\rho\log V$, $(\log V-C')/J\ge\kappa$, and $J\log V/V=o(1)$ for the
+constants $\kappa,C'$ of Lemma~\ref{lem:budgetmoment}, while $h\le D$ and
+$\mathcal L(e^{-u}h)\le J-2$ keep all archimedean and pole errors $O_\rho(1)$.
+
+Here we apply Markov's inequality directly to $Y$ with trivial short-prime
+factor ($P_i\equiv 1$, $\mathcal M=1$, $z_i=1$). By~\eqref{eq:coef},
+$\sum_p p^{-1-2\eta}\ll 1+u$, and $h^{-1}\sum_{\log p\le h}(\log p)/p\ll 1$,
+all prime squares and higher powers contribute $O(1+u+J)=o(V/J)$. On the first
+linear block $0<\log p\le w$, $b_h(y)\ll e^{-\eta y}+y/w$ has variance
+$O(1+u)$, so with exponent $m_0$ from~\eqref{eq:order-synchronized} its Markov
+base $O(J^2(1+u)/V)$ gives $O(e^{-(r+2)V})$. On every block $1\le j<J$,
+\eqref{eq:block-prob} holds with $P_i=1$ and $\mathcal M=1$, and since
+$\log\operatorname{len}(U_j^{m_j})\le(\vartheta-1/\log V)D$ with
+$\log V\le\log(C_0 D)$, Lemma~\ref{lem:schur} applies for large $D$ (and
+$D_H\ge\vartheta D$).
+
+For thresholds $V$ satisfying $\log V-\rho J\ge C_1$, the second line
+of~\eqref{eq:floor-lower} gives $e^{rV}\mathcal P(Y>V)\ll e^{-3V/J}$. When
+$\log V-\rho J<C_1$, we necessarily have $J\gg_\rho u$,
+$V\ll_{r,\vartheta}V_\rho(u)$, and
+$\rho J-\log V\le\rho(u-\log u)-\log V+O_\rho(1)=\log(V_\rho(u)/V)+O_\rho(1)$.
+By the first line of~\eqref{eq:floor-lower}, $m_j(\log V-6\log(J-j)-\log C)$
+falls short of $rV$ by at most
+\[
+ \frac{V}{J}\bigl\{\vartheta(\rho J-\log V+C')+1\bigr\}+\log V
+ \ll_{r,\vartheta}\frac{V}{u}\bigl(1+\log^+(V_\rho(u)/V)\bigr)+\log V
+ \ll_{r,\vartheta}\Psi_\rho(u),
+\]
+since $z(1+\log^+(1/z))\ll_{r,\vartheta}1$ for all
+$0<z=V/V_\rho(u)\ll_{r,\vartheta}1$ and $\log V=O_{r,\vartheta}(u)$
+when $V\ll_{r,\vartheta}V_\rho(u)$. Taking the union over $J=O(u)$ blocks and
+integrating $r e^{rV}\mathcal P(Y>V)$ over $V\ge\Psi_\rho(u)$ (contributing a
+prefactor $O(u\,V_\rho(u))=e^{o(\Psi_\rho(u))}$ on the deficit interval and a
+convergent tail above it), while bounding $e^{rY}\le e^{r\Psi_\rho(u)}$ on
+$Y\le\Psi_\rho(u)$, proves~\eqref{eq:singleline} for large $u$. Finally, if
+$u\in(0,u_1]$ is bounded above, then $\eta=e^{-u}\ge e^{-u_1}$ is bounded away
+from zero and $\Psi_\rho(u)$ has a positive lower bound depending only on
+$r,\vartheta,u_1$, so Lemma~\ref{lem:budgetmoment} (extended verbatim to
+$\eta<1$, as~\eqref{eq:pointwise} holds up to $\eta=1$) covers~\eqref{eq:singleline}.
 \end{proof}
 
-\subsection{The lower bound on a dyadic interval}
-Let $k>0$ be fixed and $D=\log T$. We work on
-$1/D\le\eta\le 1/4$, $\sigma=1/2+\eta$.
-In the rectangle $[\sigma,2]+i[T,2T]$ take the branch
-$F=\zeta^{-k}$ from the Euler product. By RH it is analytic.
-The initial bound for $1/D\le\eta\le1/4$, together with
-\eqref{eq:horizontal-monotone} and
-$|K(v+it)/K(\sigma+it)|\ll T^{(v-\sigma)/2}$ by Stirling, gives
-$|F|\ll_k T^{C(k)}$ throughout this rectangle.
-Write $F(s)=\sum b_n n^{-s}$ at $\Re s>1$. The $b_n$ are real,
-$b_p=-k$, and $\sum |b_n|/n^2<\infty$ since the absolute
-local coefficients are bounded by those of $(1-z)^{-k}$.
-For $N=\lfloor T^{1/10}\rfloor$ put
-\[
- P(s)=\sum_{n\le N} b_n n^{-s},\quad
- P^*(s)=\sum_{n\le N}b_n n^{s-2\sigma},\quad
- A_N=\sum_{n\le N} b_n^2 n^{-2\sigma}.
-\]
-Choose an integer $m>C(k)+5$ and let
-$W(s)=[(s-\sigma-iT)(s-\sigma-2iT)/T^2]^m$.
-On the original line $P^*=\bar P$, $0\le W\le1$, and its normalized
-integral is $c_m=\int_0^1[v(1-v)]^m\,dv>0$. Shift $FP^*W$ to 2.
-On both horizontal edges $W\ll_m T^{-m}$ and $P^*\ll_k N^3$,
-the latter by the absolute coefficient sum at 2. Their normalized
-contribution is $o(1)$. On the right line the expansion is absolutely
-convergent. Off the diagonal, $n\le N$, $j\ne n$ imply
-$|\log(j/n)|\gg1/N$. One integration by parts against $W$ bounds the
-normalized frequency integral by $O_m(N/T)$ as
-$|W|+T|\partial_t W|\ll_m1$. The total error is $O_{k,m}(N^4/T)$.
-On the diagonal the two vertical weights differ by $O_m(1/T)$,
-giving $(c_m+O_m(1/T))A_N$. Since $A_N\ge1$,
-Cauchy's inequality and Lemma~\ref{lem:schur} at conductor one give
-\[
- I_{-k}(\eta,T)\gg_k A_N .
-\]
-Let $u=\delta_k\min(\log N,1/\eta)$ with $\delta_k>0$ small.
-The squarefree Euler product
-$\prod_{p\le e^u}(1+k^2p^{-1-2\eta})$ has precisely the corresponding
-$b_n^2n^{-2\sigma}$ as its terms. In its normalized measure the mean
-of $\log n$ is at most $k^2\sum_{p\le e^u}\log p/p\le(\log N)/2$.
-At least half the mass is thus carried by $n\le N$. For $u\ge2$
-the product is $\asymp_k u^{k^2}$ since
-$\sum_{p\le e^u}(1-p^{-2\eta})/p\ll\eta u$ and $\sum_pp^{-2}<\infty$.
-For bounded $u$ use $A_N\ge1$. This gives
-$I_{-k}(\eta,T)\gg_k\min(D,1/\eta)^{k^2}$.
+\subsection{The lower bound on a dyadic interval and proof of Theorem~\ref{thm:1}}\label{ssec:lower-bound}
 
-For $0<\alpha\le 1/D$, \eqref{eq:horizontal-monotone}
-and Stirling imply
-\[
- |\zeta(s_\alpha)|^{-2k}
- \ge |K(s_\alpha)/K(s_{1/D})|^{2k}|\zeta(s_{1/D})|^{-2k}
- \gg_k|\zeta(s_{1/D})|^{-2k}
-\]
-since the logarithmic derivative of $|K|$ in the real direction is
-$\tfrac12\log(|t|/(2\pi))+O(1)$ and the displacement is at most $1/D$.
-In particular, at $k=1/2$ and $c/D\le\eta\le 1/4$ the lower bound is
-$\gg_c\eta^{-1/4}$. Lemma~\ref{lem:budgetmoment} with $l=1$, $b=T$,
-$\vartheta=1$, and $r=1$ gives the matching upper bound
-$I_{-1/2}(\eta,T)\ll_c\eta^{-1/4}$, proving Theorem~\ref{thm:1}.
+To prove the lower bound in Theorem~\ref{thm:1}, fix any $k>0$ and put
+$D:=\log T$. First suppose $1/D\le\eta\le 1/4$ and write $\sigma:=\frac{1}{2}+\eta$.
+On the zero-free rectangle $[\sigma,2]+i[T,2T]$, RH allows us to take the
+analytic Euler-product branch $\zeta(s)^{-k}$. Combining our initial pointwise
+bound at $\sigma$ with horizontal monotonicity~\eqref{eq:horizontal-monotone}
+and Stirling's estimate $|K(\sigma'+it)/K(\sigma+it)|\ll T^{(\sigma'-\sigma)/2}$
+shows that $|\zeta(s)^{-k}|\ll_k T^{C(k)}$ throughout $[\sigma,2]+i[T,2T]$.
 
-\subsection{Completion of the conductor estimates}
-In Lemma~\ref{lem:budgetmoment} take $D=\log Q$, $\vartheta=2$, at
-fixed moderate height $|t|\le 100D$. For $r=2k\le 2$ the large-sieve
-length $Q^2$ yields $\mathbb E_{\mathcal F(Q)}|L(s_\eta,\chi)|^{-2k}
-\ll_{k,c}\eta^{-k^2}$ on $c/D\le\eta\le 1/4$, proving Theorem~\ref{thm:2}(1).
-For the single-modulus assertions of Theorem~\ref{thm:2}(2)--(3), take any
-fixed $\vartheta=\theta\le D_b/D$ in Lemma~\ref{lem:budgetmoment} (in the
-sharp range $0<r\le\theta$ and the supercritical range $r=1>\theta$,
-including conductor $q=1$ under RH alone). Conjugating $Z(n)$ and permuting
-$\chi$ with $\bar\chi$ gives the same estimates on the reflected windows
-$[-T-b,-T]$. This completes the proof of Theorem~\ref{thm:2}.
+For $\Re s>1$, write $\zeta(s)^{-k}=\sum_{n\ge 1}d_{-k}(n)n^{-s}$; the
+coefficients $d_{-k}(n)$ are real, satisfy $d_{-k}(p)=-k$ at primes, and obey
+$|d_{-k}(n)|\le d_k(n)$ so that $\sum_{n\ge 1}|d_{-k}(n)|n^{-2}<\infty$. For
+$N:=\lfloor T^{1/10}\rfloor$, set
+\[
+ P(s):=\sum_{n\le N}d_{-k}(n)n^{-s},\qquad
+ P^*(s):=\sum_{n\le N}d_{-k}(n)n^{s-2\sigma},\qquad
+ A_N:=\sum_{n\le N}d_{-k}(n)^2 n^{-2\sigma}\ge 1.
+\]
+Choose an integer $m>C(k)+5$ and define the holomorphic endpoint-vanishing
+weight
+\[
+ \mathcal W_m(s):=\left[\frac{(s-\sigma-iT)(s-\sigma-2iT)}{T^2}\right]^m.
+\]
+On the segment $\sigma+i[T,2T]$, one has $P^*(s)=\overline{P(s)}$,
+$0\le\mathcal W_m(s)\le 1$, and
+$T^{-1}\int_T^{2T}\mathcal W_m(\sigma+it)\,dt=\int_0^1[\tau(1-\tau)]^m\,d\tau
+=:c_m>0$. Shifting the contour integral of $\zeta(s)^{-k}P^*(s)\mathcal W_m(s)$
+across $[\sigma,2]+i[T,2T]$ to $\Re s=2$, the horizontal edges at $\Im s=T,2T$
+have $|\mathcal W_m(s)|\ll_m T^{-m}$ and $|P^*(s)|\le N^{2-2\sigma}\sum_{n\le N}|d_{-k}(n)|\ll_k N^3$,
+contributing $o(T)$ before normalization. On $\Re s=2$, expanding
+$\zeta(s)^{-k}$ absolutely and integrating term-by-term, any off-diagonal pair
+$j\ne n$ ($n\le N$) satisfies $|\log(j/n)|\gg 1/N$, so one integration by parts
+against $\mathcal W_m(2+it)$ (using $|\mathcal W_m|+T|\partial_t\mathcal W_m|\ll_m 1$)
+bounds the normalized off-diagonal sum by $O_{k,m}(N^4/T)=o(1)$. On the
+diagonal $j=n$, $\mathcal W_m(2+it)=\mathcal W_m(\sigma+it)+O_m(1/T)$, yielding
+$T^{-1}\int_T^{2T}\zeta(\sigma+it)^{-k}\overline{P(\sigma+it)}\mathcal W_m(\sigma+it)\,dt
+=(c_m+o(1))A_N$. By Cauchy--Schwarz and Lemma~\ref{lem:schur} at $q=1$
+(since $N\le T$), we deduce $I_{-k}(\eta,T)\gg_k A_N$.
+
+To bound $A_N$ from below, set $y_0:=\delta_k\min(\log N,1/\eta)$ with a
+suitably small constant $\delta_k>0$. The finite squarefree Euler product
+$\Pi(y_0):=\prod_{p\le e^{y_0}}(1+k^2 p^{-1-2\eta})$ expands into a sum of
+$d_{-k}(n)^2 n^{-2\sigma}$ over squarefree $n$; under its normalized
+probability weights, the expectation of $\log n$ is
+$\sum_{p\le e^{y_0}}\frac{k^2 p^{-1-2\eta}\log p}{1+k^2 p^{-1-2\eta}}
+\le k^2\sum_{p\le e^{y_0}}\frac{\log p}{p}\le\frac{1}{2}\log N$ for $\delta_k$
+small, so Markov's inequality ensures that at least half the mass of $\Pi(y_0)$
+is supported on $n\le N$. Since $\Pi(y_0)\asymp_k y_0^{k^2}$ for $y_0\ge 2$
+(using $\sum_{p\le e^{y_0}}(1-p^{-2\eta})/p\ll\eta y_0$) and $A_N\ge 1$ for
+bounded $y_0$, we obtain $I_{-k}(\eta,T)\gg_k\min(D,1/\eta)^{k^2}$ for
+$1/D\le\eta\le 1/4$. Moreover, if $0<\eta'\le 1/D$, horizontal monotonicity~\eqref{eq:horizontal-monotone}
+and Stirling's formula ($\partial_w\log|K(\frac{1}{2}+w+it)|=\frac{1}{2}\log(|t|/(2\pi))+O(1)$
+integrated over a displacement $\le 1/D$) give
+$|\zeta(s_{\eta'})|^{-2k}\gg_k|\zeta(s_{1/D})|^{-2k}$, extending
+$I_{-k}(\eta,T)\gg_{k,c}\eta^{-k^2}$ down to $c/D\le\eta\le 1/4$. Specializing
+to $k=1/2$ and combining with the $r=1$, $\vartheta=1$ upper bound of
+Lemma~\ref{lem:budgetmoment} establishes~\eqref{eq:thm1} and completes the proof
+of Theorem~\ref{thm:1}.
+
+\subsection{Exceptional moduli and completion of Theorem~\ref{thm:2}}\label{ssec:conductor-completion}
+
+Applying Lemma~\ref{lem:budgetmoment} to $\mathcal F(Q)$ at fixed height
+$|t|\le 100\log Q$ with $D=\log Q$, $\vartheta=2$, and $r=2k\in(0,2]$
+immediately yields~\eqref{eq:thm2-family}.
+
+We now establish the two exceptional-modulus bounds in Theorem~\ref{thm:2}(1).
+As noted in the proof of Lemma~\ref{lem:schur}, $\varphi^*(p)=p-2$ and
+$\varphi^*(p^j)=p^{j-2}(p-1)^2$ ($j\ge 2$), whence for every integer $q\ge 1$
+with $\varphi^*(q)>0$ (which includes $q=1$ by the empty product and excludes
+$q=2$ since $\varphi^*(2)=0$),
+\begin{equation}\label{eq:primitive-density-product}
+ \frac{q}{\varphi^*(q)}
+ \le 4\prod_{\substack{p\mid q\\p>2}}\left(1+\frac{2}{p-2}\right).
+\end{equation}
+For each fixed integer $m\ge 1$ and odd prime $p>2$, put
+$\alpha_m(p):=(1+\frac{2}{p-2})^m-1$, so that $0\le\alpha_m(p)\ll_m p^{-1}$ by
+the mean-value theorem. Raising~\eqref{eq:primitive-density-product} to the
+$m$-th power, expanding over odd squarefree divisors $d\mid q$, and
+interchanging summation gives
+\begin{align}
+ \sum_{\substack{q\le Q\\\varphi^*(q)>0}}
+ \left(\frac{q}{\varphi^*(q)}\right)^m
+ &\le 4^m\sum_{q\le Q}
+   \sum_{\substack{d\mid q\\d\ \text{odd squarefree}}}
+   \prod_{p\mid d}\alpha_m(p)\notag\\
+ &\le 4^m Q\prod_{2<p\le Q}\left(1+\frac{\alpha_m(p)}{p}\right)\ll_m Q,
+ \label{eq:density-moment}
+\end{align}
+since $\sum_{p>2}\alpha_m(p)/p\ll_m\sum_p p^{-2}<\infty$.
+
+Let $C_{k,c}>0$ be the implied constant in~\eqref{eq:thm2-family} (so
+$\mathbb E_{\mathcal F(Q)}|L(s_\eta,\chi)|^{-2k}\le C_{k,c}\eta^{-k^2}$), and
+for any $\beta\ge 1$ let $\mathcal B\subset(Q/2,Q]$ denote the set of moduli
+with $\varphi^*(q)>0$ and
+$\mathbb E_q^*|L(s_\eta,\chi)|^{-2k}>\beta C_{k,c}\eta^{-k^2}$. Summing over
+$q\in\mathcal B$ and using $|\mathcal F(Q)|\le Q^2$ and $q>Q/2$ yields
+\begin{equation}\label{eq:exceptional-mass}
+ \sum_{q\in\mathcal B}\varphi^*(q)\le\frac{Q^2}{\beta},\qquad
+ \sum_{q\in\mathcal B}\frac{\varphi^*(q)}{q}\le\frac{2Q}{\beta}.
+\end{equation}
+Writing $\delta_q:=\varphi^*(q)/q$, H\"older's inequality with conjugate
+exponents $(m+1)/m$ and $m+1$, combined with~\eqref{eq:density-moment}
+and~\eqref{eq:exceptional-mass}, gives the first bound
+\[
+ |\mathcal B|
+ \le\Bigl(\sum_{q\in\mathcal B}\delta_q\Bigr)^{m/(m+1)}
+    \Bigl(\sum_{q\in\mathcal B}\delta_q^{-m}\Bigr)^{1/(m+1)}
+ \ll_m Q\beta^{-m/(m+1)}.
+\]
+For the second bound, split the prime divisors of $q\le Q$ in~\eqref{eq:primitive-density-product}
+at $y_Q:=\log(3Q)$. The primes $3\le p\le y_Q$ contribute at most
+\[
+ \prod_{3\le p\le y_Q}\left(1+\frac{2}{p-2}\right)
+ \ll\prod_{p\le y_Q}(1+p^{-1})^2
+ \ll(\log y_Q)^2=\bigl(\log\log(3Q)\bigr)^2
+\]
+by Mertens's product theorem, whereas for $p>y_Q$ we have
+$1+\frac{2}{p-2}\le e^{6/p}$ and
+$\sum_{p\mid q,\,p>y_Q}p^{-1}\le y_Q^{-1}\sum_{p\mid q}\log p\le(\log q)/y_Q\le 1$.
+Thus $q/\varphi^*(q)=\delta_q^{-1}\ll(\log\log(3Q))^2$ uniformly for all
+$q\le Q$ with $\varphi^*(q)>0$; multiplying by $\delta_q$ and summing over
+$q\in\mathcal B$ via~\eqref{eq:exceptional-mass} gives
+$|\mathcal B|\ll(Q/\beta)(\log\log(3Q))^2$, completing Theorem~\ref{thm:2}(1).
+
+Finally, Theorem~\ref{thm:2}(2) and~(3) follow directly from
+Lemma~\ref{lem:budgetmoment} on taking $\vartheta=\theta\le D_H/D$ in the
+regimes $0<r\le\theta$ (yielding~\eqref{eq:thm2-hybrid}, including fixed height
+$|t|\le 20$ with $D=D_H=\log q$ and conductor $q=1$ under RH) and $r=1>\theta$
+(yielding~\eqref{eq:thm2-super}). Complex conjugation $\overline{L(s,\chi)}=L(\bar s,\bar\chi)$,
+which permutes the primitive characters modulo~$q$, transfers every positive-window
+estimate identically to $[-T-H,-T]$. This completes the proof of Theorem~\ref{thm:2}.

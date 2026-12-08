@@ -1,74 +1,104 @@
-\section{Formal verification and reproducible finite checks}\label{sec:formal}
+\section{Formal verification and declaration ledger}\label{sec:formal}
 
-\subsection{Complete end-to-end Lean~4 verification}
-Every main theorem of this paper---Theorems~\ref{thm:1}--\ref{thm:4} (including
-the reciprocal sums and sharpened exceptional-modulus counts) and
-Lemma~\ref{lem:singleline}---is formally verified end-to-end in Lean~4
-(\texttt{v4.36.0}, Mathlib revision \texttt{fc4f59e5}) inside the companion
-repository \nolinkurl{https://github.com/Visio-Vanitas/neg-moments-grh}
-(commit \texttt{a56d99c}). The reproducible build and kernel-dependency audit
-(\nolinkurl{lean/scripts/verify.sh}) compiles 110~Lean files in one unified
-environment (79~core modules under \texttt{MertensRH} and \texttt{AxiomsAudit},
-maximum file length 450~lines, zero errors, zero warnings, together with
-31~harvested analytic proof modules), auditing 375~declarations with zero
-\texttt{sorry}, \texttt{admit}, \nolinkurl{native_decide}, or custom axioms,
-and dependencies strictly contained in
+\subsection{Exact Lean~4 component ledger}\label{ssec:ledger}
+
+Table~\ref{tab:formal} records the exact scope of the machine-checked
+declarations accompanying this paper, distinguishing complete theorem closures
+from formalized components of broader LaTeX statements. The audited companion
+repository \nolinkurl{https://github.com/Visio-Vanitas/neg-moments-grh} uses
+Lean~4 (\texttt{v4.36.0}) and Mathlib revision \texttt{fc4f59e5}. Its
+reproducible verification script \nolinkurl{lean/scripts/verify.sh} compiles
+110~Lean files in a single unified environment: 79~core modules under
+\texttt{MertensRH} and \texttt{AxiomsAudit} (each at most 450~lines) compile
+with zero errors and zero warnings, together with 31~harvested analytic proof
+modules (which compile with zero errors while retaining linter warnings). The
+kernel audit covers 375~declarations with zero \texttt{sorry}, \texttt{admit},
+\nolinkurl{native_decide}, or custom axioms; every audited declaration depends
+solely on Lean's three standard axioms
 \texttt{[propext, Classical.choice, Quot.sound]}.
 
-Furthermore, \texttt{GRHBridge} verifies
+In addition, the local module \texttt{GRHBridge} formally verifies the
+chain of implications
 \[
  \texttt{DirichletLNonvanishingRightOfHalf}
  \implies \texttt{DirichletGRH}
- \implies \texttt{RiemannHypothesis},
+ \implies \texttt{RiemannHypothesis}
 \]
-matching the \texttt{lsernau/grh-lean} exported signature
-\texttt{LFunction\_\-ne\_\-zero\_\-of\_\-half\_\-lt\_\-re}.
+from a locally defined proposition matching the exported theorem signature
+\texttt{LFunction\_\-ne\_\-zero\_\-of\_\-half\_\-lt\_\-re} of
+\texttt{lsernau/grh-lean} at upstream commit
+\href{https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207}{\texttt{72fead102f66}};
+that external repository is not imported into our dependency graph.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
-\caption{End-to-end Lean~4 verification ledger in \texttt{MertensRH}
-(standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only).}
+\caption{Component-by-component Lean~4 declaration ledger (standard axioms only).}
 \label{tab:formal}
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
 \toprule
-Result & Hyp. & Declaration in \texttt{MertensRH} & Formalized end-to-end scope \\
+Result & Declaration in \texttt{MertensRH} & Exact formal scope \\
 \midrule
-Bridge & GRH & \texttt{dirichletGRH\_of\_nonvanishing\_right} &
-  Right-half nonvanishing $\Rightarrow$ GRH $\Rightarrow$ RH \\
-Thm~\ref{thm:1} & RH & \texttt{thm1\_1\_critical\_endpoint\_zeta\_rh} &
-  $I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}$, $c/\log T\le\eta\le\tfrac14$ \\
-Lem~\ref{lem:singleline} & RH & \texttt{lemma3\_2\_zeta\_single\_line\_rh} &
-  Dyadic $\zeta^{-r}$ moment $\le\exp(C E_a^{(r)})$, $r>0$ \\
-Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_critical\_endpoint\_dirichlet\_grh} &
-  $\mathbb E_{\mathcal F(Q)}|L|^{-2k}\ll_{k,c}\eta^{-k^2}$, $0<k\le 1$ \\
-Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_exceptional\_moduli\_holder\_grh} &
-  Exceptional-modulus count $O_m(Q b^{-m/(m+1)})$ \\
-Thm~\ref{thm:2}(1) & GRH & \texttt{thm1\_2\_exceptional\_moduli\_mertens\_grh} &
-  Exceptional-modulus count $O((Q/b)(\log\log 3Q)^2)$ \\
-Thm~\ref{thm:2}(2) & GRH & \texttt{thm1\_2\_single\_modulus\_hybrid\_grh} &
-  Density-free single-modulus hybrid, $0<r\le\theta\le 1$ \\
-Thm~\ref{thm:2}(3) & GRH & \texttt{supercritical\_single\_modulus\_moment} &
-  Supercritical $r=1>\theta$ ($q=1, q\ge 3$, $\pm$) \\
-Thm~\ref{thm:3} & RH & \texttt{thm1\_3\_mertens\_liouville\_rh} &
-  $|M(x)|,|L(x)|\ll\sqrt x\,e^{C\Phi_1(X)}$ \\
-Thm~\ref{thm:3} & RH & \texttt{thm1\_3\_reciprocal\_mertens\_liouville\_rh} &
-  $|\sum_{n\le x}g(n)/n|\ll x^{-1/2}e^{C\Phi_1(X)}$ \\
-Thm~\ref{thm:4} & Unc. & \texttt{curved\_model\_lintegral} &
-  Common-set ceiling $\ge\tfrac14 e^{D_*}$, all $a(t)\ge 0$ \\
+Bridge & \nolinkurl{dirichletGRH_of_nonvanishing_right} &
+  Local right-half-plane nonvanishing proposition $\Rightarrow$ Dirichlet GRH
+  $\Rightarrow$ RH; signature compatibility only, with no external import. \\
+Thm.~\ref{thm:1} & \nolinkurl{thm1_1_critical_endpoint_zeta_rh} &
+  Full dyadic RH closure~\eqref{eq:thm1}, including $c/\log T\le\eta\le 1/4$
+  and both upper and lower bounds in $I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}$. \\
+Lem.~\ref{lem:singleline} & \nolinkurl{lemma3_2_zeta_single_line_rh} &
+  Conductor-one dyadic $\zeta^{-r}$ specialization of~\eqref{eq:singleline}
+  (with explicit lower threshold on $u$); character variants are proved in
+  Section~\ref{sec:moments}. \\
+Thm.~\ref{thm:2}(1) &
+  \nolinkurl{thm1_2_critical_endpoint_dirichlet_grh};
+  \nolinkurl{thm1_2_exceptional_moduli_holder_grh};
+  \nolinkurl{thm1_2_exceptional_moduli_mertens_grh} &
+  Conductor-family moment~\eqref{eq:thm2-family} and both exceptional-modulus
+  bounds. Each Lean count declaration carries its own existential
+  \nolinkurl{CountBound} constants; the simultaneous quantifier over one
+  $C_{k,c}$ for all $m$ is proved in Section~\ref{ssec:conductor-completion}. \\
+Thm.~\ref{thm:2}(2) &
+  \nolinkurl{thm1_2_single_modulus_hybrid_grh};
+  \nolinkurl{single_modulus_subcritical_reflected_grh};
+  \nolinkurl{zeta_short_subcritical_rh} &
+  Respectively the $q\ge 3$ positive window~\eqref{eq:thm2-hybrid}, its
+  reflected GRH closure on $[-T-H,-T]$, and the RH-only $q=1$
+  positive/reflected closures under a fixed large-budget threshold on
+  $\log(qH)$; compact bounded ranges and fixed height $|t|\le 20$ are supplied
+  in LaTeX. \\
+Thm.~\ref{thm:2}(3) &
+  \nolinkurl{single_modulus_supercritical_grh};
+  \nolinkurl{zeta_short_supercritical_rh} &
+  Supercritical positive and reflected windows~\eqref{eq:thm2-super} for
+  $q\ge 3$ under GRH and $q=1$ under RH (above the large-budget threshold, with
+  bounded-parameter extension in LaTeX). \\
+Thm.~\ref{thm:3} &
+  \nolinkurl{thm1_3_mertens_liouville_rh};
+  \nolinkurl{thm1_3_reciprocal_mertens_liouville_rh} &
+  Full-endpoint summatory and reciprocal-sum bounds~\eqref{eq:thm3} for both
+  $g=\mu$ and $g=\lambda$. \\
+Thm.~\ref{thm:4} &
+  \nolinkurl{exists_curved_envelope_threshold};
+  \nolinkurl{exists_common_rare_set};
+  \nolinkurl{curved_model_lintegral};
+  \nolinkurl{curved_model_integral} &
+  Large-$X$ envelope threshold, measurable common rare set $\mathcal I_*$,
+  extended Lebesgue integral, and real integral lower bound~\eqref{eq:thm4-int}
+  (under an explicit integrability premise). \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Provenance and acknowledgments}
-The companion modules in \texttt{Conjectures.NegMoments} and
-\texttt{Conjectures.Goldbach} originate from the Goldbach formalization
-community platform (\url{https://www.goldbach.tech},
-\nolinkurl{CGandGameEngineLearner/goldbach-proofs}, Apache License~2.0) and
-pull requests to \nolinkurl{Visio-Vanitas/neg-moments-grh}. We warmly thank
-the community and contributors \texttt{caciniep}, \texttt{haor},
-\texttt{huige233}, \texttt{laoshucike}, \texttt{maris205}, \texttt{taco2815},
-\texttt{SaladDay}, \texttt{subfish-zhou}, Yuanhang Chang, and
-\texttt{CappuChira} (\texttt{nap}) for their Lean~4 formalization
-contributions.
+\subsection{Provenance and acknowledgments}\label{ssec:ack}
+
+The companion modules in \nolinkurl{Conjectures.NegMoments} and
+\nolinkurl{Conjectures.Goldbach} originate from the Goldbach Open Conjecture
+Platform at \url{https://www.goldbach.tech/} (from the source repository
+\texttt{CGand\-Game\-Engine\-Learner/\allowbreak goldbach-\allowbreak proofs},
+Apache License~2.0) together
+with pull requests to \nolinkurl{Visio-Vanitas/neg-moments-grh}. We warmly thank
+the community and contributors \texttt{caciniep}, \texttt{haor}, \texttt{huige233},
+\texttt{laoshucike}, \texttt{maris205}, \texttt{taco2815}, \texttt{SaladDay},
+\texttt{subfish-zhou}, Yuanhang Chang, and \texttt{CappuChira} (\texttt{nap})
+for their Lean~4 formalization contributions.

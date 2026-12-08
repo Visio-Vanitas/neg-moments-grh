@@ -1,71 +1,101 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amssymb,booktabs}
+\usepackage{lmodern,amssymb,booktabs,array}
 \usepackage[expansion=false]{microtype}
 \setlength{\emergencystretch}{1em}
 \usepackage[hidelinks]{hyperref}
 \setlength{\textwidth}{5.95in}
 \calclayout
 \numberwithin{equation}{section}
+
+\theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
+
 \allowdisplaybreaks[2]
 \raggedbottom
-\hypersetup{pdfauthor={Zhengwang Luo; Jingshuo Zhang; Xidan Song; Contributors from the Goldbach Open Conjecture Platform and the Zhihu AI4S Community},pdftitle={Critical-Endpoint Negative Moments of the Riemann Zeta-Function and Dirichlet L-Functions under RH and GRH, with Sharp Bounds for M(x) and L(x)},pdfkeywords={Negative moments, Gonek conjecture, Riemann zeta-function, Dirichlet L-functions, Riemann hypothesis, generalized Riemann hypothesis, Mertens function, Liouville function, Lean 4}}
-\title[Critical-endpoint negative moments and $M(x)$]{Critical-Endpoint Negative Moments of the Riemann Zeta-Function and Dirichlet $L$-Functions under RH and GRH, with Sharp Bounds for $M(x)$ and $L(x)$}
+
+\hypersetup{
+  pdfauthor={Zhengwang Luo; Jingshuo Zhang; Xidan Song; Contributors from the Goldbach Open Conjecture Platform and the Zhihu AI4S Community},
+  pdftitle={Critical-Endpoint Negative Moments of the Riemann Zeta-Function and Dirichlet L-Functions under RH and GRH, with Improved Bounds for M(x) and L(x)},
+  pdfkeywords={Negative moments, Gonek conjecture, Riemann zeta-function, Dirichlet L-functions, Riemann hypothesis, generalized Riemann hypothesis, Mertens function, Liouville function, Lean 4}
+}
+
+\title[Critical-endpoint negative moments and $M(x)$]{Critical-Endpoint Negative Moments of the Riemann Zeta-Function and Dirichlet $L$-Functions under RH and GRH, with Improved Bounds for $M(x)$ and $L(x)$}
+
 \author[Z. Luo]{Zhengwang Luo}
 \address[Z. Luo]{Sichuan University, Chengdu, China}
 \email{luozhengwang@stu.scu.edu.cn}
+
 \author[J. Zhang]{Jingshuo Zhang}
 \address[J. Zhang]{Heilongjiang University, Harbin, China}
 \email{370959657@qq.com}
+
 \author[X. Song]{Xidan Song$^*$}
 \address[X. Song]{Wuhan University, Wuhan, China}
 \email{liuqingdamafen@whu.edu.cn}
+
 \author[Goldbach \& Zhihu AI4S]{Contributors from the Goldbach Open Conjecture Platform and the Zhihu AI4S Community}
 \urladdr{https://www.goldbach.tech/}
 \thanks{$^*$Corresponding author.}
+
 \subjclass[2020]{Primary 11M26, 11N37; Secondary 11M06, 68V20}
 \keywords{Negative moments, Gonek conjecture, Riemann zeta-function, Dirichlet $L$-functions, Riemann hypothesis, generalized Riemann hypothesis, Mertens function, Liouville function, formal verification}
 \date{December 8, 2026}
+
 \begin{document}
+
 \begin{abstract}
 Assuming the Riemann hypothesis (RH), we resolve the critical endpoint $k=1/2$
-of Gonek's negative moment conjecture in the shift regime $\eta\ge c/\log T$:
+of Gonek's negative-moment conjecture in the shift regime $\eta\ge c/\log T$:
 uniformly for $c/\log T\le\eta\le 1/4$, the dyadic mean
 $I_{-1/2}(\eta,T)=T^{-1}\int_T^{2T}|\zeta(1/2+\eta+it)|^{-1}\,dt$ satisfies
-$I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}$, eliminating the quasi-polylogarithmic
-loss left at $k=1/2$ by Bui, Florea, and Heycock (\texttt{arXiv:2610.27591v1}).
+$I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}$. At $\eta\asymp1/\log T$ this removes
+the factor $\exp\{C\log\log T(\log_3T/\log_4T)^2\}$ in the endpoint upper
+bound of Bui, Florea, and Heycock, a factor that is $T^{o(1)}$ but grows faster
+than every fixed power of $\log T$.
 Under the generalized Riemann hypothesis for Dirichlet $L$-functions (Dirichlet
 GRH), the same halving-schedule stopping tree weighted by truncated short-prime
-exponential polynomials establishes the critical second moment
+exponential polynomials establishes the conductor-family negative-moment bound
 $\mathbb E_{\mathcal F(Q)}|L(1/2+\eta+it,\chi)|^{-2k}\ll_{k,c}\eta^{-k^2}$ for
-all $0<k\le 1$ (giving $O_c(\log Q)$ at $k=1$, $\eta=c/\log Q$, together with
-H\"older $O_m(Q b^{-m/(m+1)})$ and Mertens $O((Q/b)(\log\log 3Q)^2)$
-exceptional-modulus counts), as well as density-free single-modulus hybrid
+all $0<k\le 1$, $c/\log Q\le\eta\le1/4$, and $|t|\le100\log Q$. In particular,
+this yields the critical second moment $O_c(\log Q)$ at $k=1$ and
+$\eta=c/\log Q$, together with H\"older $O_m(Q\beta^{-m/(m+1)})$ and Mertens
+$O((Q/\beta)(\log\log(3Q))^2)$ exceptional-modulus counts. At a single modulus,
+a Fej\'er-smoothed primitive Schur--Gram estimate yields density-free hybrid
 negative moments for $F_\mu(s,\chi)=1/L(s,\chi)$ and
 $F_\lambda(s,\chi)=L(2s,\chi^2)/L(s,\chi)$ in both the sharp
 ($0<r\le\theta\le 1$) and supercritical ($r=1>\theta$) regimes.
 
-As an application on RH alone, writing $X=\log x$, we prove
-$M(x),L(x)\ll\sqrt x\exp(C\sqrt X/\log X)$, together with the matching
-reciprocal-sum bound
-$\sum_{n\le x}g(n)/n\ll x^{-1/2}\exp(C\sqrt X/\log X)$, saving a full
-factor of $\sqrt{\log X}$ inside the exponent over Bui--Florea--Heycock.
-We also prove an unconditional curved-contour obstruction showing that scalar
-block-tail bounds alone cannot pass $\sqrt X/\log X$. Every main result
-(Theorems~1.1--1.4, Lemma~3.2, and the reciprocal-sum and exceptional-modulus
-refinements) is formally verified end-to-end in Lean~4 (\texttt{v4.36.0}) under
-standard axioms only, with a formal bridge to \texttt{lsernau/grh-lean}.
+As an application on RH alone, writing $X=\log x$, we prove that
+$M(x)=\sum_{n\le x}\mu(n)$ and $L(x)=\sum_{n\le x}\lambda(n)$ satisfy
+$M(x),L(x)\ll\sqrt x\exp(C\sqrt X/\log X)$, together with
+$\sum_{n\le x}g(n)/n\ll x^{-1/2}\exp(C\sqrt X/\log X)$ for
+$g\in\{\mu,\lambda\}$, saving a full factor of $\sqrt{\log X}$ inside the
+exponent over Bui, Florea, and Heycock. We also construct an unconditional
+model showing that the specified scalar block-tail bounds alone do not imply an
+exponent $o(\sqrt X/\log X)$, even along curved contours. A Lean~4
+(\texttt{v4.36.0}) ledger records the exact formal scope of our machine-checked
+closures under standard axioms only.
 \end{abstract}
+
 \maketitle
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
 \input{sections/introduction}
 \input{sections/moments}
 \input{sections/contour}
 \input{sections/formal}
 \input{sections/references}
+
 \end{document}
