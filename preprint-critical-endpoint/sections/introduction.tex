@@ -398,10 +398,10 @@ We use standard notation for classical arithmetic functions: Euler's totient
 $\varphi(q)$, the primitive character count $\varphi^*(q)$ (with
 $\varphi^*(1)=1$ and $\varphi^*(2)=0$), the number of distinct prime divisors
 $\omega(q)=\sum_{p\mid q}1$, the number of prime divisors with multiplicity
-$\Omega(n)$, the divisor count $\tau(n)=\sum_{d\mid n}1$, von Mangoldt's
-function $\Lambda(n)$ (equal to $\log p$ at prime powers $n=p^\nu$, $\nu\ge 1$,
-and $0$ otherwise), the M\"obius function $\mu(n)$, and Liouville's function
-$\lambda(n)=(-1)^{\Omega(n)}$. For $g\in\{\mu,\lambda\}$ we write
+$\Omega(n)$, von Mangoldt's function $\Lambda(n)$ (equal to $\log p$ at prime
+powers $n=p^\nu$, $\nu\ge 1$, and $0$ otherwise), the M\"obius function
+$\mu(n)$, and Liouville's function $\lambda(n)=(-1)^{\Omega(n)}$. For
+$g\in\{\mu,\lambda\}$ we write
 $M_g(x):=\sum_{n\le x}g(n)$, so that $M_\mu(x)=M(x)$ and
 $M_\lambda(x)=L(x)$.\footnote{In keeping with standard analytic number theory
 convention, $L(s,\chi)$ with two arguments denotes a Dirichlet $L$-function,
@@ -413,9 +413,10 @@ For $z>0$ we define the positive decreasing function
  \mathcal L(z):=-\log(1-e^{-z}),
 \end{equation}
 which satisfies the involution identity $\mathcal L(\mathcal L(z))=z$ on
-$(0,\infty)$. Every symbol that appears in more than one section retains a
-single fixed meaning throughout the paper, as recorded in
-Table~\ref{tab:notation}.
+$(0,\infty)$. Every symbol recorded in Table~\ref{tab:notation} retains a
+single fixed meaning throughout the paper. Auxiliary symbols that are not
+recorded there (for instance $\tau$, $w$, $y$, and $z$) are redefined at the
+start of each lemma, proof, or subsection that uses them.
 
 \begin{table}[htbp]
 \centering
