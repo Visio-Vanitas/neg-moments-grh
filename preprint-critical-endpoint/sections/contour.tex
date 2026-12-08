@@ -1,171 +1,194 @@
 \section{Mertens, Liouville, and reciprocal bounds under RH}\label{sec:contour}
 
-Throughout this section we assume RH. Recall $X=\log x$ and
-$\Phi_1(X)=\sqrt X/\log X$ from~\eqref{eq:Phi1-def} (with $y\mapsto\Phi_1(\log y)$
-extended as a positive bounded function on $1\le y\le e^2$). We balance the
-horizontal Perron shift against the single-line moment deficit of
-Lemma~\ref{lem:singleline} (at $\rho=1$) by choosing
+In this section we assume RH and deduce Theorem~\ref{thm:3} from the
+single-line inverse-moment estimate of Proposition~\ref{lem:singleline}. Recall
+from~\eqref{eq:Phi1-def} that $X=\log x$ and $\Phi_1(X)=\sqrt X/\log X$ (with
+$y\mapsto\Phi_1(\log y)$ extended as a positive bounded function on
+$1\le y\le e^2$).
+
+Let us first see why the horizontal shift $\eta=(\sqrt X\log X)^{-1}$ is optimal.
+When we shift Perron's vertical line of integration for $M(x)$ from
+$\sigma_2:=1+\frac{1}{X}$ over to $\sigma_0:=\frac{1}{2}+\eta$, the factor
+$|x^s|=x^{1/2+\eta}=\sqrt x\,e^{X\eta}$ penalizes large values of $\eta$,
+whereas Proposition~\ref{lem:singleline} (at $q=1$, $r=1$, $\vartheta=1$, so
+$\rho=1$ and $\eta=e^{-u_*}$) contributes a moment-deficit factor
+$\exp(C\Psi_1(u_*))$ with $\Psi_1(u)=e^u/u^2$. Setting
 \[
  \eta:=\frac{1}{\sqrt X\log X},\qquad
  u_*:=\log\frac{1}{\eta}=\frac{1}{2}\log X+\log\log X,\qquad
- \Psi_1(u_*)=\frac{e^{u_*}}{u_*^2},
-\]
-and setting the vertical Perron abscissae
-\[
  \sigma_0:=\frac{1}{2}+\eta,\qquad
- \sigma_2:=1+\frac{1}{X}.
+ \sigma_2:=1+\frac{1}{X},
 \]
-Direct substitution gives the asymptotic balance
+balances these two competing exponentials:
 \begin{equation}\label{eq:contour-balance}
  X\eta=\Phi_1(X),\qquad
- \Psi_1(u_*)\sim 4\Phi_1(X).
+ \Psi_1(u_*)=\frac{e^{u_*}}{u_*^2}\sim 4\Phi_1(X).
 \end{equation}
-The decisive advantage of Lemma~\ref{lem:singleline} is that its dyadic upper
-bound applies uniformly from the very first height block above
-$\exp(\Psi_1(u_*))$.
+Crucially, because Proposition~\ref{lem:singleline} holds uniformly as soon as
+$\log T\ge\Psi_1(u_*)$, this dyadic bound takes over immediately above the low
+height $\exp(\Psi_1(u_*))$.
 
 \subsection{Sharp Perron cutoff at half-integers}\label{ssec:perron}
 
-Given any real cutoff $x_0$ sufficiently large, set the half-integer
-$x^\sharp:=\lfloor x_0\rfloor+\frac{1}{2}$. Then
-$M(x_0)=\sum_{n\le x_0}\mu(n)=\sum_{n<x^\sharp}\mu(n)$ and $x^\sharp=x_0+O(1)$,
-so proving the Mertens bound at $x^\sharp$ transfers immediately back to $x_0$
-at the cost of an absolute multiplicative constant. Relabeling $x^\sharp$ as $x$
-(so that $x\in\mathbb Z+\frac{1}{2}$ cannot coincide with any summation index
-$n\in\mathbb N$), we claim that uniformly for every truncation height
-$T_0\in[x,2x]$,
+To avoid the half-weight discontinuity of Perron's inversion integral at an
+integer endpoint, we replace any large real cutoff $x_0$ by the half-integer
+$x^\sharp:=\lfloor x_0\rfloor+\frac{1}{2}$. Since $\sum_{n\le x_0}\mu(n)
+=\sum_{n<x^\sharp}\mu(n)$ and $x^\sharp=x_0+O(1)$, proving the Mertens bound at
+$x^\sharp$ immediately implies the same bound at $x_0$ up to an absolute
+constant. Relabeling $x^\sharp$ as $x$ (so that $|x-n|\ge\frac{1}{2}$ for every
+integer $n\in\mathbb N$), we have uniformly for every truncation height
+$T_0\in[x,2x]$ the Perron representation
 \begin{equation}\label{eq:perron-real}
  M(x)=\frac{1}{2\pi i}
  \int_{\sigma_2-iT_0}^{\sigma_2+iT_0}\frac{x^s}{s\,\zeta(s)}\,ds+O(x^{1/4}).
 \end{equation}
-Indeed, since $|\mu(n)|\le 1$, the Dirichlet series for $1/\zeta(s)$ converges
-absolutely on $\Re s=\sigma_2$ with
-$\sum_{n\ge 1}|\mu(n)|n^{-\sigma_2}\le\zeta(\sigma_2)\ll X$. For each
-$n\ge 1$, put $z:=x/n\ne 1$. By Cauchy's theorem (closing on the left for
-$z>1$ and on the right for $z<1$), the full symmetric integral
-$\lim_{R\to\infty}\frac{1}{2\pi i}\int_{\sigma_2-iR}^{\sigma_2+iR}z^s s^{-1}\,ds$
-equals $1$ when $n<x$ and $0$ when $n>x$. Integrating by parts on the two tails
-$|t|\ge T_0$ bounds the truncation error by $O(z^{\sigma_2}/(T_0|\log z|))$
-whenever $T_0|\log z|>1$, while if $T_0|\log z|\le 1$ the truncated integral
-itself equals
+
+To verify~\eqref{eq:perron-real}, expand the Dirichlet series of $1/\zeta(s)$
+term-by-term on the line $\Re s=\sigma_2$, where absolute convergence is
+controlled by $\zeta(1+1/X)\ll X$.
+For each $n\ge 1$, put $z:=x/n\ne 1$. By Cauchy's theorem, the untruncated
+symmetric integral of $z^s/s$ along $\Re s=\sigma_2$ equals $1$ for $n<x$ and
+$0$ for $n>x$. Integrating by parts on the two vertical tails $|t|\ge T_0$
+bounds the truncation error for a single term by $O(z^{\sigma_2}/(T_0|\log z|))$
+when $T_0|\log z|>1$, whereas if $T_0|\log z|\le 1$ the truncated integral
+itself satisfies
 \[
  \frac{z^{\sigma_2}}{\pi}\int_0^{T_0}
  \frac{\sigma_2\cos(t\log z)+t\sin(t\log z)}{\sigma_2^2+t^2}\,dt
  =O(z^{\sigma_2}),
 \]
-since $|\sin(t\log z)|\le t|\log z|$. Summing over $n\notin[x/2,2x]$
-(where $|\log z|\ge\log 2$) contributes $O(x^{\sigma_2}X/T_0)=O(X)$ because
-$x^{\sigma_2}=ex$ and $T_0\ge x$. For $n\in[x/2,2x]$, we have
-$|\log(x/n)|\gg|x-n|/x$ and $|x-n|\ge\frac{1}{2}$ (because $x$ is a
-half-integer), with at most two integers in each unit distance bin; summing
-over these bins contributes $O(1+X)=O(x^{1/4})$ and proves~\eqref{eq:perron-real}.
+using $|\sin(t\log z)|\le t|\log z|$. Summing over $n\notin[x/2,2x]$ (where
+$|\log z|\ge\log 2$, $x^{\sigma_2}=ex$, and $T_0\ge x$) contributes
+$O(x^{\sigma_2}X/T_0)=O(X)$. For $n\in[x/2,2x]$, we have
+$|\log(x/n)|\gg|x-n|/x$ with $|x-n|\ge\frac{1}{2}$ and at most two integers per
+unit distance from $x$; summing over those unit bins contributes
+$O(1+X)=O(x^{1/4})$, establishing~\eqref{eq:perron-real}.
 
-\subsection{The vertical line, horizontal edges, and Liouville convolution}\label{ssec:vertical-horizontal}
+\subsection{The vertical line, horizontal edges, and Liouville transfer}\label{ssec:vertical-horizontal}
 
-Applying Lemma~\ref{lem:singleline} at conductor $q=1$ with $r=1$ and
-$\vartheta=1$ ($\rho=1$) gives, under RH alone,
+On the shifted vertical line $\Re s=\sigma_0$, Proposition~\ref{lem:singleline}
+with $q=1$ and $r=\vartheta=1$ gives
 \begin{equation}\label{eq:zeta-high}
  \frac{1}{T}\int_T^{2T}|\zeta(\sigma_0+it)|^{-1}\,dt
  \le\exp\bigl(C\Psi_1(u_*)\bigr)
  \qquad\bigl(\log T\ge\Psi_1(u_*)\bigr).
 \end{equation}
-For low heights $|t|\le\exp(\Psi_1(u_*))$ we bound $|\zeta(\sigma_0+it)|^{-1}$
-pointwise. On the compact segment $|t|\le e^e$, RH places every nontrivial zero
-at horizontal distance at least $\eta$ from $\sigma_0+it$, so factoring the
-finitely many zeros in a bounded neighborhood gives
-$|\zeta(\sigma_0+it)|^{-1}\ll\eta^{-C}=\exp(O(u_*))$. For
-$e^e\le|t|\le\exp(\Psi_1(u_*))$, set $y_t:=\log|t|\in[e,\Psi_1(u_*)]$ and
-apply~\eqref{eq:pointwise} at bandwidth $h=\log y_t$. Then
-$\mathcal L(\eta h)\ll 1+u_*$, the prime-power sum is
-$O((1+u_*)\sum_{n\le y_t}n^{-1/2})=O((1+u_*)\sqrt{y_t})$, and the archimedean
-and pole errors are $O(1+u_*)$; since $z\mapsto z/\log z$ is increasing on
-$[e,\infty)$ and $\log\Psi_1(u_*)\sim u_*$, we obtain
+Below height $\exp(\Psi_1(u_*))$, we estimate $|\zeta(\sigma_0+it)|^{-1}$
+pointwise:
+\begin{itemize}
+\item On the bounded segment $|t|\le e^e$, every nontrivial zero lies on
+$\Re s=\frac{1}{2}$ at distance at least $\eta$ from $\sigma_0+it$, so factoring
+finitely many nearby zeros gives $|\zeta(\sigma_0+it)|^{-1}\ll\eta^{-C}=e^{O(u_*)}$.
+\item On $e^e\le|t|\le\exp(\Psi_1(u_*))$, set $y_t:=\log|t|\in[e,\Psi_1(u_*)]$
+and apply Lemma~\ref{lem:explicit} at bandwidth $h=\log y_t$. Here
+$\mathcal L(\eta h)\ll 1+u_*$ and the prime-power sum has modulus
+$O((1+u_*)\sqrt{y_t})$, so monotonicity of $z\mapsto z/\log z$ on $[e,\infty)$
+and $\log\Psi_1(u_*)\sim u_*$ yield
 \[
  \log^+|\zeta(\sigma_0+it)|^{-1}
  \ll\frac{(1+u_*)y_t}{\log y_t}\ll\Psi_1(u_*).
 \]
+\end{itemize}
 Integrating $dt/|\sigma_0+it|$ over $|t|\le\exp(\Psi_1(u_*))$ uses measure
-$O(1+\Psi_1(u_*))$, while covering $[\exp(\Psi_1(u_*)),T_0]$ (and its conjugate
-$[-T_0,-\exp(\Psi_1(u_*))]$) by $O(1+X)$ dyadic intervals and applying~\eqref{eq:zeta-high}
-on each yields, for every $T_0\in[x,2x]$,
+$O(1+\Psi_1(u_*))$, and covering the remaining range up to $T_0\le 2x$ (and its
+conjugate $[-T_0,-\exp(\Psi_1(u_*))]$) by $O(1+X)$ dyadic blocks
+via~\eqref{eq:zeta-high} gives, for every $T_0\in[x,2x]$,
 \begin{equation}\label{eq:mertens-vertical}
  x^{\sigma_0}\int_{-T_0}^{T_0}\frac{|\zeta(\sigma_0+it)|^{-1}}{|\sigma_0+it|}\,dt
  \ll\sqrt x\,\exp\bigl\{X\eta+C\Psi_1(u_*)+O(\log X)\bigr\}.
 \end{equation}
 
-To select a good horizontal cutoff height $T_0\in[x,2x]$, we evaluate the
-first moment of $\zeta(\sigma_0+it)$ itself. By Euler--Maclaurin summation with
-$N=\lfloor x\rfloor$, one has $\zeta(\sigma+it)=\sum_{n\le N}n^{-s}
-+\frac{N^{1-s}}{s-1}+O(N^{-\sigma}(1+|s|/\sigma))\ll\sqrt x$ uniformly for
-$\frac{1}{2}\le\sigma\le 2$ and $t\in\{x,2x\}$ ($s=\sigma+it$). Shifting
-$\int_{\sigma_0+ix}^{\sigma_0+2ix}\zeta(s)\,ds$ to the line $\Re s=2$ incurs
-$O(\sqrt x)$ on the horizontal segments, while on $\Re s=2$ the $n=1$ term
-integrates to $ix$ and $\sum_{n\ge 2}|\int_x^{2x}n^{-2-it}\,dt|
-\ll\sum_{n\ge 2}(n^2\log n)^{-1}=O(1)$. Consequently
-$x^{-1}\int_x^{2x}\zeta(\sigma_0+it)\,dt=1+O(x^{-1/2})$, so there exists a
-height $T_0\in[x,2x]$ with $|\zeta(\sigma_0+iT_0)|\ge\frac{1}{2}$ (and hence
-$|\zeta(\sigma_0-iT_0)|\ge\frac{1}{2}$ by conjugation).
+We next pick a favorable horizontal height $T_0\in[x,2x]$ where $|\zeta(\sigma_0\pm iT_0)|$
+is not too small, by computing the first moment of $\zeta$ itself. By
+Euler--Maclaurin summation truncated at $N=\lfloor x\rfloor$, we have uniformly
+for $\frac{1}{2}\le\sigma\le 2$ and $t\in\{x,2x\}$ ($s=\sigma+it$)
+\[
+ \zeta(s)=\sum_{n\le N}n^{-s}+\frac{N^{1-s}}{s-1}
+ +O\!\left(N^{-\sigma}\Bigl(1+\frac{|s|}{\sigma}\Bigr)\right)\ll\sqrt x.
+\]
+Shifting $\int_{\sigma_0+ix}^{\sigma_0+2ix}\zeta(s)\,ds$ to $\Re s=2$ therefore
+costs $O(\sqrt x)$ on the horizontal segments, while on $\Re s=2$ the term $n=1$
+integrates to $ix$ and the terms $n\ge 2$ contribute at most
+$O(\sum_{n\ge 2}(n^2\log n)^{-1})=O(1)$. Dividing by $ix$ gives
+\[
+ \frac{1}{x}\int_x^{2x}\zeta(\sigma_0+it)\,dt=1+O(x^{-1/2}),
+\]
+so there exists $T_0\in[x,2x]$ with $|\zeta(\sigma_0+iT_0)|=|\zeta(\sigma_0-iT_0)|
+\ge\frac{1}{2}$.
 
-We now bound the horizontal integral of $x^\sigma|\zeta(\sigma\pm iT_0)|^{-1}/T_0$
-across $\sigma\in[\sigma_0,\sigma_2]$ in three pieces:
-\begin{itemize}
+With this choice of $T_0$, we split the horizontal edges $\sigma\pm iT_0$
+($\sigma_0\le\sigma\le\sigma_2$) into three sub-segments:
+\begin{enumerate}
 \item \emph{Near the critical line ($\sigma_0\le\sigma\le\sigma_1:=\frac{1}{2}+\frac{1}{\log X}$).}
-Horizontal monotonicity~\eqref{eq:horizontal-monotone} of $|(K\zeta)(\sigma+iT_0)|$
-and Stirling's formula give
-$|\zeta(\sigma+iT_0)|^{-1}\ll x^{(\sigma-\sigma_0)/2}|\zeta(\sigma_0+iT_0)|^{-1}\ll x^{1/(2\log X)}$.
-Since $x^\sigma/T_0\ll x^{-1/2+1/\log X}$, this segment contributes
-$O(x^{-1/2+3/(2\log X)})=O(x^{-1/4})$.
+Horizontal monotonicity~\eqref{eq:horizontal-monotone} and Stirling's formula
+give
+\[
+ |\zeta(\sigma+iT_0)|^{-1}
+ \ll x^{(\sigma-\sigma_0)/2}|\zeta(\sigma_0+iT_0)|^{-1}
+ \ll x^{1/(2\log X)}.
+\]
+Since $x^\sigma/T_0\ll x^{-1/2+1/\log X}$, integrating over this short segment
+contributes $O(x^{-1/4})$.
 \item \emph{Intermediate strip ($\sigma_1\le\sigma\le 3/4$).}
 Applying~\eqref{eq:pointwise} at $h=\log X$ gives
-$\mathcal L((\sigma-\frac{1}{2})h)\le\mathcal L(1)=O(1)$, prime-power sum
-$O(\sqrt X)$, and bounded errors, so $|\zeta(\sigma+iT_0)|^{-1}\le e^{CX/\log X}$.
-Since $x^\sigma/T_0\le x^{-1/4}$, this segment contributes
+$\mathcal L((\sigma-\frac{1}{2})h)\le\mathcal L(1)=O(1)$ and prime-power sum
+$O(\sqrt X)$, whence $|\zeta(\sigma+iT_0)|^{-1}\le e^{CX/\log X}$. Since
+$x^\sigma/T_0\le x^{-1/4}$, this strip contributes
 $O(x^{-1/4}e^{CX/\log X})=O(x^{-1/8})$.
 \item \emph{Right strip ($3/4\le\sigma\le\sigma_2$).}
 Put $\delta:=(1-\sigma)_+\in[0,1/4]$ and apply~\eqref{eq:pointwise} at
-$h=2\log X$. Writing $\eta'=\sigma-\frac{1}{2}\ge\max(\frac{1}{4},\frac{1}{2}-\delta)$,
-the third bound in~\eqref{eq:coef} gives
-$b_h(y)\le(1-e^{-\eta' h})^{-2}e^{-\eta' y}\ll e^{-(\sigma-1/2)y}$ and
-$\mathcal L(\eta' h)\ll e^{-\eta' h}\le X^{2\delta-1}$. Since
-$D_{T_0}\ll X$, the conductor term is $O(X^{2\delta}/\log X)$, while the
-prime-power sum is bounded by
-$\sum_{p^\nu\le X^2}\nu^{-1}p^{-\nu\sigma}\le e X^{2\delta}\log\zeta(1+1/h)
-\ll X^{2\delta}\log(2+\log X)$ (which absorbs the conductor term). Convexity of
-$\delta\mapsto X^{2\delta}$ on $[0,1/4]$ gives
-$X^{2\delta}\le 1+4\delta(\sqrt X-1)$, and since
-$\sqrt X\log(2+\log X)=o(X)$ and $x^\sigma\le e x^{1-\delta}$, we find
-$x^\sigma|\zeta(\sigma+iT_0)|^{-1}\ll x(2+\log X)^C e^{-\delta X/2}$.
-Integrating over $\sigma\in[3/4,\sigma_2]$ (where the effective length of the
-exponential is $O(1/X)$ and $\sigma_2-1=1/X$) and dividing by $T_0\ge x$
-contributes $O((2+\log X)^C/X)=o(1)$.
-\end{itemize}
+$h=2\log X$. Since $\eta'=\sigma-\frac{1}{2}\ge\max(\frac{1}{4},\frac{1}{2}-\delta)$,
+the third estimate in~\eqref{eq:coef} gives $\mathcal L(\eta' h)\ll e^{-\eta' h}
+\le X^{2\delta-1}$ and $b_h(y)\ll e^{-(\sigma-1/2)y}$. Hence the conductor term
+is $O(X^{2\delta}/\log X)$ and the prime-power sum is at most
+\[
+ \sum_{p^\nu\le X^2}\frac{p^{-\nu\sigma}}{\nu}
+ \le e X^{2\delta}\log\zeta\Bigl(1+\frac{1}{h}\Bigr)
+ \ll X^{2\delta}\log(2+\log X),
+\]
+which absorbs the conductor term. By convexity on $\delta\in[0,1/4]$ we have
+$X^{2\delta}\le 1+4\delta(\sqrt X-1)$, and since $\sqrt X\log(2+\log X)=o(X)$
+and $x^\sigma\le e x^{1-\delta}$, we obtain
+\[
+ x^\sigma|\zeta(\sigma+iT_0)|^{-1}\ll x(2+\log X)^C e^{-\delta X/2}.
+\]
+Integrating over $\sigma\in[3/4,\sigma_2]$ (which has effective exponential
+width $O(1/X)$) and dividing by $T_0\ge x$ contributes
+$O((2+\log X)^C/X)=o(1)$.
+\end{enumerate}
 
-Under RH, the integrand $x^s/(s\,\zeta(s))$ is analytic on the closed rectangle
-$[\sigma_0,\sigma_2]+i[-T_0,T_0]$ (the simple pole of $\zeta(s)$ at $s=1$ makes
-$1/\zeta(s)$ vanish there). Shifting~\eqref{eq:perron-real} to $\Re s=\sigma_0$
-and combining~\eqref{eq:contour-balance}, \eqref{eq:mertens-vertical}, and the
-three horizontal bounds yields $|M(x)|\ll\sqrt x\exp(C\Phi_1(X))$.
+Under RH, $x^s/(s\,\zeta(s))$ is holomorphic on $[\sigma_0,\sigma_2]+i[-T_0,T_0]$
+(since $1/\zeta(1)=0$). Shifting~\eqref{eq:perron-real} to $\Re s=\sigma_0$ and
+combining~\eqref{eq:contour-balance}, \eqref{eq:mertens-vertical}, and the
+horizontal bounds yields $|M(x)|\ll\sqrt x\exp(C\Phi_1(X))$.
 
-To transfer this estimate to $L(x)$, observe from $\zeta(2s)/\zeta(s)$ that
-$\lambda(n)=\sum_{m^2\mid n}\mu(n/m^2)$, whence
-$L(x)=\sum_{m\le\sqrt x}M(x/m^2)$. Let $x_1\ge e^2$ be a threshold above which
-the Mertens bound holds and $\Phi_1(\log y)$ is increasing. For
-$m\le\sqrt{x/x_1}$, monotonicity of $\Phi_1$ and $\sum_{m\le\sqrt x}m^{-1}\ll\log x$
-yield $\ll\sqrt x(\log x)\exp(C\Phi_1(X))$; for $\sqrt{x/x_1}<m\le\sqrt x$, the
-trivial bound $|M(y)|\le y$ contributes $\sum_{m>\sqrt{x/x_1}}x/m^2=O_{x_1}(\sqrt x)$.
-Absorbing $\log x$ into a slightly larger exponent constant $C$ establishes the
-first inequality in~\eqref{eq:thm3} for both $g\in\{\mu,\lambda\}$.
+To deduce the same bound for $L(x)$, observe from $\zeta(2s)/\zeta(s)$ that
+$\lambda(n)=\sum_{m^2\mid n}\mu(n/m^2)$ and therefore
+\[
+ L(x)=\sum_{m\le\sqrt x}M\!\left(\frac{x}{m^2}\right).
+\]
+Fix a threshold $x_1\ge e^2$ above which the Mertens bound holds and
+$y\mapsto\Phi_1(\log y)$ is increasing, and split the sum at $m=\sqrt{x/x_1}$:
+\[
+ \sum_{m\le\sqrt{x/x_1}}\Bigl|M\!\left(\frac{x}{m^2}\right)\Bigr|
+ \ll\sqrt x\,\exp\bigl(C\Phi_1(X)\bigr)\sum_{m\le\sqrt x}\frac{1}{m}
+ \ll\sqrt x\,(\log x)\exp\bigl(C\Phi_1(X)\bigr),
+\]
+while on the complementary range $m>\sqrt{x/x_1}$ the trivial bound
+$|M(y)|\le y$ contributes $\sum_{m>\sqrt{x/x_1}}x/m^2=O_{x_1}(\sqrt x)$.
+Absorbing $\log x$ into a slightly larger constant $C$ proves the first
+inequality in~\eqref{eq:thm3} for both $g\in\{\mu,\lambda\}$.
 
 \subsection{Reciprocal sums via Abel summation and dominated convergence}\label{ssec:reciprocal}
 
-It remains to deduce the second inequality in~\eqref{eq:thm3} with the same
-exponent constant $C$. Recall $M_g(y)=\sum_{n\le y}g(n)$ for $g\in\{\mu,\lambda\}$.
-By the summatory bounds just proved (enlarging the multiplicative constant $K$
-if necessary), there exist $x_1\ge e^2$ and $K>0$ such that
+We now establish the reciprocal-sum estimate in~\eqref{eq:thm3} with the same
+exponent constant $C$. By the bounds just proved for
+$M_g(y)=\sum_{n\le y}g(n)$, there exist $x_1\ge e^2$ and $K>0$ such that
 \begin{equation}\label{eq:Mg-envelope}
  |M_g(y)|\le K\sqrt y\,\exp\bigl\{C\Phi_1(\log y)\bigr\}\qquad(y\ge x_1).
 \end{equation}
-For any $y\ge x\ge e^2$, write $\tau:=\log(y/x)\ge 0$ and $X=\log x\ge 2$. Since
+To integrate~\eqref{eq:Mg-envelope} over $y\ge x$ without losing in the constant
+$C$, write $\tau:=\log(y/x)\ge 0$ for $y\ge x\ge e^2$. Since
 $\sqrt{\log y}=\sqrt{X+\tau}\le\sqrt X+\sqrt\tau$ and
 $\log\log y\ge\log X\ge\log 2$, completing the square gives
 \begin{equation}\label{eq:phi-tail-comparison}
@@ -173,64 +196,75 @@ $\log\log y\ge\log X\ge\log 2$, completing the square gives
  \le C\Phi_1(X)+\frac{C\sqrt\tau}{\log 2}
  \le C\Phi_1(X)+\left(\frac{C}{\log 2}\right)^2+\frac{\tau}{4}.
 \end{equation}
-In particular, setting $x=x_1$ in~\eqref{eq:phi-tail-comparison} (and using
-$|M_g(y)|\le y$ on $[1,x_1)$) gives a global power bound
+In particular, applying~\eqref{eq:phi-tail-comparison} at $x=x_1$ (and
+$|M_g(y)|\le y$ on $[1,x_1)$) provides a global power bound
 $|M_g(y)|\le K_1 y^{3/4}$ for all $y\ge 1$.
 
-For any real $\sigma>1$, Abel summation on the absolutely convergent Dirichlet
+For real $\sigma>1$, Abel summation on the absolutely convergent Dirichlet
 series $F_g(\sigma)=\sum_{n\ge 1}g(n)n^{-\sigma}$ gives
-$F_g(\sigma)=\sigma\int_1^\infty M_g(y)y^{-\sigma-1}\,dy$. As
-$\sigma\downarrow 1^+$, the integrand is dominated in modulus by the integrable
-function $K_1 y^{-5/4}$, while $F_\mu(\sigma)=1/\zeta(\sigma)\to 0$ and
+\[
+ F_g(\sigma)=\sigma\int_1^\infty\frac{M_g(y)}{y^{\sigma+1}}\,dy.
+\]
+As $\sigma\downarrow 1^+$, the integrand is dominated by the integrable function
+$K_1 y^{-5/4}$, while $F_\mu(\sigma)=1/\zeta(\sigma)\to 0$ and
 $F_\lambda(\sigma)=\zeta(2\sigma)/\zeta(\sigma)\to 0$ because $\zeta(s)$ has a
-simple pole at $s=1$ and is regular at $s=2$. Dominated convergence therefore
-yields the cancellation identity
+simple pole at $s=1$. By dominated convergence,
 \begin{equation}\label{eq:abel-cancellation}
  \int_1^\infty\frac{M_g(y)}{y^2}\,dy=0.
 \end{equation}
-Applying finite Abel summation on $[1,x]$ (with $M_g$ right-continuous at
-integers) and subtracting~\eqref{eq:abel-cancellation} gives, for all $x\ge 1$,
+Subtracting~\eqref{eq:abel-cancellation} from finite Abel summation on $[1,x]$
+turns the partial reciprocal sum into a rapidly convergent tail integral:
 \begin{equation}\label{eq:reciprocal-tail}
  \sum_{n\le x}\frac{g(n)}{n}
  =\frac{M_g(x)}{x}+\int_1^x\frac{M_g(y)}{y^2}\,dy
  =\frac{M_g(x)}{x}-\int_x^\infty\frac{M_g(y)}{y^2}\,dy.
 \end{equation}
-For $x\ge x_1$, inserting~\eqref{eq:Mg-envelope} and~\eqref{eq:phi-tail-comparison}
-into the tail integral (noting $e^{\tau/4}=(y/x)^{1/4}$) gives
+For $x\ge x_1$, substituting~\eqref{eq:Mg-envelope}
+and~\eqref{eq:phi-tail-comparison} into the tail integral (noting
+$e^{\tau/4}=(y/x)^{1/4}$) gives
 \[
  \int_x^\infty\frac{|M_g(y)|}{y^2}\,dy
  \le K e^{(C/\log 2)^2}e^{C\Phi_1(X)}x^{-1/4}\int_x^\infty y^{-5/4}\,dy
  =4K e^{(C/\log 2)^2}x^{-1/2}e^{C\Phi_1(X)}.
 \]
 Combining this with $|M_g(x)|/x\le K x^{-1/2}e^{C\Phi_1(X)}$
-in~\eqref{eq:reciprocal-tail} completes the proof of Theorem~\ref{thm:3}.
+in~\eqref{eq:reciprocal-tail} completes Theorem~\ref{thm:3}.
 
 \section{A ceiling for scalar block-tail estimates along curved contours}\label{sec:ceiling}
 
-We first formulate precisely the family of scalar dyadic block-tail constraints
-referenced in Theorem~\ref{thm:4}.
+Why cannot a height-varying Perron contour $\Re s=\frac{1}{2}+e^{-u(t)}$ improve
+the exponent $\Phi_1(X)=\sqrt X/\log X$ if one uses only the scalar dyadic
+block-tail bounds from Section~\ref{sec:moments}? The geometric mechanism of
+Theorem~\ref{thm:4} is simple: we concentrate all large values onto a single
+short interval $\mathcal I_*\subset[T_*,2T_*]$ of relative measure
+$\frac{1}{4}e^{-W_{\mathrm c}}$. On $\mathcal I_*$, our model
+function~\eqref{eq:thm4-model} is constructed so that diminishing $Y_u(t)$ by
+moving right (decreasing $u$) increases the Perron weight $X e^{-u}=\Phi_1(X)e^{u_*-u}$
+by the exact same amount, locking their sum at or above $W_{\mathrm c}+\Delta_*$
+for every height $t\in\mathcal I_*$ and every choice of $u(t)\ge 0$.
+
+We first package the scalar dyadic block-tail information cleanly.
 
 \begin{definition}[Scalar-admissible block data]\label{def:scalar-admissible}
 A family of nonnegative measurable functions $(Y_u)_{u\ge 0}$ on $(0,\infty)$ is
-called \emph{scalar-admissible} if there exist constants $B_0\ge 1$, $C\ge e$,
-and $C_0\ge 1$, independent of $B,u,V$, with the following properties on every
-dyadic block $[B,2B]$ ($B>1$), equipped with normalized Lebesgue probability
-measure $\mathbb P$ of density $1/B$ and logarithmic height $y:=\log B$:
+\emph{scalar-admissible} if there exist constants $B_0\ge 1$, $C\ge e$, and
+$C_0\ge 1$ (independent of $B,u,V$) such that on every dyadic block $[B,2B]$
+($B>1$), equipped with normalized Lebesgue probability measure $\mathbb P$ of
+density $1/B$ and logarithmic height $y:=\log B$:
 \begin{enumerate}
-\item For every $u\ge 0$ and every threshold $V>e$, let $J$ be the least
-integer $j\ge 4$ satisfying $j-\mathcal L(e^{-u}jy/V)\ge 2$, and put
+\item For every $u\ge 0$ and $V>e$, let $J$ be the smallest integer $j\ge 4$
+with $j-\mathcal L(e^{-u}jy/V)\ge 2$, and set
 $m_j:=\lfloor(1-1/\log V)V/(j+1)\rfloor$. Then there exist measurable events
 $\mathcal A_0,\ldots,\mathcal A_{J-1}\subset[B,2B]$ (allowed to depend on
-$B,u,V$) such that $\{t\in[B,2B]:Y_u(t)>V\}\subset\bigcup_{0\le j<J}\mathcal A_j$,
-with $\mathbb P(\mathcal A_0)\le B_0 e^{-3V}$ and
+$B,u,V$) covering $\{t\in[B,2B]:Y_u(t)>V\}$, with
+$\mathbb P(\mathcal A_0)\le B_0 e^{-3V}$ and
 \begin{equation}\label{eq:scalar-envelopes}
  \mathbb P(\mathcal A_j)\le B_0\left(\frac{C(J-j)^6}{V}\right)^{m_j}
  \qquad(1\le j<J).
 \end{equation}
-\item Setting $\Psi_1(u)=e^u/u^2$ for $u>0$ and $\Psi_1(0):=+\infty$, the
-pointwise upper bound $Y_u(t)\le C_0 y$ holds on $[B,2B]$ whenever
-$y\ge\Psi_1(u)$, while for $e<y<\Psi_1(u)$ one has on $[B,2B]$ the low-height
-explicit-formula bound (corresponding to bandwidth $h=\log y$)
+\item Putting $\Psi_1(u)=e^u/u^2$ for $u>0$ and $\Psi_1(0):=+\infty$, one has
+$Y_u(t)\le C_0 y$ on $[B,2B]$ whenever $y\ge\Psi_1(u)$, while for
+$e<y<\Psi_1(u)$ one has on $[B,2B]$ the low-height explicit-formula bound
 \[
  Y_u(t)\le C_0\left\{1+\frac{y\,\mathcal L(e^{-u}\log y)}{\log y}
  +\bigl(1+\mathcal L(e^{-u}\log y)\bigr)\sqrt y\right\}.
@@ -238,89 +272,100 @@ explicit-formula bound (corresponding to bandwidth $h=\log y$)
 \end{enumerate}
 \end{definition}
 
-Notice that Definition~\ref{def:scalar-admissible} imposes the Markov
-envelopes~\eqref{eq:scalar-envelopes} for \emph{all} $u\ge 0$ and $V>e$, without
-restricting to large $u$ or thresholds $V\ge\Psi_1(u)$; it is therefore at
-least as restrictive as the scalar block-tail information extracted from the
-unweighted conductor-one $r=1$ analysis of Section~\ref{sec:moments}, so an
-obstruction within Definition~\ref{def:scalar-admissible} is a fortiori an
-obstruction for the original scalar package.
+Because Definition~\ref{def:scalar-admissible} enforces~\eqref{eq:scalar-envelopes}
+for \emph{all} $u\ge 0$ and $V>e$ without restricting to large $u$ or
+$V\ge\Psi_1(u)$, it is at least as strong as the unweighted $q=1$, $r=1$ scalar
+tail bounds of Section~\ref{sec:moments}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:4}]
-Recall from the statement of Theorem~\ref{thm:4} that for large $X$,
+Recall from Theorem~\ref{thm:4} the parameters
 \[
  u_*=\frac{1}{2}\log X+\log\log X,\qquad
  \Phi_1(X)=X e^{-u_*}=\frac{\sqrt X}{\log X},\qquad
  W_{\mathrm c}=\frac{e^{-16}e^{u_*}}{u_*},\qquad
  \Delta_*=\frac{W_{\mathrm c}}{u_*},
 \]
-and set $y_*:=8W_{\mathrm c}$ and $T_*:=e^{y_*}$. Observe that $y_*\asymp\sqrt X$ and
- that $\Delta_*/\Phi_1(X)=e^{-16}((\log X)/u_*)^2$ tends to $4e^{-16}$, so in
-particular $\Phi_1(X)\ge 20\Delta_*$ for all large $X$. Choose any closed interval
-$\mathcal I_*\subset[T_*,2T_*]$ of length $T_* e^{-W_{\mathrm c}}/4$, and define $Y_u(t)$
-for $u\ge 0$ by~\eqref{eq:thm4-model}, namely
-$Y_u(t)=\mathbf 1_{\mathcal I_*}(t)[W_{\mathrm c}+\Delta_*-\Phi_1(X)e^{u_*-u}]_+$.
+and put $y_*:=8W_{\mathrm c}\asymp\sqrt X$ and $T_*:=e^{y_*}$. Since
+$\Delta_*/\Phi_1(X)=e^{-16}((\log X)/u_*)^2\to 4e^{-16}$ as $X\to\infty$, we have
+$\Phi_1(X)\ge 20\Delta_*$ for all large $X$. Fix a closed interval
+$\mathcal I_*\subset[T_*,2T_*]$ of length $\frac{1}{4}T_* e^{-W_{\mathrm c}}$,
+and define $Y_u(t)$ by~\eqref{eq:thm4-model}.
 
 We verify Definition~\ref{def:scalar-admissible} with $B_0=C_0=1$ and $C=e$.
-Every dyadic block $[B,2B]$ that intersects $\mathcal I_*\subset[T_*,2T_*]$ has
-$B\in[T_*/2,2T_*]$, so $y=\log B=y_*+O(1)$ and
-$\mathbb P(\mathcal I_*\cap[B,2B])\le(T_* e^{-W_{\mathrm c}}/4)/(T_*/2)=\frac{1}{2}e^{-W_{\mathrm c}}$.
-On blocks disjoint from $\mathcal I_*$, $Y_u\equiv 0$ and we take every
-$\mathcal A_j=\emptyset$. On any block meeting $\mathcal I_*$, if
-$\{Y_u>V\}$ is nonempty for some $V>e$, we set $\mathcal A_{J-1}:=\mathcal I_*\cap[B,2B]$
-and $\mathcal A_j:=\emptyset$ for $0\le j<J-1$. Since $m_{J-1}\le V/J$ and
-$C=e$, the right-hand side of~\eqref{eq:scalar-envelopes} at $j=J-1$ is at least
-$(e/V)^{V/J}\ge\exp(-V(\log V)/J)$ (even if $e/V\ge 1$), so it suffices to check
-that whenever $e<V\le W_{\mathrm c}+\Delta_*-\Phi_1(X)e^{u_*-u}$,
+Only dyadic blocks $[B,2B]$ intersecting $\mathcal I_*\subset[T_*,2T_*]$ can
+have $Y_u\not\equiv 0$; any such block satisfies $B\in[T_*/2,2T_*]$, so
+$y=\log B=y_*+O(1)$ and $\mathbb P(\mathcal I_*\cap[B,2B])\le\frac{1}{2}e^{-W_{\mathrm c}}$.
+Whenever $\{Y_u>V\}$ is nonempty on $[B,2B]$ for some $V>e$, we assign the whole
+set to the last block event $\mathcal A_{J-1}:=\mathcal I_*\cap[B,2B]$ and set
+$\mathcal A_j:=\emptyset$ for $j<J-1$. Since $m_{J-1}\le V/J$, the envelope
+in~\eqref{eq:scalar-envelopes} at $j=J-1$ is at least
+$(e/V)^{V/J}\ge\exp(-V(\log V)/J)$. Thus~\eqref{eq:scalar-envelopes} reduces to
+checking that whenever $e<V\le W_{\mathrm c}+\Delta_*-\Phi_1(X)e^{u_*-u}$,
 \begin{equation}\label{eq:scalar-key}
  \frac{V\log V}{J}\le W_{\mathrm c}.
 \end{equation}
 
-Put $\tau:=(u_*-u)_+\ge 0$ and $w_{\mathrm c}:=\log W_{\mathrm c}=u_*-\log u_*-16$. Nonemptiness
-requires $\Phi_1(X)e^\tau\le W_{\mathrm c}+\Delta_*$, which implies $\tau=O(\log u_*)$
-because $(W_{\mathrm c}+\Delta_*)/\Phi_1(X)\asymp u_*$. From the defining inequality
-$J-\mathcal L(e^{-u}Jy/V)\ge 2$, the involution $\mathcal L(\mathcal L(z))=z$,
-and $\mathcal L(J-2)\ge e^{2-J}$, we obtain
+Put $\tau:=(u_*-u)_+\ge 0$ and $w_{\mathrm c}:=\log W_{\mathrm c}=u_*-\log u_*-16$.
+Positivity of $W_{\mathrm c}+\Delta_*-\Phi_1(X)e^\tau$ implies
+$\tau=O(\log u_*)$. Meanwhile, $J-\mathcal L(e^{-u}Jy/V)\ge 2$, the involution
+$\mathcal L(\mathcal L(z))=z$, and $\mathcal L(J-2)\ge e^{2-J}$ give
 \begin{equation}\label{eq:scalar-bandwidth}
- J+\log J\ge u+\log(V/y)+2.
+ J+\log J\ge u+\log\frac{V}{y}+2.
 \end{equation}
-We check~\eqref{eq:scalar-key} in three ranges of $V$:
+We verify~\eqref{eq:scalar-key} across three ranges of $V$:
 \begin{itemize}
-\item If $e<V\le W_{\mathrm c}/u_*$, then $\log V\le u_*$ and $J\ge 4$, so
-$V(\log V)/J\le W_{\mathrm c}/4\le W_{\mathrm c}$.
-\item If $W_{\mathrm c}/u_*\le V\le W_{\mathrm c}/2$, then~\eqref{eq:scalar-bandwidth} gives
-$J+\log J\ge u_*-O(\log u_*)$, whence $J\ge u_*-O(\log u_*)$ and
-$V(\log V)/J\le\frac{1}{2}W_{\mathrm c}(1+o(1))\le W_{\mathrm c}$.
-\item If $W_{\mathrm c}/2\le V\le W_{\mathrm c}+\Delta_*$, note that $y\le 2y_*=16W_{\mathrm c}$ and test
-$z_{\mathrm c}:=w_{\mathrm c}+8-\tau\in(0,u_*]$: since $\log z_{\mathrm c}\le\log u_*$ and $4\cdot 8=32$,
-we have $z_{\mathrm c}+\log z_{\mathrm c}\le u_*-8-\tau\le u_*-\tau-\log 32+2\le u+\log(V/y)+2$, so
-\eqref{eq:scalar-bandwidth} forces $J\ge w_{\mathrm c}+8-\tau$. When $u\ge u_*$ ($\tau=0$),
-$(1+1/u_*)\log(W_{\mathrm c}+\Delta_*)\le w_{\mathrm c}+2\le J$ gives~\eqref{eq:scalar-key}. When
-$u<u_*$, we have $J\ge u_*/2$, $\log V\le w_{\mathrm c}+1/u_*$, and
-$V\le W_{\mathrm c}(1+1/u_*)$, whence
+\item \emph{Small thresholds ($e<V\le W_{\mathrm c}/u_*$).} Here $\log V\le u_*$
+and $J\ge 4$, so $V(\log V)/J\le W_{\mathrm c}/4\le W_{\mathrm c}$.
+\item \emph{Intermediate thresholds ($W_{\mathrm c}/u_*\le V\le W_{\mathrm c}/2$).}
+Here~\eqref{eq:scalar-bandwidth} gives $J+\log J\ge u_*-O(\log u_*)$, so
+$J\ge u_*-O(\log u_*)$ and $V(\log V)/J\le\frac{1}{2}W_{\mathrm c}(1+o(1))\le W_{\mathrm c}$.
+\item \emph{Top thresholds ($W_{\mathrm c}/2\le V\le W_{\mathrm c}+\Delta_*$).}
+Since $y\le 2y_*=16W_{\mathrm c}$, evaluating $z\mapsto z+\log z$ at
+$z_{\mathrm c}:=w_{\mathrm c}+8-\tau\in(0,u_*]$ gives
 \[
- \frac{V\log V}{J}\le V+3\Delta_*(\tau+1)
- \le W_{\mathrm c}+\Delta_*-\Phi_1(X)e^\tau+3\Delta_*(\tau+1)\le W_{\mathrm c},
+ z_{\mathrm c}+\log z_{\mathrm c}
+ \le u_*-8-\tau
+ \le u_*-\tau-\log 32+2
+ \le u+\log\frac{V}{y}+2,
 \]
-using $\Phi_1(X)\ge 20\Delta_*$ and $e^\tau\ge 1+\tau$.
+so~\eqref{eq:scalar-bandwidth} forces $J\ge w_{\mathrm c}+8-\tau$. If $u\ge u_*$
+($\tau=0$), then $(1+1/u_*)\log(W_{\mathrm c}+\Delta_*)\le w_{\mathrm c}+2\le J$,
+proving~\eqref{eq:scalar-key}. If $u<u_*$, then $J\ge u_*/2$,
+$\log V\le w_{\mathrm c}+1/u_*$, and $V\le W_{\mathrm c}(1+1/u_*)$; using
+$\Phi_1(X)\ge 20\Delta_*$ and $e^\tau\ge 1+\tau$, we obtain
+\[
+ \frac{V\log V}{J}
+ \le V+3\Delta_*(\tau+1)
+ \le W_{\mathrm c}+\Delta_*-\Phi_1(X)e^\tau+3\Delta_*(\tau+1)
+ \le W_{\mathrm c}.
+\]
 \end{itemize}
-Thus~\eqref{eq:scalar-key} holds in all cases. For condition~(2) of
-Definition~\ref{def:scalar-admissible}, every block meeting $\mathcal I_*$ has
-$Y_u\le W_{\mathrm c}+\Delta_*<\frac{1}{4}\cdot 8W_{\mathrm c}<y$ for large $X$; moreover, when
-$e<y<\Psi_1(u)$ and $Y_u$ is nonzero, we have $u\ge u_*-O(\log u_*)$ and
-$\log y\sim u_*$, so $\mathcal L(e^{-u}\log y)\ge-\log(e^{-u}\log y)=(1-o(1))u_*$
-gives $\frac{y\,\mathcal L(e^{-u}\log y)}{\log y}\ge(1-o(1))y>W_{\mathrm c}+\Delta_*$.
-Hence $(Y_u)_{u\ge 0}$ is scalar-admissible.
 
-Finally, for any measurable function $u\colon[T_*,2T_*]\to[0,\infty)$, the
-integrand $\exp\{X e^{-u(t)}+Y_{u(t)}(t)\}$ is measurable and bounded above by
-$\exp(X+W_{\mathrm c}+\Delta_*)$, hence Lebesgue integrable on $[T_*,2T_*]$. Since
-$X e^{-u(t)}=\Phi_1(X)e^{u_*-u(t)}$, at every point $t\in\mathcal I_*$ we have
-$X e^{-u(t)}+Y_{u(t)}(t)\ge W_{\mathrm c}+\Delta_*$. Integrating over
-$\mathcal I_*\subset[T_*,2T_*]$ (which has length $\frac{1}{4}T_* e^{-W_{\mathrm c}}$)
-yields~\eqref{eq:thm4-int}. Along any rectifiable contour
+For condition~(2) of Definition~\ref{def:scalar-admissible}, on every block
+meeting $\mathcal I_*$ we have $Y_u\le W_{\mathrm c}+\Delta_*<2W_{\mathrm c}<y$
+for large $X$. Moreover, if $e<y<\Psi_1(u)$ and $Y_u\not\equiv 0$, then
+$u\ge u_*-O(\log u_*)$ and $\log y\sim u_*$; since
+$\mathcal L(e^{-u}\log y)\ge-\log(e^{-u}\log y)=(1-o(1))u_*$, we obtain
+\[
+ \frac{y\,\mathcal L(e^{-u}\log y)}{\log y}
+ \ge\bigl(1-o(1)\bigr)y>W_{\mathrm c}+\Delta_*.
+\]
+Thus $(Y_u)_{u\ge 0}$ is scalar-admissible.
+
+Finally, for any measurable profile $u\colon[T_*,2T_*]\to[0,\infty)$, the
+integrand $\exp\{X e^{-u(t)}+Y_{u(t)}(t)\}$ is measurable and bounded by
+$\exp(X+W_{\mathrm c}+\Delta_*)$. Because $X e^{-u(t)}=\Phi_1(X)e^{u_*-u(t)}$,
+at every point $t\in\mathcal I_*$ we have
+\[
+ X e^{-u(t)}+Y_{u(t)}(t)\ge W_{\mathrm c}+\Delta_*.
+\]
+Integrating over $\mathcal I_*$ (of length $\frac{1}{4}T_* e^{-W_{\mathrm c}}$)
+yields~\eqref{eq:thm4-int}. Along any rectifiable curve
 $s(t)=\frac{1}{2}+e^{-u(t)}+it$, arc length $|ds|$ dominates $dt$ and
-$|s(t)|\asymp T_*$ on $[T_*,2T_*]$, so the corresponding upper-bound integral
-$\int_{T_*}^{2T_*}x^{1/2+e^{-u(t)}}e^{Y_{u(t)}(t)}|s(t)|^{-1}|ds|$ is at least
-$\gg\sqrt x\,e^{\Delta_*}$, completing the proof of Theorem~\ref{thm:4}.
+$|s(t)|\asymp T_*$, so
+\[
+ \int_{T_*}^{2T_*}x^{1/2+e^{-u(t)}}e^{Y_{u(t)}(t)}\frac{|ds|}{|s(t)|}
+ \gg\sqrt x\,e^{\Delta_*},
+\]
+completing the proof of Theorem~\ref{thm:4}.
 \end{proof}

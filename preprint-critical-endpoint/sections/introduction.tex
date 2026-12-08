@@ -1,145 +1,177 @@
 \section{Introduction}\label{sec:intro}
 
-The systematic study of negative moments of the Riemann zeta-function near the
-critical line was initiated by Gonek~\cite{Gonek} (see also
-Hejhal~\cite{Hejhal} for discrete negative moments at the nontrivial zeros and
-the distribution of $\log|\zeta'(1/2+it)|$). For a real moment parameter $k>0$,
-a height $T\ge 10$, and a horizontal shift $\eta>0$, consider the normalized
-dyadic mean
+A central theme in analytic number theory is the behavior of the Riemann
+zeta-function and Dirichlet $L$-functions very close to the critical line
+$\Re s=\frac{1}{2}$. While positive moments measure how large $|\zeta(s)|$ can
+become, negative moments measure how close $|\zeta(s)|$ can come to zero, and
+consequently control contour integrals involving $1/\zeta(s)$---most notably
+those governing the partial sums of the M\"obius and Liouville functions.
+
+The systematic study of continuous negative moments of $\zeta(s)$ near the
+critical line was initiated in 1989 by Gonek~\cite{Gonek} (see also
+Hejhal~\cite{Hejhal} for discrete negative moments at the nontrivial zeros).
+For a real exponent $k>0$, a large height $T$, and a horizontal shift $\eta>0$,
+Gonek studied the normalized dyadic average
 \[
  I_{-k}(\eta,T)
  :=\frac{1}{T}\int_T^{2T}\Bigl|\zeta\Bigl(\frac{1}{2}+\eta+it\Bigr)\Bigr|^{-2k}\,dt.
 \]
-Assuming the Riemann hypothesis (RH), Gonek~\cite{Gonek} conjectured that at
-shifts comparable to the average zero spacing, $\eta\asymp 1/\log T$, one has
-$I_{-k}(\eta,T)\asymp_k\eta^{-k^2}\asymp_{k}(\log T)^{k^2}$ throughout the
-range $0<k<1/2$, whereas a phase transition emerges at the critical order
-$k=1/2$ once $\eta\log T\to 0$, where individual nearby zeros begin to dominate
-the integral.
+Assuming the Riemann hypothesis (RH), he conjectured that when $\eta$ is on the
+scale of the average spacing between consecutive zeros---say $\eta\asymp 1/\log T$---this
+average satisfies $I_{-k}(\eta,T)\asymp_k\eta^{-k^2}$ throughout the range
+$0<k<1/2$. At the critical order $k=1/2$, where the integrand is
+$|\zeta(\frac{1}{2}+\eta+it)|^{-1}$, individual zeros near the line of
+integration begin to compete with the collective Euler-product fluctuations:
+a phase transition sets in as $\eta\log T\to 0$, whereas for shifts
+$\eta\ge c/\log T$ (with $c>0$ fixed) random matrix heuristics continue to
+predict the clean power law $\eta^{-1/4}$.
 
-In the shift regime $\eta\ge c/\log T$ (for fixed $c>0$), random matrix theory
-and Euler-product heuristics continue to predict the order of magnitude
-$\eta^{-k^2}$ up to and including the critical endpoint $k=1/2$. Bui and
-Florea~\cite[Theorem~1.4]{BF} established asymptotic formulas at larger shifts,
-requiring $\eta\ge(\log\log T)^{8+\varepsilon}/\log T$ when $k=1/2$. Most
-recently, Bui, Florea, and Heycock~\cite[Theorem~1.1]{BFH} proved Gonek's
-predicted upper bound $I_{-k}(\eta,T)\ll_{k,c}\eta^{-k^2}$ across the strictly
+Substantial progress toward Gonek's conjecture has been achieved in recent
+years under RH. Bui and Florea~\cite[Theorem~1.4]{BF} established asymptotic
+formulas at somewhat larger shifts, requiring
+$\eta\ge(\log\log T)^{8+\varepsilon}/\log T$ at the endpoint $k=1/2$. Very
+recently, Bui, Florea, and Heycock~\cite[Theorem~1.1]{BFH} established Gonek's
+upper bound $I_{-k}(\eta,T)\ll_{k,c}\eta^{-k^2}$ across the entire strictly
 subcritical range $0<k<1/2$ down to $\eta\ge c/\log T$. At the critical
-endpoint $k=1/2$, however, their method~\cite[Theorem~1.2]{BFH} incurs an extra
-multiplicative factor of the form
-$\exp\{C\log\log T(\log_3 T/\log_4 T)^2\}$ when $\eta\asymp 1/\log T$ (where
-$\log_j$ denotes the $j$-fold iterated logarithm), a factor that is $T^{o(1)}$
-but grows faster than any fixed power of $\log T$.
+endpoint $k=1/2$, however, their method incurs an extra factor at
+$\eta\asymp 1/\log T$ of the form~\cite[Theorem~1.2]{BFH}
+\[
+ \exp\!\left\{C\log\log T\left(\frac{\log_3 T}{\log_4 T}\right)^2\right\},
+\]
+where $\log_j$ denotes the $j$-fold iterated logarithm. Although smaller than
+any fixed power of $T$, this factor grows faster than every fixed power of
+$\log T$.
 
-Our first theorem removes this super-polylogarithmic loss completely and
-determines the sharp order of magnitude of $I_{-1/2}(\eta,T)$ on RH down to
-$\eta=c/\log T$.
+Our first main theorem removes this loss entirely and establishes the exact
+order of magnitude at the critical endpoint $k=1/2$ down to the zero-spacing
+scale.
 
-\begin{theorem}[RH only, critical-endpoint negative moment of $\zeta$]\label{thm:1}
-Assume RH and fix $c>0$. Uniformly for $c/\log T\le\eta\le 1/4$ and all
-sufficiently large $T$, we have
+\begin{theorem}[Critical-endpoint negative moment of $\zeta$ under RH]\label{thm:1}
+Assume RH, and let $c>0$ be fixed. Uniformly for all sufficiently large $T$ and
+all shifts $\eta$ in the range $c/\log T\le\eta\le 1/4$, we have
 \begin{equation}\label{eq:thm1}
  I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}.
 \end{equation}
-In particular, at the micro-line shift $\eta=c/\log T$ one has
+In particular, at the zero-spacing scale $\eta=c/\log T$ one has
 $I_{-1/2}(c/\log T,T)\asymp_c(\log T)^{1/4}$, resolving the critical endpoint
 $k=1/2$ of Gonek's conjecture~\cite{Gonek} in the regime $\eta\ge c/\log T$.
 \end{theorem}
 
-The mechanism behind Theorem~\ref{thm:1} extends naturally to primitive
-Dirichlet characters $\chi\bmod q$ under the generalized Riemann hypothesis for
-Dirichlet $L$-functions (Dirichlet GRH). To treat the M\"obius function $\mu$
-and the Liouville function $\lambda(n)=(-1)^{\Omega(n)}$ on an equal footing,
-we consider for $g\in\{\mu,\lambda\}$ the generating functions
+The method behind Theorem~\ref{thm:1} extends to Dirichlet $L$-functions
+$L(s,\chi)$ under the generalized Riemann hypothesis (Dirichlet GRH). So that
+our moment bounds apply simultaneously to the M\"obius function $\mu$ and to
+the Liouville function $\lambda(n)=(-1)^{\Omega(n)}$, we introduce for
+$g\in\{\mu,\lambda\}$ the two generating functions
 \begin{equation}\label{eq:Fg-def}
  F_\mu(s,\chi):=\frac{1}{L(s,\chi)},\qquad
  F_\lambda(s,\chi):=\frac{L(2s,\chi^2)}{L(s,\chi)}.
 \end{equation}
-Let $\varphi^*(q)$ denote the number of primitive characters modulo~$q$
-(including the trivial character at $q=1$, so that $\varphi^*(1)=1$ while
-$\varphi^*(2)=0$). Write $\mathcal F(Q):=\{\chi\bmod q\text{ primitive}:
-Q/2<q\le Q\}$ equipped with the uniform probability average
-$\mathbb E_{\mathcal F(Q)}$, and write $\mathbb E_q^*$ for the uniform average
-over primitive characters modulo~$q$ whenever $\varphi^*(q)>0$. Because a
-dyadic conductor family has roughly $Q^2$ primitive characters, the large sieve
-doubles the available logarithmic polynomial length relative to conductor
-$\log Q$, pushing the critical negative-moment endpoint from $k=1/2$ to $k=1$.
-At a single modulus $q$ on a height window $[T,T+H]$, a naive passage from all
-characters modulo~$q$ to primitive characters would lose a density factor
-$\varphi(q)/\varphi^*(q)$ whenever $q$ has many small prime factors; we avoid
-this loss altogether by working directly with the primitive Schur--Gram kernel.
+We consider two natural settings for character averages:
+\begin{itemize}
+\item \emph{A dyadic family of conductors.} Let $\mathcal F(Q)$ denote the set
+of all primitive Dirichlet characters $\chi\bmod q$ with $Q/2<q\le Q$, and let
+$\mathbb E_{\mathcal F(Q)}$ denote the uniform average over $\mathcal F(Q)$.
+Because $\mathcal F(Q)$ contains roughly $Q^2$ characters, the large sieve
+provides twice as much logarithmic room for Dirichlet polynomials as a single
+modulus of size $Q$. As a result, the critical negative-moment endpoint doubles
+from $k=1/2$ to $k=1$ (corresponding to $|L(s,\chi)|^{-2}$).
+\item \emph{A single composite modulus.} For a fixed modulus $q\ge 1$ admitting
+at least one primitive character---we write $\varphi^*(q)$ for the number of
+primitive characters modulo~$q$, so that $\varphi^*(1)=1$ while
+$\varphi^*(2)=0$---let $\mathbb E_q^*$ denote the uniform average over all
+primitive characters modulo~$q$. When $q$ has many small prime factors, bounding
+primitive characters trivially by all characters modulo~$q$ introduces an
+undesirable density factor $\varphi(q)/\varphi^*(q)$. By analyzing the primitive
+orthogonality kernel directly, we obtain hybrid averages over primitive
+characters modulo~$q$ and a height interval $[T,T+H]$ with implied constants
+completely independent of the prime factorization of~$q$.
+\end{itemize}
 
-\begin{theorem}[Dirichlet GRH, conductor-family and single-modulus hybrid moments]\label{thm:2}
+\begin{theorem}[Conductor-family and single-modulus moments under Dirichlet GRH]\label{thm:2}
 Assume Dirichlet GRH, and write $s_\eta:=\frac{1}{2}+\eta+it$.
 \begin{enumerate}
 \item \emph{(Dyadic conductor family and exceptional moduli.)} Fix $0<k\le 1$
-and $c>0$. Uniformly for $c/\log Q\le\eta\le 1/4$, $|t|\le 100\log Q$, and all
-sufficiently large $Q$, we have
+and $c>0$. For all sufficiently large $Q$, uniformly across shifts
+$c/\log Q\le\eta\le 1/4$ and moderate heights $|t|\le 100\log Q$, we have
 \begin{equation}\label{eq:thm2-family}
  \mathbb E_{\mathcal F(Q)}|L(s_\eta,\chi)|^{-2k}\ll_{k,c}\eta^{-k^2}.
 \end{equation}
-In particular, the critical second negative moment at $k=1$ and
-$\eta=c/\log Q$ is $O_c(\log Q)$. Moreover, there exists a constant
-$C_{k,c}>0$ such that, for every $\beta\ge 1$ and each fixed integer $m\ge 1$,
-the number of moduli $q\in(Q/2,Q]$ with $\varphi^*(q)>0$ and
+In particular, at the critical second moment $k=1$ and $\eta=c/\log Q$, this
+average is $O_c(\log Q)$. Moreover, there exists a constant $C_{k,c}>0$ such
+that for every real $\beta\ge 1$ and every fixed integer $m\ge 1$, the number
+of moduli $q\in(Q/2,Q]$ with $\varphi^*(q)>0$ for which
 $\mathbb E_q^*|L(s_\eta,\chi)|^{-2k}>\beta C_{k,c}\eta^{-k^2}$ is
-simultaneously $O_m(Q\beta^{-m/(m+1)})$ and
-$O((Q/\beta)(\log\log(3Q))^2)$.
+simultaneously
+\[
+ O_m\bigl(Q\beta^{-m/(m+1)}\bigr)
+ \qquad\text{and}\qquad
+ O\!\left(\frac{Q}{\beta}\bigl(\log\log(3Q)\bigr)^2\right).
+\]
 \item \emph{(Density-free single-modulus hybrid moments.)} Let $q\ge 3$ satisfy
-$\varphi^*(q)>0$. For $T\ge 10$ and $1\le H\le T$, set $D:=\log(qT)$ and define
-the hybrid average $\mathcal E f:=H^{-1}\int_T^{T+H}\mathbb E_q^* f\,dt$. Fix
-$0<\theta\le 1$, $0<r\le\theta$, and $c>0$. Whenever $\log(qH)\ge\theta D$ and
-$c/D\le\eta\le 1/4$, we have for both $g\in\{\mu,\lambda\}$ the estimate
+$\varphi^*(q)>0$, let $T\ge 10$ and $1\le H\le T$, and put $D:=\log(qT)$. Define
+the hybrid character-and-time average
+\[
+ \mathcal E f:=\frac{1}{H}\int_T^{T+H}\mathbb E_q^* f\,dt.
+\]
+Fix $0<\theta\le 1$, $0<r\le\theta$, and $c>0$. Whenever the logarithmic window
+budget satisfies $\log(qH)\ge\theta D$, we have for both $g\in\{\mu,\lambda\}$
+and all $c/D\le\eta\le 1/4$ the bound
 \begin{equation}\label{eq:thm2-hybrid}
  \mathcal E|F_g(s_\eta,\chi)|^r\ll_{r,\theta,c}\eta^{-r^2/4},
 \end{equation}
-with an implied constant independent of $q,T,H$. The same bound holds on the
-reflected interval $[-T-H,-T]$. At a fixed height $|t|\le 20$, the pure
-character average satisfies
-$\mathbb E_q^*|F_g(s_\eta,\chi)|^r\ll_{r,\theta,c}\eta^{-r^2/4}$ for
-$0<r\le\theta\le 1$ and $c/\log q\le\eta\le 1/4$. At conductor $q=1$ under RH
-alone, the positive and reflected time-average bounds hold with $D=\log T$
-whenever $\log H\ge\theta D$.
-\item \emph{(Supercritical first inverse moment on short windows.)} Fix
-$0<\theta<1$. For both $g\in\{\mu,\lambda\}$ and every $q=1$ (assuming RH) or
-$q\ge 3$ with $\varphi^*(q)>0$ (assuming Dirichlet GRH), if $T\ge 10$ and
-$1\le H\le T$ satisfy $\log(qH)\ge\theta D$ with $D:=\log(qT)$, then there is a
-sufficiently large constant $K_\theta>0$ such that
+with an implied constant independent of $q,T,H$. The same estimate holds on the
+reflected height interval $[-T-H,-T]$; at a fixed height $|t|\le 20$ for the
+pure character average $\mathbb E_q^*$ (with $D=\log q$ and
+$c/\log q\le\eta\le 1/4$); and at conductor $q=1$ under RH alone (with
+$D=\log T$ and $\log H\ge\theta D$).
+\item \emph{(First inverse moment on shorter height windows.)} Fix
+$0<\theta<1$. In the supercritical case $r=1>\theta$, for both
+$g\in\{\mu,\lambda\}$ and every $q=1$ (assuming RH) or $q\ge 3$ with
+$\varphi^*(q)>0$ (assuming Dirichlet GRH), if $T\ge 10$ and $1\le H\le T$
+satisfy $\log(qH)\ge\theta D$ with $D:=\log(qT)$, then there is a sufficiently
+large constant $K_\theta>0$ such that
 \begin{equation}\label{eq:thm2-super}
  \mathcal E|F_g(s_\eta,\chi)|\ll_\theta\eta^{-1/4}
  \qquad\Bigl(\frac{K_\theta}{D^\theta\log D}\le\eta\le\frac{1}{4}\Bigr),
 \end{equation}
-and the same estimate holds on $[-T-H,-T]$.
+and the same bound holds on $[-T-H,-T]$.
 \end{enumerate}
 \end{theorem}
 
-Our third theorem applies the single-line inverse-moment machinery at
-conductor~$1$ to the classical problem of bounding the summatory functions
+We next turn to our primary arithmetic application: bounding the classical
+summatory functions of M\"obius and Liouville,
 \[
  M(x):=\sum_{n\le x}\mu(n),\qquad
  L(x):=\sum_{n\le x}\lambda(n),
 \]
-together with the corresponding weighted reciprocal sums. Write
+along with their weighted reciprocal sums. Throughout the paper we write
 \begin{equation}\label{eq:Phi1-def}
- X:=\log x,\qquad \Phi_1(X):=\frac{\sqrt X}{\log X}.
+ X:=\log x,\qquad \Phi_1(X):=\frac{\sqrt X}{\log X}
+ =\frac{\sqrt{\log x}}{\log\log x}.
 \end{equation}
-Unconditionally, the Vinogradov--Korobov zero-free region~\cite{Ko,Vi} yields
-the classical estimate $M(x)\ll x\exp(-c X^{3/5}(\log X)^{-1/5})$. Assuming RH,
-Littlewood (1912)
-obtained $M(x)\ll_\varepsilon x^{1/2+\varepsilon}$, which was refined
-successively by Landau (1924) and Titchmarsh (1927) (see~\cite{MM} for
-historical references). In 2009, Maier and Montgomery~\cite{MM} broke through
-to $M(x)\ll\sqrt x\exp(C X^{39/61})$, and Soundararajan~\cite{Sound} introduced
-a zero-clustering frequency method giving
-$M(x)\ll\sqrt x\exp(\sqrt X(\log X)^{14})$. Balazard and de~Roton~\cite{BdR}
-lowered the iterated-logarithmic exponent to $5/2+\varepsilon$, and
-Humphries~\cite[Corollary~2.5]{Humphries} transferred that bound to $L(x)$.
-Most recently, Bui, Florea, and Heycock~\cite[Theorem~1.4]{BFH} reached the
-benchmark $M(x)\ll\sqrt x\exp(C\sqrt{X/\log X})$, moving $\log X$ into the
-denominator for the first time. Our next result saves a further factor of
-$\sqrt{\log X}$ inside the exponent.
+Unconditionally, the classical Vinogradov--Korobov zero-free region~\cite{Ko,Vi}
+bounds $M(x)/x$ by $\exp(-c X^{3/5}(\log X)^{-1/5})$. Assuming RH, Littlewood
+showed in 1912 that $M(x)\ll_\varepsilon x^{1/2+\varepsilon}$, and successive
+refinements of the sub-polynomial factor were given by Landau (1924) and
+Titchmarsh (1927) (see~\cite{MM} for historical references). Since 2009, a
+sequence of breakthroughs on RH has progressively sharpened the exponential
+factor multiplying $\sqrt x$:
+\begin{align*}
+ M(x)&\ll\sqrt x\,\exp\bigl(C X^{39/61}\bigr)
+   &&\text{(Maier--Montgomery~\cite{MM})},\\
+ M(x)&\ll\sqrt x\,\exp\bigl(\sqrt X(\log X)^{14}\bigr)
+   &&\text{(Soundararajan~\cite{Sound})},\\
+ M(x),\,L(x)&\ll_\varepsilon\sqrt x\,\exp\bigl(\sqrt X(\log X)^{5/2+\varepsilon}\bigr)
+   &&\text{(Balazard--de~Roton~\cite{BdR}; Humphries~\cite{Humphries})},\\
+ M(x)&\ll\sqrt x\,\exp\!\left(C\sqrt{\frac{X}{\log X}}\right)
+   &&\text{(Bui--Florea--Heycock~\cite[Theorem~1.4]{BFH})}.
+\end{align*}
+Notice that the recent estimate of Bui, Florea, and Heycock moved
+$\log X=\log\log x$ into the denominator for the first time. Our third theorem
+saves an additional factor of $\sqrt{\log X}$ inside the exponent for both
+$M(x)$ and $L(x)$, and transfers the same saving to their reciprocal sums.
 
-\begin{theorem}[RH only, Mertens, Liouville, and reciprocal sums]\label{thm:3}
+\begin{theorem}[Mertens, Liouville, and reciprocal sums under RH]\label{thm:3}
 Assume RH. There exists an absolute constant $C>0$ such that, for both
 $g\in\{\mu,\lambda\}$ and all sufficiently large $x$,
 \begin{equation}\label{eq:thm3}
@@ -150,232 +182,240 @@ $g\in\{\mu,\lambda\}$ and all sufficiently large $x$,
 \end{equation}
 \end{theorem}
 
-One may ask whether the exponent $\Phi_1(X)=\sqrt X/\log X$ in
-Theorem~\ref{thm:3} can be improved further simply by deforming the vertical
-Perron line $\Re s=\frac{1}{2}+\eta$ into a height-dependent curve
-$\Re s=\frac{1}{2}+e^{-u(t)}$ that moves closer to the critical line on heights
-where $|\zeta(s)|^{-1}$ is moderate and shifts right where $|\zeta(s)|^{-1}$ is
-large. Our final theorem shows unconditionally that if one retains only the
-scalar dyadic block-tail bounds produced by the moment method (packaged
-precisely in Definition~\ref{def:scalar-admissible}), no measurable choice of
-shift profile $u(t)\ge 0$ can beat the order $\Phi_1(X)$.
+Theorem~\ref{thm:3} is obtained by shifting Perron's vertical line of
+integration to a fixed abscissa $\Re s=\frac{1}{2}+\eta$ with
+$\eta=(\sqrt X\log X)^{-1}$. It is very natural to wonder whether one could do
+even better by deforming the vertical line into a height-dependent curve
+$\Re s=\frac{1}{2}+e^{-u(t)}$ that bends closer to the critical line at
+heights where $|\zeta(s)|^{-1}$ is moderate and detours further right only at
+rare heights where $|\zeta(s)|^{-1}$ is unusually large. Our fourth theorem
+proves unconditionally that if one uses only the scalar dyadic block-tail
+estimates supplied by the moment method (formulated precisely in
+Definition~\ref{def:scalar-admissible}), no measurable contour profile
+$u(t)\ge 0$ can break through the $\Phi_1(X)=\sqrt X/\log X$ barrier.
 
-\begin{theorem}[Unconditional scalar block-tail ceiling for curved contours]\label{thm:4}
-For all sufficiently large $X$, set
+\begin{theorem}[Unconditional ceiling for curved contours under scalar tail bounds]\label{thm:4}
+For all sufficiently large $X$, define the scales
 \[
  u_*:=\frac{1}{2}\log X+\log\log X,\qquad
  W_{\mathrm c}:=\frac{e^{-16}e^{u_*}}{u_*},\qquad
- \Delta_*:=\frac{W_{\mathrm c}}{u_*},\qquad
+ \Delta_*:=\frac{W_{\mathrm c}}{u_*}\asymp\Phi_1(X),\qquad
  T_*:=\exp(8W_{\mathrm c}).
 \]
 There exists a closed interval $\mathcal I_*\subset[T_*,2T_*]$ of length
-$T_* e^{-W_{\mathrm c}}/4$ such that the nonnegative family of functions
+$\frac{1}{4}T_* e^{-W_{\mathrm c}}$ such that the family of nonnegative
+functions
 \begin{equation}\label{eq:thm4-model}
  Y_u(t):=\mathbf 1_{\mathcal I_*}(t)\,
  \bigl[W_{\mathrm c}+\Delta_*-\Phi_1(X)e^{u_*-u}\bigr]_+\qquad(u\ge 0)
 \end{equation}
-is scalar-admissible on every dyadic block in the sense of
-Definition~\ref{def:scalar-admissible}, simultaneously for all $u\ge 0$. Yet
-for every measurable function $u\colon[T_*,2T_*]\to[0,\infty)$, one has
+satisfies all scalar dyadic block-tail bounds of
+Definition~\ref{def:scalar-admissible} simultaneously for every $u\ge 0$.
+Nevertheless, for every measurable shift profile
+$u\colon[T_*,2T_*]\to[0,\infty)$, one has
 \begin{equation}\label{eq:thm4-int}
  \frac{1}{T_*}\int_{T_*}^{2T_*}\exp\bigl\{Xe^{-u(t)}+Y_{u(t)}(t)\bigr\}\,dt
- \ge\frac{1}{4}e^{\Delta_*},\qquad
- \Delta_*\asymp\Phi_1(X)=\frac{\sqrt X}{\log X}.
+ \ge\frac{1}{4}e^{\Delta_*}.
 \end{equation}
 \end{theorem}
 
 Further applications of Theorems~\ref{thm:1} and~\ref{thm:2} to $M(x;q,a)$ and
-$L(x;q,a)$ across arithmetic progressions and to global and short-interval
-exponential sums of $\mu$ and $\lambda$ are given in the companion repository
+$L(x;q,a)$ in arithmetic progressions across all moduli and to exponential sums
+of $\mu$ and $\lambda$ are developed in the companion repository
 \nolinkurl{https://github.com/Visio-Vanitas/neg-moments-grh}.
 
 \subsection{Overview of proof}\label{ssec:overview}
 
-We now give an informal overview of the ideas underlying
-Theorems~\ref{thm:1}--\ref{thm:4}, and explain how the subsequent sections fit
-together.
+We now explain the main ideas of our proofs in plain terms, stripped of
+technical parameters.
 
-To bound a negative moment such as $\mathcal E|L(s_\eta,\chi)|^{-r}
-=\mathcal E\exp(-r\log|L(s_\eta,\chi)|)$ (with $r=2k>0$), one begins in
-Section~\ref{sec:analytic} with an explicit-formula upper bound for
-$-\log|L(s_\eta,\chi)|$ under GRH (Lemma~\ref{lem:explicit}). Choosing a
-band-limited majorant supported on prime powers $p^\nu\le e^h$ produces an
-inequality of the schematic form
+\medskip\noindent
+\textbf{1.~Why naive high-moment bounds lose at the critical endpoint.}
+To bound an inverse moment such as $\int_T^{2T}|\zeta(\frac{1}{2}+\eta+it)|^{-2k}\,dt$,
+we want an upper bound on $-\log|\zeta(\frac{1}{2}+\eta+it)|$, since
 \[
- -\log|L(s_\eta,\chi)|
- \le\frac{D\,\mathcal L(\eta h)}{h}
- -\Re\sum_{p\le e^h}\frac{b_h(\log p)\chi(p)p^{-it}}{p^{1/2}}
- +\text{(prime-power and error terms)},
+ \Bigl|\zeta\Bigl(\frac{1}{2}+\eta+it\Bigr)\Bigr|^{-2k}
+ =\exp\Bigl(-2k\log\Bigl|\zeta\Bigl(\frac{1}{2}+\eta+it\Bigr)\Bigr|\Bigr).
 \]
-where $D$ is the ambient logarithmic conductor-height scale (for instance
-$D=\log T$ in Theorem~\ref{thm:1}) and $\mathcal L(z)=-\log(1-e^{-z})$. Notice
-the crucial difference between positive and negative moments: for positive
-moments~\cite{Harpermom}, the contribution of the nontrivial zeros in the
-explicit formula is negative and may simply be discarded at $\eta=0$, leaving a
-conductor term $D/h$. For negative moments, the zero sum has the opposite sign
-and can diverge logarithmically as $\eta\downarrow 0$; integrating the smoothed
-Poisson kernel from $\eta$ to $2$ inflates the conductor term by the factor
-$\mathcal L(\eta h)\approx\log(1/(\eta h))$ when $\eta h$ is small.
+Far to the right of the critical line ($\Re s>1$), $-\log|\zeta(s)|$ is given by
+an absolutely convergent sum over primes, $-\Re\sum_p p^{-s}$ (up to small
+prime-power corrections). Near the critical line, assuming RH, the nontrivial
+zeros also make themselves felt. Using a band-limited test function in the
+explicit formula (Lemma~\ref{lem:explicit}, Section~\ref{sec:analytic}), one can
+truncate the prime sum at any cutoff $e^h$ at the price of a deterministic
+``conductor-and-zeros'' penalty: roughly speaking,
+\[
+ -\log\Bigl|\zeta\Bigl(\frac{1}{2}+\eta+it\Bigr)\Bigr|
+ \;\lesssim\;
+ \frac{\log T}{h}\log\Bigl(1+\frac{1}{\eta h}\Bigr)
+ -\Re\sum_{p\le e^h}\frac{b_h(\log p)}{p^{1/2+it}},
+\]
+where the smooth weights $b_h(\log p)$ lie between $0$ and $1$ and decay to $0$
+as $p$ approaches $e^h$.
 
-Suppose one attempts to estimate the measure of points where
-$-\log|L(s_\eta,\chi)|>V$ by Markov's inequality alone. To push the
-conductor term $\frac{D\,\mathcal L(\eta h)}{h}$ safely below $V$, say below
-$V-2V/J$ with $h=JD/V$, the integer bandwidth parameter $J$ must satisfy
-$J-\mathcal L(\eta DJ/V)\ge 2$, which forces $e^J\gg V/(\eta D J)$. On the
-other hand, if our sample average supports mean-square orthogonality for
-Dirichlet polynomials of logarithmic length $\vartheta D$ (so $\vartheta=1$ for
-$\zeta$ on $[T,2T]$, $\vartheta=2$ for $\mathcal F(Q)$, and $\vartheta=\theta$
-on a short window $[T,T+H]$), a prime block $U_j$ supported on
-$p\asymp e^{(j+1)D/V}$ ($0\le j<J$) can be raised to at most an integer power
-$m_j\approx\frac{\vartheta V}{j+1}$. Since $U_j$ has mean-square variance
-$O(1)$, its $2m_j$-th moment is roughly $m_j!\,O(1)^{m_j}\approx m_j^{m_j}$,
-and Markov's inequality at threshold $\approx V/J$ gives a tail decay of order
-$(C/V)^{m_j}\approx\exp(-m_j\log V)$. At the furthest block $j=J-1$, this
-decay exponent is $\frac{\vartheta V\log V}{J}$. Comparing this decay against
-the moment growth $e^{rV}$ requires $\frac{\vartheta\log V}{J}>r$, that is,
-$\log V>\rho J$ with $\rho:=r/\vartheta$. At strictly subcritical orders
-$\rho<1$ (such as $0<k<1/2$ for $\zeta$), $\log V$ dominates $\rho J$ with room
-to spare; at the critical endpoint $\rho=1$ ($k=1/2$ for $\zeta$, or $k=1$ for
-$\mathcal F(Q)$) and $\eta D\asymp 1$, the margin $\log V-J\approx\log(cJ)$ is
-merely logarithmic in $J$ and fails completely for moderate $V$.
+Notice the basic tension in choosing the prime cutoff $e^h$. If we take $e^h$
+too small, the deterministic first term is large. If we take $e^h$ large---say
+$e^h=T^{1/W}$---then we can only compute the mean value of roughly the $2W$-th
+power of the prime sum on $[T,2T]$ before its length exceeds $T$ and
+orthogonality breaks down. In positive-moment problems~\cite{Harpermom}, the
+zeros contribute with a favorable negative sign and can be dropped at $\eta=0$,
+leaving a deterministic term $(\log T)/h=W$. For negative moments, the zeros
+have the \emph{unfavorable} positive sign: near $\eta\asymp 1/\log T$, the extra
+logarithmic factor $\log(1/(\eta h))$ inflates the required prime cutoff $e^h$.
+When $0<k<1/2$, the $2W$-th moment decay of the prime sum still beats the
+exponential growth $e^{2k V}$ at all large thresholds $V$. Right at the
+critical endpoint $k=1/2$, however, the two exponents match to leading order,
+and a bare application of Markov's inequality fails at moderate thresholds~$V$.
 
-Section~\ref{sec:moments} overcomes this critical-endpoint bottleneck by
-combining two devices in Lemma~\ref{lem:budgetmoment}:
-\begin{enumerate}
-\item \emph{Short-prime exponential weighting along a halving tree.} Inspired by
-Harper's method for positive moments~\cite{Harpermom} (and its adaptation to
-small values in~\cite[Section~7]{BFH}), we introduce a dyadic sequence of layer
-thresholds $W_i=2D/2^i\ge W_*$ and retain the primes $p\le z_i:=\exp(D/W_i^4)$
-inside an explicit truncated Taylor-product Dirichlet polynomial $P_i$ satisfying
-$e^{r\Re S_i}\ll|P_i|^2$ whenever each incremental prime slice $B_j$ satisfies
-$|B_j|\le W_j$. On the torus, $\mathbb E|P_i|^2$ evaluates cleanly to the sharp
-Euler-product factor $O_k(\eta^{-k^2})$. Crucially, we apply Markov's
-inequality not to the bare measure of $\{R_i>V\}$ (where $R_i$ is the residual
-prime sum above $z_i$), but to the \emph{$|P_i|^2$-weighted} expectation
-$\mathcal E(|P_i|^2\mathbf 1_{R_i>V})=\mathcal E(|P_i U_j^{m_j}|^2)/(V/\dots)^{2m_j}$.
-Because $R_i$ need only be controlled in the dyadic range $V\asymp W_i\ge W_*$
-before passing to the next layer $i+1$ (or exiting when $|B_i|>W_i$), $V$ is
-kept larger than a fixed large threshold $W_*$, where the logarithmic margin
-$\log V-J\ge C_1$ is strictly large enough to absorb all polynomial prefactors
-in $J-j$ and yield the summable weighted tail
-$\mathcal E(|P_i|^2\mathbf 1_{R_i>V})\ll\eta^{-k^2}e^{-rV-3V/J}$.
-\item \emph{Log-length slack and density-free Fej\'er--Schur orthogonality.} To
-handle arbitrary composite moduli $q$ in~\eqref{eq:thm2-hybrid}
-and~\eqref{eq:thm2-super} without losing $\varphi(q)/\varphi^*(q)$, we prove in
-Lemma~\ref{lem:schur} that the off-diagonal row sum of the Fej\'er-smoothed
-primitive character kernel is at most $N 2^{\omega(q)}/(H\varphi^*(q))$. An
-elementary factorial estimate shows that $\log(q 2^{\omega(q)}/\varphi^*(q))
-\le 0.79 D_H/\log D_H$ for large $D_H=\log(qH)$. By synchronizing the integer
-moment exponents slightly below the naive ceiling, namely
-$m_j=\lfloor\frac{(\vartheta-1/\log V)V}{j+1}\rfloor$, we reserve a
-logarithmic length slack of $\approx D/\log V\ge 0.8 D_H/\log D_H$ in every
-product $P_i U_j^{m_j}$, which absorbs $q 2^{\omega(q)}/\varphi^*(q)$ with an
-absolute constant factor.
-\end{enumerate}
-Combining the upper bound of Lemma~\ref{lem:budgetmoment} with a contour-shifted
-mollifier lower bound on $[T,2T]$ yields~\eqref{eq:thm1} in
-Section~\ref{ssec:lower-bound}, while H\"older's inequality and a split Mertens
-product yield the exceptional-modulus counts accompanying~\eqref{eq:thm2-family}
-in Section~\ref{ssec:conductor-completion}.
+\medskip\noindent
+\textbf{2.~Weighting by a short-prime exponential polynomial along a stopping tree.}
+To resolve this deadlock at $k=1/2$ in Section~\ref{sec:moments}, we adapt
+Harper's splitting philosophy~\cite{Harpermom} (see also~\cite[Section~7]{BFH})
+to inverse $L$-functions. As $t$ varies over $[T,2T]$, the phases $p^{-it}$ for
+distinct primes behave nearly independently, and most of their total variance
+(roughly $\log\log T$) comes from the \emph{very small} primes, which scarcely
+increase the degree of a Dirichlet polynomial.
 
-For Theorem~\ref{thm:3}, however, one integrates $|\zeta(\sigma_0+it)|^{-1}/|\sigma_0+it|$
-along a vertical Perron line $\sigma_0=\frac{1}{2}+\eta$ from $-T_0$ to $T_0$
-with $T_0\asymp x$ and tiny shift $\eta=e^{-u_*}$ ($u_*\to\infty$). Here the
-factor $x^{\sigma_0}=\sqrt x\exp(X e^{-u_*})$ forces $\eta\ll(\sqrt X\log X)^{-1}$,
-which lies far closer to the critical line than $1/\log T$ on intermediate
-dyadic height blocks $T\ll\exp(\sqrt X)$. At such heights $\eta\log T$ is
-exponentially small, so $\log V-J$ actually \emph{becomes negative} on a compact
-range of thresholds $V$. Instead of giving up when $\log V<J$, Lemma~\ref{lem:singleline}
-quantifies the exact deficit by which $m_j\log V$ falls short of $rV$: across
-all thresholds $V$, the maximum deficit is bounded by
-$O(\Psi_1(u_*))$, where $\Psi_1(u)=e^u/u^2$. Balancing the Perron shift term
-$X e^{-u_*}$ against the moment deficit $\Psi_1(u_*)$ selects
-$u_*=\frac{1}{2}\log X+\log\log X$, at which both terms equal $\asymp\Phi_1(X)
-=\sqrt X/\log X$. Section~\ref{sec:contour} combines this uniform dyadic
-single-line bound above height $\exp(\Psi_1(u_*))$ with a pointwise
-explicit-formula bound below $\exp(\Psi_1(u_*))$ and a three-piece horizontal
-contour shift to prove the Mertens and Liouville bounds in~\eqref{eq:thm3};
-Abel summation and dominated convergence as $\sigma\downarrow 1^+$ then transfer
-the estimate to $\sum_{n\le x}g(n)/n$ with the same exponent constant~$C$.
-Finally, Section~\ref{sec:ceiling} constructs the explicit single-interval
-random model~\eqref{eq:thm4-model} and verifies~\eqref{eq:thm4-int}, proving
-Theorem~\ref{thm:4}.
+Instead of estimating the bare measure of the set where the entire prime sum is
+large, we therefore split the primes along a dyadic ``stopping tree'' of
+thresholds $W_i$ and prime cutoffs $z_i$:
+\begin{itemize}
+\item For the \emph{small primes} $p\le z_i$, we keep their contribution inside
+the exponential weight and approximate that exponential directly by a short
+Taylor-series Dirichlet polynomial $P_i(t)$. On average, $|P_i(t)|^2$ already
+reproduces the exact conjectured scale $\eta^{-k^2}$ (giving $\eta^{-1/4}$ at
+$k=1/2$).
+\item For the \emph{remaining larger primes} above $z_i$, we only need to bound
+their tail on the dyadic range $V\asymp W_i$, weighted by $|P_i(t)|^2$. Because
+the stopping tree terminates at a large fixed constant threshold $W_*$, we never
+need to apply Markov's inequality at moderate values of $V$: throughout every
+active layer, a small logarithmic margin survives beyond the critical balance
+and makes the $|P_i|^2$-weighted tails decay faster than $e^{-2k V}$.
+\end{itemize}
+Combining this upper bound (Proposition~\ref{prop:budgetmoment}) with a
+contour-shifted mollifier lower bound on $[T,2T]$ yields~\eqref{eq:thm1}.
+
+\medskip\noindent
+\textbf{3.~Eliminating totient-density loss for composite moduli.}
+When we average over primitive characters modulo a single composite integer $q$
+in~\eqref{eq:thm2-hybrid} and~\eqref{eq:thm2-super}, extending the sum to all
+characters modulo~$q$ would multiply the bound by $\varphi(q)/\varphi^*(q)$,
+which blows up when $q$ is divisible by many small primes. In
+Lemma~\ref{lem:schur}, we avoid this step by smoothing the time integral with a
+Fej\'er kernel and applying Schur's test directly to the primitive character
+orthogonality matrix. The off-diagonal error involves $2^{\omega(q)}/\varphi^*(q)$,
+which grows sub-polynomially in $qH$. By lowering our integer moment exponents
+by a tiny fraction (roughly $1/\log V$), we leave just enough slack in the
+Dirichlet-polynomial length to absorb $2^{\omega(q)}/\varphi^*(q)$ into an
+absolute constant, uniformly for all moduli~$q$. On the dyadic conductor family
+$\mathcal F(Q)$, combining~\eqref{eq:thm2-family} with H\"older's inequality and
+a split Mertens product yields the two exceptional-modulus bounds in
+Theorem~\ref{thm:2}(1).
+
+\medskip\noindent
+\textbf{4.~Balancing the Perron shift and the moment deficit for $M(x)$ and $L(x)$.}
+To bound $M(x)$ in Section~\ref{sec:contour}, Perron's formula expresses $M(x)$
+as an integral of $\frac{x^s}{s\,\zeta(s)}$ along a vertical line, which we
+shift under RH to $\Re s=\frac{1}{2}+\eta$. Along this line, $|x^s|=\sqrt x\,e^{\eta X}$
+(with $X=\log x$). To reach the exponent $\Phi_1(X)=\sqrt X/\log X$ in~\eqref{eq:thm3},
+we must choose $\eta=(\sqrt X\log X)^{-1}$---far closer to the critical line
+than $1/\log T$ when $|t|=T$ lies in intermediate dyadic blocks such as
+$T\approx\exp(\sqrt X)$.
+
+At such tiny shifts, the critical margin discussed in Step~1 temporarily
+reverses sign on a bounded range of thresholds $V$: the high-moment decay falls
+slightly short of $e^V$. Proposition~\ref{lem:singleline} computes the maximum
+size of this exponent deficit across all thresholds $V$ and shows that it is
+governed by the simple function $\Psi_1(u)=e^u/u^2$, where $\eta=e^{-u}$.
+Choosing $u=u_*=\frac{1}{2}\log X+\log\log X$ balances the Perron shift factor
+$X e^{-u_*}$ against the moment deficit $\Psi_1(u_*)$, making both proportional
+to $\sqrt X/\log X$. Once the bound for $M(x)$ is established, a standard
+square-divisor convolution transfers it to $L(x)$, and Abel summation together
+with dominated convergence at $s=1$ transfers it to the reciprocal sums.
+
+Finally, why can a curved contour $\Re s=\frac{1}{2}+e^{-u(t)}$ not beat
+$\sqrt X/\log X$ using these scalar tail bounds alone? In
+Section~\ref{sec:ceiling} we exhibit a single short interval
+$\mathcal I_*\subset[T_*,2T_*]$ of relative measure $\frac{1}{4}e^{-W_{\mathrm c}}$
+on which our model~\eqref{eq:thm4-model} forces a pointwise trade-off: if the
+curve stays close to the critical line ($u(t)$ large), the model value
+$Y_{u(t)}(t)$ is nearly $W_{\mathrm c}+\Delta_*$; if the curve detours right
+($u(t)$ smaller) to reduce $Y_{u(t)}(t)$, the Perron factor $X e^{-u(t)}$ grows
+by at least as much as $Y_{u(t)}(t)$ shrinks. Hence their sum remains at least
+$W_{\mathrm c}+\Delta_*$ everywhere on $\mathcal I_*$, forcing the
+integral~\eqref{eq:thm4-int} to exceed $\frac{1}{4}e^{\Delta_*}$.
 
 \subsection{About this project}\label{ssec:project}
 
-This work grew out of an open online mathematical and formal-verification
-collaboration organized through the Goldbach Open Conjecture Platform
-(\url{https://www.goldbach.tech/}) and the Zhihu AI4S research community.
-Participants collaborated asynchronously on decomposing analytic number theory
-arguments into self-contained, machine-checkable Lean~4 modules (\texttt{v4.36.0}/Mathlib).
+This paper grew out of an open online mathematical and formal-verification
+collaboration organized through the Goldbach Open Conjecture Platform at
+\url{https://www.goldbach.tech/} and the Zhihu AI4S research community, in which
+contributors collaborated asynchronously on decomposing analytic number theory
+proofs into modular, machine-checked Lean~4 files
+(\texttt{v4.36.0}/Mathlib).
 
-Recently, the public research repository \texttt{lsernau/grh-lean} reported
-machine-checked Lean~4 proofs of RH and Dirichlet GRH while noting that those
-formalizations have not yet undergone complete peer mathematical review. All
-theorems in the present paper are therefore stated and proved in traditional
-conditional form (explicitly assuming RH or Dirichlet GRH where indicated, and
-unconditionally in Theorem~\ref{thm:4}). At the same time, our companion
+Although the public research repository \texttt{lsernau/grh-lean} has recently
+reported machine-checked Lean~4 proofs of RH and Dirichlet GRH, it notes that
+those formalizations have not yet undergone complete human peer review. Every
+theorem in the present paper is therefore stated and proved in standard
+conditional form, with RH or Dirichlet GRH listed explicitly wherever used
+(Theorem~\ref{thm:4} is unconditional). Likewise, our companion Lean~4
 repository (\nolinkurl{https://github.com/Visio-Vanitas/neg-moments-grh})
-verifies the core theorems in Lean~4 under Lean's three standard foundational
-axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) alone,
-keeping \texttt{RiemannHypothesis} and \texttt{DirichletGRH} as explicit theorem
-hypotheses and providing a local signature-compatibility bridge module
-\texttt{GRHBridge}. Section~\ref{sec:formal} and Table~\ref{tab:formal} record
-the exact component-by-component correspondence between the LaTeX statements
-and the Lean~4 declarations, together with individual contributor
-acknowledgments.
+retains \texttt{RiemannHypothesis} and \texttt{DirichletGRH} as explicit
+hypotheses and compiles strictly under Lean's three standard foundational axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), accompanied
+by a local signature-compatibility bridge module \texttt{GRHBridge}.
+Section~\ref{sec:formal} and Table~\ref{tab:formal} document the exact scope of
+each formalized component and acknowledge individual contributors.
 
 \subsection{Basic notation}\label{ssec:notation}
 
 Throughout the paper, $\mathbb N:=\{1,2,3,\ldots\}$ denotes the positive
-integers, $p$ always denotes a prime number, and all logarithms are to the
-natural base~$e$. Sums of the form $\sum_{n\le x}$ include the endpoint $n=x$
-with full weight~$1$ whenever $x$ is an integer. For any set $A$, we write
-$\mathbf 1_A$ for its indicator function, and $|A|$ for its cardinality when
-$A$ is finite. For real $z$, we write $[z]_+:=\max(z,0)$ and
-$\log^+ z:=\max(\log z,0)$ (with $\log^+ z=0$ for $z\le 1$). For real $v$, we
-set $e(v):=e^{2\pi i v}$. If $a$ and $q$ are integers, $a\mid q$ means that $a$
-divides $q$, and $(a,q)$ denotes their greatest common divisor.\footnote{When
-$a<b$ are real numbers, $(a,b]$ and $[a,b]$ denote half-open and closed
-intervals on $\mathbb R$; context always distinguishes interval notation from
-greatest common divisors.}
+integers, the letter $p$ is reserved for prime numbers, and all logarithms are
+natural. Sums written $\sum_{n\le x}$ include the endpoint $n=x$ with full
+weight~$1$ when $x$ is an integer. For any set $A$, we write $\mathbf 1_A$ for
+its indicator function, and $|A|$ for its cardinality when $A$ is finite. For a
+real number $z$, we put $[z]_+:=\max(z,0)$ and $\log^+ z:=\max(\log z,0)$
+(taking $\log^+ z=0$ for $z\le 1$). For real $v$, we write $e(v):=e^{2\pi i v}$.
+For integers $a$ and $q$, $a\mid q$ means that $a$ divides $q$, and $(a,q)$
+denotes their greatest common divisor.\footnote{When $a<b$ are real numbers,
+$(a,b]$ and $[a,b]$ denote intervals on $\mathbb R$; context always makes clear
+whether $(a,b)$ is an interval or a greatest common divisor.}
 
 \begin{definition}[Asymptotic notation]\label{def:asymptotic}
-Statements involving a large scale parameter ($x$, $T$, or $Q$) are understood
-to hold once that parameter exceeds a suitably large threshold depending only on
-any fixed parameters declared in context. Given complex-valued quantities $A$
-and nonnegative $B$, we write $A=O(B)$ or $A\ll B$ if $|A|\le C B$ for an
-absolute constant $C>0$, and $A\ll_{\alpha,\beta} B$ (or
-$A=O_{\alpha,\beta}(B)$) when $C$ may depend on the fixed subscript parameters
-$\alpha,\beta$. We write $A\asymp B$ (respectively $A\asymp_\alpha B$) when both
-$A\ll B$ and $B\ll A$ (respectively with constants depending on $\alpha$). We
-write $A=o(B)$ when $A/B\to 0$ as the relevant scale parameter tends to
-infinity with all fixed parameters held constant, and $A\sim B$ when
-$A/B\to 1$.
+Asymptotic statements involving a scale parameter ($x$, $T$, or $Q$) hold once
+that parameter exceeds a sufficiently large threshold depending only on any
+fixed parameters declared in context. For complex $A$ and nonnegative $B$, we
+write $A=O(B)$ or $A\ll B$ if $|A|\le C B$ for an absolute constant $C>0$, and
+$A\ll_{\alpha,\beta} B$ (or $A=O_{\alpha,\beta}(B)$) when $C$ may depend on the
+fixed subscript parameters $\alpha,\beta$. We write $A\asymp B$ (or
+$A\asymp_\alpha B$) when both $A\ll B$ and $B\ll A$ hold. Finally, $A=o(B)$
+means that $A/B\to 0$ as the scale parameter tends to infinity with all fixed
+parameters held constant, and $A\sim B$ means $A/B\to 1$.
 \end{definition}
 
-We use the standard arithmetic functions: $\varphi(q):=|(\mathbb Z/q\mathbb Z)^\times|$
-(Euler's totient), $\varphi^*(q)$ (the count of primitive Dirichlet characters
-modulo~$q$, with $\varphi^*(1)=1$ and $\varphi^*(2)=0$), $\omega(q):=\sum_{p\mid q}1$
-(distinct prime divisors), $\Omega(n):=\sum_{p^\nu\mid n}1$ (prime divisors with
-multiplicity), $\tau(n):=\sum_{d\mid n}1$, $\Lambda(n)$ (von Mangoldt's
-function, equal to $\log p$ at prime powers $n=p^\nu$, $\nu\ge 1$, and $0$
-otherwise), $\mu(n)$ (M\"obius), and $\lambda(n):=(-1)^{\Omega(n)}$
-(Liouville). For $g\in\{\mu,\lambda\}$ we write $M_g(x):=\sum_{n\le x}g(n)$, so
-that $M_\mu(x)=M(x)$ and $M_\lambda(x)=L(x)$.\footnote{Following universal
-analytic number theory usage, $L(s,\chi)$ denotes a Dirichlet $L$-function of a
-complex variable $s$ and character $\chi$, whereas $L(x)$ with a single real
-argument denotes Liouville's summatory function $\sum_{n\le x}\lambda(n)$. No
-other object in the paper is denoted by the letter~$L$.}
+We use standard notation for classical arithmetic functions: Euler's totient
+$\varphi(q)$, the primitive character count $\varphi^*(q)$ (with
+$\varphi^*(1)=1$ and $\varphi^*(2)=0$), the number of distinct prime divisors
+$\omega(q)=\sum_{p\mid q}1$, the number of prime divisors with multiplicity
+$\Omega(n)$, the divisor count $\tau(n)=\sum_{d\mid n}1$, von Mangoldt's
+function $\Lambda(n)$ (equal to $\log p$ at prime powers $n=p^\nu$, $\nu\ge 1$,
+and $0$ otherwise), the M\"obius function $\mu(n)$, and Liouville's function
+$\lambda(n)=(-1)^{\Omega(n)}$. For $g\in\{\mu,\lambda\}$ we write
+$M_g(x):=\sum_{n\le x}g(n)$, so that $M_\mu(x)=M(x)$ and
+$M_\lambda(x)=L(x)$.\footnote{In keeping with standard analytic number theory
+convention, $L(s,\chi)$ with two arguments denotes a Dirichlet $L$-function,
+whereas $L(x)$ with one real argument denotes Liouville's summatory function.
+No other quantity in the paper uses the letter~$L$.}
 
 For $z>0$ we define the positive decreasing function
 \begin{equation}\label{eq:Lcal-def}
  \mathcal L(z):=-\log(1-e^{-z}),
 \end{equation}
-which is an involution on $(0,\infty)$, meaning that
-$\mathcal L(\mathcal L(z))=z$. Every symbol used across more than one section
-has a single fixed meaning throughout the paper; these global conventions are
-summarized in Table~\ref{tab:notation}.
+which satisfies the involution identity $\mathcal L(\mathcal L(z))=z$ on
+$(0,\infty)$. Every symbol that appears in more than one section retains a
+single fixed meaning throughout the paper, as recorded in
+Table~\ref{tab:notation}.
 
 \begin{table}[htbp]
 \centering
@@ -388,7 +428,7 @@ summarized in Table~\ref{tab:notation}.
 Symbol & Meaning & Reference \\
 \midrule
 $s=\sigma+it$, $s_\eta$ & Complex variable ($\sigma=\Re s$, $t=\Im s$) and shifted point $\frac{1}{2}+\eta+it$ & \S\ref{sec:intro}--\S\ref{sec:contour} \\
-$\eta$, $u$ & Horizontal distance $\sigma-\frac{1}{2}>0$ from the critical line, and log-shift $u=\log(1/\eta)$ & \S\ref{sec:intro}, Lem.~\ref{lem:singleline}, \S\ref{sec:ceiling} \\
+$\eta$, $u$ & Horizontal distance $\sigma-\frac{1}{2}>0$ from the critical line, and log-shift $u=\log(1/\eta)$ & \S\ref{sec:intro}, Prop.~\ref{lem:singleline}, \S\ref{sec:ceiling} \\
 $q$, $Q$, $\mathcal F(Q)$ & Modulus/conductor $q\ge 1$, dyadic scale $Q$, and primitive characters with $Q/2<q\le Q$ & \S\ref{sec:intro}--\S\ref{sec:moments} \\
 $\varphi^*(q)$, $\mathbb E_q^*$, $\mathbb E_{\mathcal F(Q)}$ & Count of primitive $\chi\bmod q$ ($\varphi^*(1)=1$, $\varphi^*(2)=0$) and uniform primitive averages & \S\ref{sec:intro}--\S\ref{sec:moments} \\
 $T$, $H$, $T_0$, $T_*$ & Height scale $T$, window length $H\in[1,T]$, Perron cutoff $T_0\in[x,2x]$, ceiling scale $T_*$ & Thm.~\ref{thm:2}, \S\ref{sec:contour}, \S\ref{sec:ceiling} \\
@@ -402,7 +442,7 @@ $\mathcal E$, $\mathcal P$ & Normalized sample expectation and probability $\mat
 $Y$, $V$, $J$ & Log-modulus $\log|F_g(s_\eta,\chi)|$, tail threshold $V$, and minimal integer bandwidth & \S\ref{sec:moments}, \S\ref{sec:ceiling} \\
 $W_i$, $W_*$, $W_{\mathrm c}$ & Stopping-tree layer scales $W_i=2D/2^i\ge W_*$ and curved-contour scale $W_{\mathrm c}$ & \S\ref{sec:moments}, Thm.~\ref{thm:4} \\
 $x$, $X$, $\Phi_1(X)$ & Cutoff $x$, logarithm $X=\log x$, and Mertens exponent $\Phi_1(X)=\sqrt X/\log X$ & \eqref{eq:Phi1-def}, Thm.~\ref{thm:3} \\
-$\Psi_\rho(u)$, $u_*$, $\Delta_*$ & Single-line deficit scale $e^{\rho u}/u^{\rho+1}$, balance shift $\frac{1}{2}\log X+\log\log X$, and $W_{\mathrm c}/u_*$ & Lem.~\ref{lem:singleline}, \S\ref{sec:contour}, Thm.~\ref{thm:4} \\
+$\Psi_\rho(u)$, $u_*$, $\Delta_*$ & Single-line deficit scale $e^{\rho u}/u^{\rho+1}$, balance shift $\frac{1}{2}\log X+\log\log X$, and $W_{\mathrm c}/u_*$ & Prop.~\ref{lem:singleline}, \S\ref{sec:contour}, Thm.~\ref{thm:4} \\
 \bottomrule
 \end{tabular}
 \end{table}

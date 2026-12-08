@@ -10,6 +10,7 @@
 \usepackage[hidelinks]{hyperref}
 
 \setlength{\emergencystretch}{1.5em}
+\linespread{1.06}
 \numberwithin{equation}{section}
 
 \theoremstyle{plain}
@@ -62,37 +63,36 @@ Xidan Song\textsuperscript{3,*}\\[0.6em]
 \maketitle
 
 \begin{abstract}
-\noindent Assuming the Riemann hypothesis (RH), we resolve the critical endpoint
-$k=1/2$ of Gonek's negative-moment conjecture in the shift regime
-$\eta\ge c/\log T$: uniformly for $c/\log T\le\eta\le 1/4$, the dyadic mean
-$I_{-1/2}(\eta,T)=T^{-1}\int_T^{2T}|\zeta(1/2+\eta+it)|^{-1}\,dt$ satisfies
-$I_{-1/2}(\eta,T)\asymp_c\eta^{-1/4}$. At $\eta\asymp 1/\log T$, this removes
-the endpoint factor $\exp\{C\log\log T\allowbreak(\log_3 T/\log_4 T)^2\}$ of
-Bui, Florea, and Heycock, which is $T^{o(1)}$ but grows faster than every fixed
-power of $\log T$. Under the generalized Riemann hypothesis for Dirichlet
-$L$-functions (Dirichlet GRH), the same halving-schedule stopping tree weighted
-by truncated short-prime exponential polynomials yields the conductor-family
-bound
-$\mathbb E_{\mathcal F(Q)}|L(1/2+\eta+it,\chi)|^{-2k}\ll_{k,c}\eta^{-k^2}$ for
-all $0<k\le 1$, $c/\log Q\le\eta\le 1/4$, and $|t|\le 100\log Q$. In particular,
-this yields the critical second moment $O_c(\log Q)$ at $k=1$ and
-$\eta=c/\log Q$, together with H\"older $O_m(Q\beta^{-m/(m+1)})$ and Mertens
-$O((Q/\beta)(\log\log(3Q))^2)$ exceptional-modulus counts. At a single modulus,
-a Fej\'er-smoothed primitive Schur--Gram estimate yields density-free hybrid
-negative moments for $F_\mu(s,\chi)=1/L(s,\chi)$ and
-$F_\lambda(s,\chi)=L(2s,\chi^2)/L(s,\chi)$ in both the sharp
-($0<r\le\theta\le 1$) and supercritical ($r=1>\theta$) regimes.
+\noindent Assuming the Riemann hypothesis (RH), we determine the sharp order of
+magnitude of the negative moment of the Riemann zeta-function at Gonek's
+critical endpoint $k=1/2$, uniformly at horizontal distance $\eta\ge c/\log T$
+from the critical line: for every fixed $c>0$,
+\[
+ \frac{1}{T}\int_T^{2T}\Bigl|\zeta\Bigl(\frac{1}{2}+\eta+it\Bigr)\Bigr|^{-1}\,dt
+ \asymp_c \eta^{-1/4}\qquad\Bigl(\frac{c}{\log T}\le\eta\le\frac{1}{4}\Bigr).
+\]
+This removes a super-polylogarithmic loss left at the critical endpoint by Bui,
+Florea, and Heycock. Assuming the generalized Riemann hypothesis for Dirichlet
+$L$-functions (Dirichlet GRH), we extend the method in two directions: first,
+to dyadic families of primitive Dirichlet characters up to the critical second
+negative moment, together with quantitative bounds on the number of exceptional
+moduli; and second, to hybrid character-and-height averages at an arbitrary
+single modulus, completely free of totient-density penalties.
 
-As an application on RH alone, writing $X=\log x$, we prove that
-$M(x)=\sum_{n\le x}\mu(n)$ and $L(x)=\sum_{n\le x}\lambda(n)$ satisfy
-$M(x),L(x)\ll\sqrt x\exp(C\sqrt X/\log X)$, together with
-$\sum_{n\le x}g(n)/n\ll x^{-1/2}\exp(C\sqrt X/\log X)$ for
-$g\in\{\mu,\lambda\}$, saving a full factor of $\sqrt{\log X}$ inside the
-exponent over Bui, Florea, and Heycock. We also construct an unconditional
-model showing that the specified scalar block-tail bounds alone do not imply an
-exponent $o(\sqrt X/\log X)$, even along curved contours. A Lean~4
-(\texttt{v4.36.0}) ledger records the exact formal scope of our machine-checked
-closures under standard axioms only.
+As an application under RH alone, we obtain improved upper bounds for the
+summatory functions $M(x)=\sum_{n\le x}\mu(n)$ of the M\"obius function and
+$L(x)=\sum_{n\le x}\lambda(n)$ of the Liouville function, showing that
+\[
+ M(x),\,L(x)\ll \sqrt x\,\exp\!\left(C\frac{\sqrt{\log x}}{\log\log x}\right),
+\]
+together with matching bounds of order $x^{-1/2}\exp(C\sqrt{\log x}/\log\log x)$
+for the corresponding reciprocal sums. This saves a factor of
+$\sqrt{\log\log x}$ inside the exponent over the recent bound of Bui, Florea,
+and Heycock. Finally, we construct an unconditional model demonstrating that
+the scalar dyadic tail estimates underlying the moment method cannot by
+themselves yield an exponent $o(\sqrt{\log x}/\log\log x)$, even if the Perron
+contour is allowed to vary along an arbitrary curve. Core theorem closures are
+formally verified in Lean~4 (\texttt{v4.36.0}) under standard axioms only.
 
 \medskip
 \noindent\textbf{Keywords:} Negative moments; Gonek conjecture; Riemann
