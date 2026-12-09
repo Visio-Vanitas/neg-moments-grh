@@ -11,6 +11,10 @@ authors:
     given-names: Jingshuo
     affiliation: "Heilongjiang University, Harbin, China"
     email: 370959657@qq.com
+  - family-names: Qu
+    given-names: Qiaofeng
+    affiliation: "China University of Geosciences (Wuhan), Wuhan, China"
+    email: 20251001824@cug.edu.cn
   - family-names: Song
     given-names: Xidan
     affiliation: "Wuhan University, Wuhan, China"
@@ -20,7 +24,7 @@ authors:
 repository-code: "https://github.com/Visio-Vanitas/neg-moments-grh"
 url: "https://www.goldbach.tech/"
 license: CC-BY-4.0
-date-released: "2026-12-08"
+date-released: "2026-12-09"
 keywords:
   - Negative moments
   - Gonek conjecture

@@ -3,7 +3,7 @@
 This directory contains the standalone preprint:
 
 > **Critical-Endpoint Negative Moments of the Riemann Zeta-Function and Dirichlet $L$-Functions under RH and GRH, with Improved Bounds for $M(x)$ and $L(x)$**
-> Zhengwang Luo (Sichuan University), Jingshuo Zhang (Heilongjiang University), Xidan Song\* (Wuhan University), and Contributors from the Goldbach Open Conjecture Platform and the Zhihu AI4S Community (`https://www.goldbach.tech/`)
+> Zhengwang Luo (Sichuan University), Jingshuo Zhang (Heilongjiang University), Qiaofeng Qu (China University of Geosciences (Wuhan)), Xidan Song\* (Wuhan University), and Contributors from the Goldbach Open Conjecture Platform and the Zhihu AI4S Community (`https://www.goldbach.tech/`)
 
 ## Directory Layout
 
