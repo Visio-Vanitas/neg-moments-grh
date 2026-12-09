@@ -38,7 +38,7 @@ that external repository is not imported into our dependency graph.
 \label{tab:formal}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
 \toprule
-Result & Declaration in \texttt{MertensRH} & Exact formal scope \\
+Result & Lean declaration & Exact formal scope \\
 \midrule
 Bridge & \nolinkurl{dirichletGRH_of_nonvanishing_right} &
   Local right-half-plane nonvanishing proposition $\Rightarrow$ Dirichlet GRH
@@ -88,6 +88,14 @@ Thm.~\ref{thm:4} &
   (under an explicit integrability premise). \\
 \bottomrule
 \end{tabular}
+\par\smallskip
+\parbox{\textwidth}{All declarations are stated in the \texttt{MertensRH}
+namespace, except for the last two entries of the Theorem~\ref{thm:2}(2) row
+and both entries of the Theorem~\ref{thm:2}(3) row; these four are stated in
+the harvested module
+\mbox{\nolinkurl{Conjectures.NegMoments.}}\allowbreak
+\nolinkurl{SupercriticalSingleModulusMoment}
+(namespace \texttt{SupercriticalSingleModulus}).}
 \end{table}
 
 \subsection{Provenance and acknowledgments}\label{ssec:ack}
